@@ -42,7 +42,7 @@ Cấu hình chính: SKY130A, thư viện sky130_fd_sc_hd, clock mục tiêu
 
 | File | Nội dung |
 |---|---|
-| `rtl/sync_fifo_count.v` | RTL FIFO A, quản lý occupancy bằng bộ đếm |
+| `rtl/sync_fifo_count.v` | RTL FIFO A, quản lý đầy/rỗng bằng bộ đếm |
 | `rtl/sync_fifo_pointer.v` | RTL FIFO B, quản lý đầy/rỗng bằng extended pointer |
 | `tb/tb_sync_fifo_count.sv` | Testbench cho FIFO A |
 | `tb/tb_sync_fifo_pointer.sv` | Testbench cho FIFO B |
