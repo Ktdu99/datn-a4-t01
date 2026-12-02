@@ -1,6 +1,6 @@
 # Báo cáo tiến độ đồ án từ tuần 1 đến tuần 11 (cập nhật 20/11/2026)
 
-- **Đề tài:** Thiết kế và đánh giá IP FIFO từ RTL đến GDSII bằng quy trình ASIC mã nguồn mở
+- **Đề tài:** Thiết kế và đánh giá IP FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở
 - **Mã đề tài:** A4-T01
 - **Sinh viên:** Khổng Thị Dung
 - **Branch trong repository:** `feature/fifo-ip`
