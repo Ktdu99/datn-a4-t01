@@ -1,0 +1,19 @@
+Design Name: sync_fifo_count
+Run Directory: <HOME>/fifo-full-reproduction-HCqDXGVP/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261216_214007
+----------------------------------------
+
+Magic DRC Summary:
+Source: <HOME>/fifo-full-reproduction-HCqDXGVP/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261216_214007/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: <HOME>/fifo-full-reproduction-HCqDXGVP/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261216_214007/logs/signoff/38-sync_fifo_count.lef.lvs.log
+Number of nets: 795                        |Number of nets: 795                        
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: <HOME>/fifo-full-reproduction-HCqDXGVP/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261216_214007/logs/signoff/40-arc.log
+Pin violations: 0
+Net violations: 0

@@ -1,0 +1,57 @@
+
+========================================================================
+FUNCTIONAL VERIFICATION VALIDATION
+========================================================================
+[PASS] functional_verification.log: FIFO_AB_DEMO_PASS
+[PASS] functional_verification.log: DEMO_A_PASS
+[PASS] functional_verification.log: DEMO_B_PASS
+[PASS] functional_verification.log: DEMO_LOG_VALIDATION_PASS
+[PASS] t16.log: T16_PARAMETER_MATRIX_PASS
+[PASS] t16.log: SOURCE_HASHES_PRESERVED_PASS
+[PASS] t17.log: T17_EQUIVALENCE_MATRIX_PASS
+[PASS] t17.log: ALL_COVERAGE_COUNTERS_NONZERO_PASS
+[PASS] t17.log: CHECK_COUNT_CONSISTENCY_PASS
+[PASS] t17.log: SOURCE_HASHES_PRESERVED_PASS
+FUNCTIONAL_EVIDENCE_PASS
+========================================================================
+FIFO IP - REPRODUCTION VALIDATION
+========================================================================
+
+ARCHITECTURE A
+cells              Reference=600                  Actual=600                  MATCH
+area               Reference=7130.5888            Actual=7130.5888            MATCH
+fmax               Reference=352.34               Actual=352.34               MATCH
+power              Reference=0.7157553            Actual=0.7157553            MATCH
+setup_wns          Reference=13.380896769350827   Actual=13.380896769350827   MATCH
+hold_wns           Reference=0.34038317572421795  Actual=0.34038317572421795  MATCH
+setup_tns          Reference=0.0                  Actual=0.0                  MATCH
+hold_tns           Reference=0.0                  Actual=0.0                  MATCH
+drc                Reference=0                    Actual=0                    MATCH
+lvs                Reference=0                    Actual=0                    MATCH
+fanout             Reference=6                    Actual=6                    MATCH
+
+ARCHITECTURE B
+cells              Reference=573                  Actual=573                  MATCH
+area               Reference=6904.1216            Actual=6904.1216            MATCH
+fmax               Reference=331.6                Actual=331.6                MATCH
+power              Reference=0.7122506            Actual=0.7122506            MATCH
+setup_wns          Reference=13.414628010328183   Actual=13.414628010328183   MATCH
+hold_wns           Reference=0.30174674724073486  Actual=0.30174674724073486  MATCH
+setup_tns          Reference=0.0                  Actual=0.0                  MATCH
+hold_tns           Reference=0.0                  Actual=0.0                  MATCH
+drc                Reference=0                    Actual=0                    MATCH
+lvs                Reference=0                    Actual=0                    MATCH
+fanout             Reference=6                    Actual=6                    MATCH
+
+========================================================================
+PPA COMPARISON
+========================================================================
+Synthesis cells          A=600 B=573 Reduction=4.50%
+Mapped area (um2)        A=7130.5888 B=6904.1216 Reduction=3.18%
+Fmax (MHz)               A=352.34 B=331.60 Reduction=5.89%
+Total power (mW)         A=0.7157553 B=0.7122506 Reduction=0.49%
+
+========================================================================
+REPRODUCTION_VALIDATION_PASS
+Report: <HOME>/fifo-full-reproduction-HCqDXGVP/reproduction_summary/REPRODUCTION_RESULTS.md
+========================================================================

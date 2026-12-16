@@ -825,3 +825,63 @@ mạng clock và chưa được xác nhận sẵn sàng chế tạo.
 - [Báo cáo STA](../results/sta_summary/sta_comparison.md)
 - [Báo cáo công suất](../results/power_summary/power_comparison.md)
 - [Báo cáo vật lý](../results/physical_summary/physical_comparison.md)
+
+## 26. Tái lập tự động toàn bộ RTL đến GDSII
+
+Ngoài chương trình demo tương tác, đồ án cung cấp
+chương trình tự động triển khai lại hai kiến trúc FIFO.
+
+### 26.1. Chuẩn bị môi trường
+
+Tham khảo [Môi trường EDA](../docs/EDA_ENVIRONMENT.md).
+
+### 26.2. Chạy quy trình tự động
+
+```bash
+bash scripts/run_rtl2gds_ab.sh
+```
+
+Chương trình thực hiện các công đoạn:
+
+- Kiểm chứng chức năng RTL.
+- Kiểm chứng tham số T16.
+- Kiểm chứng tương đương T17.
+- Tổng hợp và thiết kế vật lý A/B.
+- Xuất GDSII.
+- Kiểm tra DRC, LVS và antenna.
+- Phân tích STA sau đi dây.
+- Mô phỏng mức cổng.
+- Ước lượng công suất.
+- So sánh PPA.
+- Kiểm tra tính toàn vẹn dữ liệu.
+
+### 26.3. Kết quả kỳ vọng
+
+```text
+FUNCTIONAL_EVIDENCE_PASS
+REPRODUCTION_VALIDATION_PASS
+FULL_RTL_TO_GDSII_REPRODUCTION_PASS
+```
+
+Thời gian chạy tham chiếu là 311 giây trên
+môi trường thực nghiệm của đồ án.
+
+### 26.4. Phân biệt hai chế độ thực thi
+
+| Chức năng | Demo --full | RTL2GDS tự động |
+|---|---|---|
+| Kiểm chứng RTL | Có | Có |
+| T16 và T17 | Có | Có |
+| Tổng hợp mới | Không | Có |
+| Placement và routing mới | Không | Có |
+| Tạo GDSII mới | Không | Có |
+| Phân tích STA mới | Không | Có |
+| Phân tích công suất mới | Không | Có |
+| Đọc báo cáo đã lưu | Có | Có |
+| Đối chiếu PPA tự động với tham chiếu | Không đầy đủ | Có |
+
+### 26.5. Tài liệu chi tiết
+
+- [Hướng dẫn tái lập toàn bộ](../docs/RTL_TO_GDSII_REPRODUCTION.md)
+- [Môi trường EDA](../docs/EDA_ENVIRONMENT.md)
+- [Kết quả tái lập](../results/reproduction_summary/REPRODUCTION_RESULTS.md)
