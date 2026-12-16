@@ -1,110 +1,207 @@
-# Demo
+# HƯỚNG DẪN DEMO ĐỒ ÁN FIFO IP
 
-Thư mục chứa kịch bản và công cụ demo đồ án FIFO IP.
+## 1. Thông tin đề tài
 
-Nội dung dự kiến:
+**Tên đề tài:** Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
 
-- Kịch bản demo chính.
-- Lệnh chạy verification kiến trúc A.
-- Lệnh chạy verification kiến trúc B.
-- Cách xem waveform.
-- Cách xem layout GDSII.
-- Cách hiển thị kết quả so sánh PPA.
-- Phương án dự phòng khi OpenLane hoặc GUI không hoạt động.
+- Sinh viên: Khổng Thị Dung
+- Mã sinh viên: 21012374
+- Giảng viên hướng dẫn: ThS. Đinh Văn Nam
 
-Trạng thái: Demo 1 và 2 đã kiểm tra; Demo 3 đã có layout và tài liệu PPA.
+## 2. Mục tiêu demo
 
-## Demo 1 - Functional Verification
+- Kiểm chứng chức năng hai kiến trúc FIFO A/B.
+- Quan sát dạng sóng mô phỏng bằng GTKWave.
+- Quan sát layout GDSII bằng KLayout.
+- So sánh công suất, hiệu năng và diện tích PPA.
+- Đảm bảo khả năng tái lập kết quả.
 
-Chạy từ thư mục gốc repository:
+## 3. Cấu hình thiết kế
 
-`bash demo/run_demo_verification.sh`
+| Thông số | Giá trị |
+|---|---|
+| Loại FIFO | Synchronous FIFO |
+| DATA_WIDTH | 8 bit |
+| DEPTH | 16 phần tử |
+| Dung lượng | 128 bit |
+| Clock | 50 MHz |
+| Chu kỳ | 20 ns |
+| PDK | SKY130A |
+| Thư viện | sky130_fd_sc_hd |
+| FIFO A | Count-based |
+| FIFO B | Extended-pointer |
 
-Mặc định: SEED=1, RANDOM_CYCLES=300.
+## 4. Cài đặt môi trường
 
-Kết quả đã kiểm tra:
-- FIFO A: PASS, 1402 checks, 0 errors.
-- FIFO B: PASS, 1402 checks, 0 errors.
-- Tổng chu kỳ của mỗi kiến trúc: 466.
+Sử dụng Ubuntu hoặc Ubuntu trên WSL có hỗ trợ giao diện đồ họa.
 
-Script tạo workspace riêng trong /tmp/fifo-demo-XXXXXXXX.
-Các file trong /tmp có thể bị xóa khi hệ thống dọn dẹp.
-Không dùng demo này thay thế báo cáo T16/T17.
+```bash
+sudo apt update
+sudo apt install -y git iverilog gtkwave klayout yosys python3
+```
 
-## Demo 2 - Waveform FIFO A/B
+Tải dự án về máy:
 
-Mở VCD T17 và cấu hình tín hiệu bằng lệnh:
+```bash
+git clone --branch feature/fifo-ip https://github.com/Ktdu99/datn-a4-t01.git
+cd datn-a4-t01
+```
 
-`gtkwave results/verification_t17/matrix_20261023_163641_700949/W8_D16/seed_1/t17.vcd demo/fifo_t17_w8_d16.gtkw`
+## 5. Kiểm tra môi trường
 
-Các tín hiệu minh họa:
-- clk, rst_n, wr_en, rd_en, wr_data
-- a_data, b_data
-- a_full, b_full, a_empty, b_empty
-- a_overflow, b_overflow
-- a_underflow, b_underflow
-- model_count
+```bash
+bash demo/check_environment.sh
+```
 
-Cấu hình GTKW sử dụng đường dẫn tương đối.
-Chạy lệnh từ thư mục gốc repository.
-Sau khi sao chép sang máy khác, cần kiểm tra
-GTKWave tải đúng VCD và các tín hiệu.
+Kết quả kỳ vọng:
 
+```text
+ENVIRONMENT_CHECK_PASS
+```
 
-## Demo 3 - ASIC Layout and PPA
+## 6. Khởi động menu demo
 
-Tài liệu hướng dẫn và số liệu:
+```bash
+bash demo/run_demo.sh
+```
 
-`demo/DEMO3_LAYOUT_PPA.md`
+| Lựa chọn | Chức năng |
+|---|---|
+| 1 | Kiểm tra môi trường |
+| 2 | Kiểm chứng chức năng A/B |
+| 3 | Quan sát waveform |
+| 4 | Mở layout FIFO A |
+| 5 | Mở layout FIFO B |
+| 6 | Mở đồng thời hai layout |
+| 7 | So sánh PPA |
+| 8 | Phương án dự phòng |
+| 9 | Kiểm tra tự động |
+| 0 | Thoát |
 
-Mở layout FIFO A:
+## 7. Demo kiểm chứng chức năng
 
-`klayout results/physical_a/PHYS_A_50MHZ/final/gds/sync_fifo_count.gds`
+```bash
+SEED=1 RANDOM_CYCLES=300 bash demo/run_demo_verification.sh
+```
 
-Mở layout FIFO B:
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Tổng chu kỳ | 466 | 466 |
+| Số phép kiểm tra | 1402 | 1402 |
+| Số lỗi | 0 | 0 |
+| Kết quả | PASS | PASS |
 
-`klayout results/physical_b/PHYS_B_50MHZ/final/gds/sync_fifo_pointer.gds`
+Thông báo kết thúc:
 
-Cả hai GDSII đã được mở và kiểm tra trực quan
-bằng KLayout 0.30.0.
+```text
+FIFO_AB_DEMO_PASS
+```
 
-Các số liệu Area, Timing và Power phải được
-đối chiếu với báo cáo EDA, không suy ra chỉ
-từ hình ảnh layout.
+## 8. Demo dạng sóng
 
-## Kịch bản demo bảo vệ
+```bash
+bash demo/run_demo_waveform.sh
+```
 
-Kịch bản trình diễn ba phần trong khoảng 5 phút:
+| Thời điểm | Trạng thái | Kết quả |
+|---|---|---|
+| 450 ns | FIFO đầy | Chỉ đọc, overflow = 1 |
+| 470 ns | Bình thường | Đọc và ghi đồng thời |
+| 950 ns | FIFO rỗng | Chỉ ghi, underflow = 1 |
 
-`demo/DEFENSE_RUNBOOK.md`
+## 9. Demo layout GDSII
 
-Thứ tự:
-1. Chạy Functional Verification cho FIFO A/B.
-2. Hiển thị waveform và các điều kiện full/empty.
-3. Mở GDSII FIFO A/B và trình bày kết quả PPA.
+Mở FIFO A:
 
-Tài liệu cũng ghi rõ các giới hạn thực nghiệm
-và phương án dự phòng khi demo trực tiếp.
+```bash
+bash demo/run_demo_layout.sh A
+```
 
-## Ảnh dự phòng
+Mở FIFO B:
 
-Các ảnh được chụp từ GTKWave và KLayout:
+```bash
+bash demo/run_demo_layout.sh B
+```
 
-- `demo/screenshots/01_gtkwave_fifo_ab.png`:
-  waveform so sánh FIFO A/B.
-- `demo/screenshots/02_klayout_fifo_a.png`:
-  layout FIFO A, top cell `sync_fifo_count`.
-- `demo/screenshots/03_klayout_fifo_b.png`:
-  layout FIFO B, top cell `sync_fifo_pointer`.
+Mở đồng thời hai kiến trúc:
 
-Sử dụng khi phần mềm đồ họa không mở được
-trong buổi bảo vệ.
+```bash
+bash demo/run_demo_layout.sh AB
+```
 
-Ảnh chụp không thay thế log verification,
-báo cáo STA, PPA hoặc kết quả DRC/LVS.
+## 10. Demo so sánh PPA
 
-## Công việc còn lại
+```bash
+python3 demo/run_demo_ppa.py
+```
 
-- Chuẩn bị ảnh dự phòng cho GTKWave và KLayout.
-- Kiểm toán và lưu kịch bản bảo vệ lên GitHub.
-- Chuẩn bị slide và câu hỏi phản biện.
+| Metric | FIFO A | FIFO B | Mức giảm của B |
+|---|---:|---:|---:|
+| Synthesis cells | 600 | 573 | 4,50% |
+| Mapped area (µm²) | 7130,5888 | 6904,1216 | 3,18% |
+| Fmax (MHz) | 352,34 | 331,60 | 5,89% |
+| Total power (mW) | 0,7157553 | 0,7122506 | 0,49% |
+
+Công thức tính mức giảm:
+
+Mức giảm (%) = (A − B) / A × 100.
+
+Điều kiện phân tích công suất:
+
+- Tần số 50 MHz.
+- Corner TT, nhiệt độ 25°C, điện áp 1,80 V.
+- Workload streaming 10.000 chu kỳ.
+- Gate-level zero-delay VCD.
+- Nominal SPEF.
+
+Nguồn số liệu:
+
+- results/ppa_root_cause/cell_and_timing_comparison.md
+- results/sta_summary/sta_comparison.md
+- results/power_summary/A_power.txt
+- results/power_summary/B_power.txt
+
+## 11. Kết quả kiểm tra vật lý
+
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Magic DRC violations | 0 | 0 |
+| LVS errors | 0 | 0 |
+| Antenna violations | 0 | 0 |
+| Max fanout violations | 6 | 6 |
+
+Mỗi thiết kế còn 6 vi phạm fanout trên mạng clock,
+đã được ghi nhận ngoại lệ.
+
+## 12. Kiểm tra tự động
+
+Khởi động menu và chọn mục 9.
+
+Kết quả kỳ vọng:
+
+```text
+AUTOMATIC_CHECKS_PASS
+```
+
+## 13. Phương án dự phòng
+
+```bash
+bash demo/run_demo_backup.sh
+```
+
+Sử dụng ảnh chụp và báo cáo thực nghiệm đã lưu khi
+không thể chạy trực tiếp công cụ.
+
+## 14. Phạm vi tái lập
+
+Demo cho phép chạy lại kiểm chứng RTL và đọc các kết quả
+thiết kế vật lý đã lưu.
+
+Việc tái tạo toàn bộ GDSII cần môi trường OpenLane,
+OpenROAD và PDK SKY130A tương ứng.
+
+## 15. Tài liệu liên quan
+
+- [Kịch bản bảo vệ](DEFENSE_RUNBOOK.md)
+- [Layout và PPA](DEMO3_LAYOUT_PPA.md)
+- [Phương án dự phòng](FALLBACK.md)
