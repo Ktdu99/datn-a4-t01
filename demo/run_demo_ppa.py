@@ -30,19 +30,50 @@ def number(value):
 def read_table(path, metric):
     text = read_file(path)
 
+    aliases = {
+        "Synthesized cell area": [
+            "Synthesized cell area",
+            "Synthesis mapped area",
+            "Tổng diện tích cell sau tổng hợp",
+            "Diện tích cell sau tổng hợp"
+        ],
+
+        "Fmax được báo cáo": [
+            "Fmax được báo cáo",
+            "Reported Fmax",
+            "Fmax báo cáo",
+            "Fmax từ STA"
+        ]
+    }
+
+    keywords = aliases.get(metric, [metric])
+
     for line in text.splitlines():
+
         if not line.strip().startswith("|"):
             continue
 
         cells = [
-            item.strip().replace("*", "")
+            item.strip().replace("*", "").replace("`", "")
             for item in line.strip().strip("|").split("|")
         ]
 
-        if len(cells) >= 3 and metric.lower() in cells[0].lower():
+        if len(cells) < 3:
+            continue
+
+        label = cells[0].casefold()
+
+        if any(
+            keyword.casefold() in label
+            for keyword in keywords
+        ):
+            print(f"[OK] Found metric: {cells[0]}")
+
             return number(cells[1]), number(cells[2])
 
-    raise ValueError(f"Metric not found: {metric}")
+    raise ValueError(
+        f"Metric not found: {metric} in {path}"
+    )
 
 
 def read_power(architecture):
