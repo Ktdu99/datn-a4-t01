@@ -244,10 +244,6 @@ Các bước được tích hợp trong chương trình tái lập tự động.
 | results/ | Báo cáo và minh chứng tham chiếu |
 | docs/ | Tài liệu kỹ thuật |
 | demo/ | Chương trình demo |
-| thesis/ | Hồ sơ luận văn |
-| defense/ | Hồ sơ bảo vệ |
-| presentation/ | Tài liệu trình bày |
-| slides/ | Tài liệu slide |
 | fifo.sh | Chương trình điều phối tái lập |
 | BAT_DAU.md | Hướng dẫn người mới |
 | README.md | Trang chủ đồ án |
@@ -1346,24 +1342,9 @@ Hướng dẫn xử lý chi tiết:
 
 ---
 
-## 25. HỒ SƠ LUẬN VĂN
+## 25. DANH SÁCH TÀI LIỆU KỸ THUẬT
 
-Các tài liệu chính:
-
-- [Luận văn Markdown](thesis/thesis_combined_REVIEW.md).
-- [Luận văn Word REVIEW](thesis/export/thesis_fifo_LAYOUT_APPROVED_REVIEW.docx).
-- [Báo cáo kiểm tra nội dung luận văn](results/thesis_finalization/THESIS_MARKDOWN_FINAL_AUDIT.md).
-- [Báo cáo kiểm tra dàn trang](results/thesis_finalization/LAYOUT_VISUAL_REVIEW.md).
-
-Bản Word REVIEW được ghi nhận có 144 trang, 36 bảng và 9 hình trong hồ sơ rà soát trước đó.
-
-Phần trang đầu cần hoàn thiện theo mẫu trường.
-
----
-
-## 26. DANH SÁCH TÀI LIỆU KỸ THUẬT
-
-### 26.1. Hướng dẫn tái lập
+### 25.1. Hướng dẫn tái lập
 
 | Tài liệu | Liên kết |
 |---|---|
@@ -1374,7 +1355,7 @@ Phần trang đầu cần hoàn thiện theo mẫu trường.
 | Chương trình tái lập | [fifo.sh](fifo.sh) |
 | Quản lý môi trường | [reproducibility/](reproducibility/) |
 
-### 26.2. Tài liệu thiết kế
+### 25.2. Tài liệu thiết kế
 
 - [Đặc tả FIFO](docs/specification.md).
 - [Đặc tả thiết kế chi tiết](docs/chang1_specification.md).
@@ -1389,7 +1370,7 @@ Phần trang đầu cần hoàn thiện theo mẫu trường.
 - [So sánh PPA](docs/chang10_ppa_comparison.md).
 - [Hoàn thiện đồ án](docs/chang11_finalization.md).
 
-### 26.3. Báo cáo kết quả
+### 25.3. Báo cáo kết quả
 
 - [Functional verification](results/verification_summary/verification_summary.md).
 - [T16 và T17](results/verification_summary/T16_T17_INDEPENDENT_AUDIT.md).
@@ -1400,14 +1381,14 @@ Phần trang đầu cần hoàn thiện theo mẫu trường.
 - [Reproduction results](results/reproduction_summary/REPRODUCTION_RESULTS.md).
 - [GitHub clean clone validation](results/reproduction_summary/github_final_validation/README.md).
 
-### 26.4. Hồ sơ quản lý
+### 25.4. Hồ sơ quản lý
 
 - [PROJECT_CHARTER.md](PROJECT_CHARTER.md).
 - [EVIDENCE_LEDGER.md](EVIDENCE_LEDGER.md).
 - [DECISION_LOG.md](DECISION_LOG.md).
 - [Báo cáo tiến độ](BAO_CAO_TIEN_DO_CAC_TUAN.md).
 
-### 26.5. Tài liệu bảo vệ
+### 25.5. Tài liệu bảo vệ
 
 - [Hướng dẫn giảng viên](HUONG%20DAN.md).
 - [Chương trình demo](demo/run_demo.sh).
@@ -1417,7 +1398,7 @@ Phần trang đầu cần hoàn thiện theo mẫu trường.
 
 ---
 
-## 27. KẾT LUẬN
+## 26. KẾT LUẬN
 
 Đồ án đã xây dựng và đánh giá hai kiến trúc FIFO đồng bộ trên công nghệ SKY130A bằng quy trình EDA mã nguồn mở.
 
