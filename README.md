@@ -142,34 +142,54 @@ với tải streaming 10000 chu kỳ, VCD mức cổng không trễ
 và SPEF danh định.
 
 ---
-
 ## TRẠNG THÁI KIỂM NGHIỆM KHẢ NĂNG TÁI LẬP
 
-| Nội dung | Trạng thái |
+### [XEM BÁO CÁO MINH CHỨNG TÁI LẬP TỪ GITHUB](results/reproduction_summary/github_final_validation/README.md)
+
+| Nội dung | Kết quả |
 |---|---|
 | Kiểm chứng chức năng FIFO A/B | PASS |
 | Kiểm chứng T16 | 16/16 PASS |
 | Kiểm chứng T17 | 8/8 PASS |
+| Tổng số phép kiểm tra T16 và T17 | 365.809 |
 | Kiểm tra toàn vẹn 23 tệp đầu vào | PASS |
-| Tự động tải mới OpenLane | PASS |
-| Tự động tải mới SKY130A | PASS |
-| Tạo GDSII kiến trúc A | PASS |
-| Tạo GDSII kiến trúc B | PASS |
-| Phân tích STA | PASS |
-| Phân tích công suất | PASS |
-| Đối chiếu 22 chỉ tiêu | MATCH |
+| Tự động tải OpenLane | PASS |
+| Tự động tải SKY130A PDK | PASS |
+| Clone sạch từ GitHub | PASS |
+| Tạo mới GDSII kiến trúc A | PASS |
+| Tạo mới GDSII kiến trúc B | PASS |
+| Phân tích STA sau đi dây | PASS |
+| Ước lượng công suất | PASS |
+| Đối chiếu kết quả tham chiếu | 22/22 MATCH |
+| Thời gian chạy lần kiểm nghiệm GitHub | 327 giây |
+| Trạng thái Git sau khi chạy full | CLEAN |
 | Kiểm nghiệm trên máy độc lập | Chưa xác nhận |
 
-Ngày 25/12/2026, quy trình đã được chạy thành công
-trên máy phát triển với OpenLane và PDK được tải mới
-trong thư mục riêng, sử dụng Docker image tham chiếu
-đã có sẵn.
+Ngày 25/12/2026, đồ án được kiểm nghiệm bằng cách
+clone lại mã nguồn từ GitHub tại commit 7c6c9fd,
+sử dụng OpenLane và SKY130A PDK được tải mới
+trong thư mục độc lập trên máy phát triển.
 
-Thời gian chạy luồng đầy đủ trong lần thử này là 292 giây.
+Quy trình đã tạo lại hai layout GDSII và hoàn thành
+phân tích STA, công suất và đối chiếu PPA.
 
-Kết quả còn sáu vi phạm clock fanout trên mỗi kiến trúc.
+Toàn bộ 22 chỉ tiêu đối chiếu đều khớp với
+kết quả tham chiếu trong dung sai quy định.
 
----
+Kết quả vẫn ghi nhận sáu vi phạm giới hạn
+fanout mạng clock trên mỗi kiến trúc.
+
+### Hồ sơ minh chứng
+
+| Nội dung | Liên kết |
+|---|---|
+| Báo cáo kiểm nghiệm | [README.md](results/reproduction_summary/github_final_validation/README.md) |
+| Môi trường thực hiện | [environment.txt](results/reproduction_summary/github_final_validation/environment.txt) |
+| Đối chiếu 22 chỉ tiêu | [metrics_validation.txt](results/reproduction_summary/github_final_validation/metrics_validation.txt) |
+| Báo cáo tự động | [REPRODUCTION_RESULTS.md](results/reproduction_summary/github_final_validation/REPRODUCTION_RESULTS.md) |
+| Kiểm tra toàn vẹn | [checksums.sha256](results/reproduction_summary/github_final_validation/checksums.sha256) |
+
+------
 
 ## TÀI LIỆU TRUY CẬP NHANH
 

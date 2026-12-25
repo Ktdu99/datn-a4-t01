@@ -1,0 +1,147 @@
+============================================================
+         GRADUATION PROJECT A4-T01
+         FIFO IP - REPRODUCTION ENVIRONMENT
+============================================================
+
+1. PROJECT INFORMATION
+
+Project: Synchronous FIFO IP
+Student: Khong Thi Dung
+Student ID: 21012374
+Supervisor: MSc. Dinh Van Nam
+
+Repository:
+https://github.com/Ktdu99/datn-a4-t01.git
+
+Branch:
+feature/fifo-ip
+
+Validated commit:
+7c6c9fdfceadf814899c78b295306e0946a2b05b
+
+Validation date:
+2026-12-25
+
+============================================================
+
+2. HOST ENVIRONMENT
+
+Operating system: Ubuntu 26.04.1 LTS
+Platform: WSL2
+Architecture: x86_64
+Available logical processors: 12
+Available system memory (total): 11 GiB
+Swap capacity: 8 GiB
+
+============================================================
+
+3. SOFTWARE VERSIONS
+
+Git: 2.53.0
+Python: 3.14.4
+Icarus Verilog: 12.0
+Docker Engine: 29.8.0
+Ciel: 2.5.0
+
+============================================================
+
+4. OPENLANE ENVIRONMENT
+
+OpenLane commit:
+ff5509f65b17bfa4068d5336495ab1718987ff69
+
+Docker image:
+ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69-amd64
+
+Docker image ID:
+sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+
+============================================================
+
+5. TECHNOLOGY INFORMATION
+
+PDK: sky130A
+
+PDK revision:
+0fe599b2afb6708d281543108caf8310912f54af
+
+Standard cell library:
+sky130_fd_sc_hd
+
+Liberty:
+sky130_fd_sc_hd__tt_025C_1v80.lib
+
+============================================================
+
+6. FIFO CONFIGURATION
+
+Architecture A: Count-based FIFO
+Architecture B: Extended-pointer FIFO
+
+Top A: sync_fifo_count
+Top B: sync_fifo_pointer
+
+DATA_WIDTH: 8
+DEPTH: 16
+Storage capacity: 128 bits
+
+Clock frequency: 50 MHz
+Clock period: 20 ns
+
+Synthesis strategy: AREA 0
+
+============================================================
+
+7. POWER ANALYSIS CONDITIONS
+
+Process corner: TT
+Temperature: 25 degrees Celsius
+Voltage: 1.80 V
+Workload: Streaming
+Measured cycles: 10000
+FIFO occupancy: 8 words
+Activity: Gate-level zero-delay VCD
+Parasitics: Nominal SPEF
+
+============================================================
+
+8. VALIDATION RESULTS
+
+Source integrity: PASS
+Environment validation: PASS
+Functional verification: PASS
+T16 parameter verification: PASS
+T17 equivalence verification: PASS
+RTL to GDSII A: PASS
+RTL to GDSII B: PASS
+Post-route STA: PASS
+Power analysis: PASS
+Reproduction validation: PASS
+
+Matched metrics: 22/22
+Mismatched metrics: 0
+
+Full flow execution time: 327 seconds
+
+Final status:
+FIFO_AB_COMPLETE
+
+============================================================
+
+9. LIMITATIONS
+
+Validation was performed on the development computer
+using a clean GitHub clone and separately downloaded
+OpenLane and SKY130A PDK installations.
+
+The reference Docker image was already available.
+
+Independent validation on another physical computer
+has not been confirmed.
+
+Six clock fanout violations remain in each architecture.
+
+Matching reference metrics does not establish
+manufacturing readiness.
+
+============================================================
