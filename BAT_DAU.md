@@ -1024,3 +1024,662 @@ và đường dẫn nội bộ trong nhật ký.
 - Yosys: https://github.com/YosysHQ/yosys
 - Icarus Verilog: https://github.com/steveicarus/iverilog
 - KLayout: https://www.klayout.de/
+---
+
+## 26. Hướng dẫn thực hành chi tiết dành cho máy tính độc lập
+
+### 26.1. Nguyên tắc thực hiện
+
+Người thực hiện cần hoàn thành các bước cài đặt Ubuntu, Git, Docker và môi trường EDA ở các mục phía trên.
+
+Toàn bộ mã nguồn RTL, testbench, cấu hình OpenLane và chương trình tự động đã được cung cấp trong repository GitHub.
+
+Không cần tự tạo file Verilog, SystemVerilog, Python, Tcl hoặc Bash. Không cần sao chép mã nguồn từ tài liệu vào các file mới.
+
+Các câu lệnh trong phần này được thực hiện trên máy tính của người tái lập.
+
+### 26.2. Tìm hiểu cấu trúc đồ án
+
+Mở Ubuntu Terminal và truy cập thư mục đã clone:
+
+```bash
+cd ~/datn-a4-t01
+pwd
+ls
+```
+
+Ý nghĩa các thư mục và file chính:
+
+| Thư mục hoặc file | Chức năng |
+|---|---|
+| rtl/ | Mã nguồn RTL hai kiến trúc FIFO |
+| tb/ | Testbench kiểm chứng chức năng |
+| sim/ | Dữ liệu mô phỏng và dạng sóng |
+| synthesis/ | Cấu hình và dữ liệu tổng hợp |
+| openlane/ | Cấu hình triển khai vật lý |
+| scripts/ | Chương trình tự động hóa |
+| reproducibility/ | Cài đặt và kiểm tra môi trường |
+| results/ | Kết quả tham chiếu |
+| demo/ | Chương trình trình diễn |
+| docs/ | Tài liệu kỹ thuật |
+| fifo.sh | Chương trình điều khiển tái lập |
+
+Kiểm tra các chức năng được cung cấp:
+
+```bash
+bash fifo.sh help
+```
+
+Terminal sẽ hiển thị danh sách lệnh install, gui, check, quick, rtl, setup, full, view, info và help.
+
+### 26.3. Đọc đặc tả và mã nguồn RTL
+
+Đọc đặc tả:
+
+```bash
+less docs/specification.md
+```
+
+Nhấn phím q để thoát.
+
+Xem mã nguồn FIFO A:
+
+```bash
+less rtl/sync_fifo_count.v
+```
+
+FIFO A sử dụng bộ đếm để quản lý số phần tử đang được lưu trong FIFO.
+
+Xem mã nguồn FIFO B:
+
+```bash
+less rtl/sync_fifo_pointer.v
+```
+
+FIFO B sử dụng con trỏ mở rộng để xác định trạng thái đầy và rỗng.
+
+Hai kiến trúc được đánh giá với cùng cấu hình:
+
+- DATA_WIDTH = 8 bit.
+- DEPTH = 16 phần tử.
+- CLOCK_PERIOD = 20 ns.
+- CLOCK_FREQUENCY = 50 MHz.
+- Công nghệ SKY130A.
+- Thư viện sky130_fd_sc_hd.
+
+Người thực hiện chỉ đọc mã nguồn, không chỉnh sửa các tham số trên.
+
+### 26.4. Kiểm tra các công cụ mô phỏng
+
+```bash
+iverilog -V
+vvp -V
+python3 --version
+git --version
+```
+
+Icarus Verilog thực hiện biên dịch RTL và testbench.
+
+VVP thực thi chương trình mô phỏng sau khi biên dịch.
+
+Python thực hiện các bài kiểm chứng tự động và xử lý kết quả.
+
+Nếu thiếu công cụ, chạy chương trình cài đặt đã có:
+
+```bash
+bash fifo.sh install
+```
+
+Kết quả kỳ vọng:
+
+```text
+BASIC_TOOLS_INSTALLATION_PASS
+```
+
+### 26.5. Mô phỏng chức năng FIFO A và FIFO B
+
+Xem các testbench và chương trình mô phỏng:
+
+```bash
+ls -lh tb/
+ls -lh scripts/run_sim_a.sh
+ls -lh scripts/run_sim_b.sh
+```
+
+Chạy kiểm chứng nhanh:
+
+```bash
+bash fifo.sh quick
+```
+
+Lệnh trên gọi chương trình demo/run_demo_verification.sh với SEED=1 và RANDOM_CYCLES=300.
+
+Chương trình thực hiện biên dịch, mô phỏng và kiểm tra chức năng của cả hai kiến trúc.
+
+Các trường hợp kiểm tra bao gồm:
+
+- Reset FIFO.
+- Ghi dữ liệu.
+- Đọc dữ liệu.
+- Kiểm tra thứ tự dữ liệu.
+- Trạng thái đầy và rỗng.
+- Overflow và underflow.
+- Đọc và ghi đồng thời.
+- Hoạt động quay vòng con trỏ.
+
+Kết quả tham chiếu:
+
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Số chu kỳ | 466 | 466 |
+| Số phép kiểm tra | 1402 | 1402 |
+| Số lỗi | 0 | 0 |
+
+Các thông báo cần đạt:
+
+```text
+DEMO_A_PASS
+DEMO_B_PASS
+DEMO_LOG_VALIDATION_PASS
+FIFO_AB_DEMO_PASS
+```
+
+Nếu xuất hiện FAIL hoặc ERROR, cần đọc nhật ký trước khi tiếp tục.
+
+### 26.6. Kiểm chứng tham số T16
+
+Chạy chương trình có sẵn:
+
+```bash
+python3 scripts/run_t16_parameter_matrix.py
+```
+
+T16 kiểm tra khả năng hoạt động của FIFO với nhiều cấu hình độ rộng dữ liệu và độ sâu.
+
+| DATA_WIDTH | DEPTH |
+|---:|---:|
+| 8 | 8 |
+| 8 | 16 |
+| 8 | 32 |
+| 16 | 16 |
+
+Kết quả kỳ vọng:
+
+```text
+T16_PARAMETER_MATRIX_PASS
+```
+
+- Tổng số lượt: 16.
+- Tổng số phép kiểm tra: 104824.
+- Tổng số lỗi: 0.
+
+Xem các thư mục kết quả theo thời gian cập nhật:
+
+```bash
+ls -lt results/verification_t16/
+```
+
+### 26.7. Kiểm chứng tương đương T17
+
+```bash
+python3 scripts/run_t17_equivalence_matrix.py
+```
+
+Chương trình sử dụng testbench tương đương để đưa các kích thích kiểm tra vào hai kiến trúc và so sánh hành vi đầu ra.
+
+Kết quả kỳ vọng:
+
+```text
+T17_EQUIVALENCE_MATRIX_PASS
+```
+
+- Tổng số lượt: 8.
+- Tổng số phép kiểm tra: 260985.
+- Tổng số lỗi: 0.
+
+Kiểm tra thư mục kết quả:
+
+```bash
+ls -lt results/verification_t17/
+```
+
+T16 và T17 có tổng cộng 365809 phép kiểm tra theo cấu hình tham chiếu.
+
+T17 xác nhận tương đương trong phạm vi mô phỏng, không phải chứng minh tương đương hình thức.
+
+### 26.8. Quan sát dạng sóng bằng GTKWave
+
+Cài đặt công cụ giao diện nếu chưa có:
+
+```bash
+bash fifo.sh gui
+```
+
+Thực hiện mô phỏng riêng để tạo dạng sóng:
+
+```bash
+bash scripts/run_sim_a.sh
+bash scripts/run_sim_b.sh
+```
+
+Kiểm tra các file VCD:
+
+```bash
+ls -lh sim/waveforms/
+```
+
+Kiểm tra thời gian cập nhật để xác định file vừa được tạo, tránh nhầm với file tham chiếu có sẵn.
+
+Mở dạng sóng FIFO A:
+
+```bash
+gtkwave sim/waveforms/sync_fifo_count.vcd &
+```
+
+Mở dạng sóng FIFO B:
+
+```bash
+gtkwave sim/waveforms/sync_fifo_pointer.vcd &
+```
+
+Sau khi cửa sổ GTKWave xuất hiện:
+
+1. Quan sát vùng SST bên trái.
+2. Chọn module testbench hoặc module FIFO.
+3. Chọn các tín hiệu clock, reset, dữ liệu vào, dữ liệu ra, điều khiển đọc/ghi, full và empty theo tên thực tế trong thiết kế.
+4. Nhấn Append để thêm tín hiệu vào vùng Wave.
+5. Sử dụng Zoom Fit để hiển thị toàn bộ dạng sóng.
+6. Phóng to từng khoảng thời gian để kiểm tra hoạt động.
+
+Các nội dung cần quan sát:
+
+| Tín hiệu hoặc trạng thái | Nội dung kiểm tra |
+|---|---|
+| Clock | Xác định thời điểm cập nhật trạng thái |
+| Reset | Đưa FIFO về trạng thái ban đầu |
+| Write | Yêu cầu ghi dữ liệu |
+| Read | Yêu cầu đọc dữ liệu |
+| Data input | Giá trị được ghi vào FIFO |
+| Data output | Giá trị được đọc ra |
+| Full | FIFO không còn vị trí trống |
+| Empty | FIFO không còn dữ liệu |
+
+Dữ liệu được đọc ra phải tuân theo thứ tự ghi vào trước, đọc ra trước đối với các giao dịch hợp lệ.
+
+### 26.9. Kiểm tra cấu hình OpenLane
+
+```bash
+cat openlane/sync_fifo_count_phys/config.json
+```
+
+```bash
+cat openlane/sync_fifo_pointer_phys/config.json
+```
+
+Hai file JSON cung cấp cấu hình triển khai vật lý tương ứng với FIFO A và FIFO B.
+
+Kiểm tra thông tin môi trường tham chiếu:
+
+```bash
+bash fifo.sh info
+```
+
+Kiểm tra môi trường:
+
+```bash
+bash fifo.sh check
+```
+
+Các thông báo cần đạt:
+
+```text
+SOURCE_INTEGRITY_PASS
+REPRODUCTION_ENVIRONMENT_PASS
+```
+
+Không tiếp tục khi môi trường còn lỗi.
+
+### 26.10. Thực hiện quy trình RTL đến GDSII
+
+```bash
+bash fifo.sh full
+```
+
+Lệnh này gọi scripts/run_rtl2gds_ab.sh.
+
+Chương trình tự động tạo thư mục làm việc độc lập và clone mã nguồn đã commit vào thư mục project bên trong.
+
+Người thực hiện không phải tự tạo các file cấu hình môi trường.
+
+Trong quá trình chạy, Terminal hiển thị 14 công đoạn.
+
+| Công đoạn | Nội dung | Kết quả cần quan sát |
+|---:|---|---|
+| 1 | Kiểm tra môi trường | ENVIRONMENT_VALIDATION_PASS |
+| 2 | Tạo workspace độc lập | ISOLATED_WORKSPACE_PASS |
+| 3 | Kiểm chứng chức năng | FUNCTIONAL_VERIFICATION_PASS |
+| 4 | Kiểm chứng T16 | T16_REPRODUCTION_PASS |
+| 5 | Kiểm chứng T17 | T17_REPRODUCTION_PASS |
+| 6 | Triển khai FIFO A | GDSII_A_GENERATED |
+| 7 | Triển khai FIFO B | GDSII_B_GENERATED |
+| 8 | Thu thập báo cáo vật lý | PHYSICAL_EVIDENCE_PASS |
+| 9 | Chuẩn bị đầu vào phân tích | PHYSICAL_INPUT_MATCH_PASS |
+| 10 | STA sau đi dây | STA_REPRODUCTION_PASS |
+| 11 | Mô phỏng mức cổng | STREAMING_REPRODUCTION_PASS |
+| 12 | Phân tích công suất | POWER_REPRODUCTION_PASS |
+| 13 | Kiểm tra toàn vẹn | PHYSICAL_INPUT_INTEGRITY_PASS |
+| 14 | Đối chiếu kết quả | REPRODUCTION_VALIDATION_PASS |
+
+Trong công đoạn 6 và 7, OpenLane thực hiện các bước thiết kế vật lý.
+
+| Bước | Ý nghĩa |
+|---|---|
+| Synthesis | Chuyển RTL thành netlist standard cell |
+| Floorplan | Xác định vùng bố trí và cấu trúc mặt bằng |
+| Placement | Bố trí các standard cell |
+| CTS | Xây dựng cây phân phối xung nhịp |
+| Routing | Tạo các kết nối vật lý |
+| Parasitic extraction | Trích xuất thông số ký sinh |
+| DRC | Kiểm tra quy tắc thiết kế |
+| LVS | Đối chiếu layout và netlist |
+| GDSII | Xuất dữ liệu layout cuối cùng |
+
+Các bước trên được thực hiện tự động bằng các công cụ trong Docker container.
+
+Không cần mở thủ công Yosys hoặc OpenROAD để điều khiển từng bước.
+
+Kết quả cuối cùng:
+
+```text
+FULL_RTL_TO_GDSII_REPRODUCTION_PASS
+FIFO_AB_COMPLETE
+```
+
+### 26.11. Xác định vị trí kết quả mới
+
+```bash
+FULL_ROOT="$(cat ~/fifo_latest_full_reproduction.txt)"
+echo "$FULL_ROOT"
+ls -lh "$FULL_ROOT"
+```
+
+Kiểm tra lần chạy đã hoàn thành:
+
+```bash
+grep -x 'FULL_RTL_TO_GDSII_REPRODUCTION_PASS' \
+"$FULL_ROOT/logs/full_reproduction.log"
+```
+
+Xác định đường dẫn của hai lần triển khai:
+
+```bash
+RUN_A="$(cat "$FULL_ROOT/environment/latest_run_A.txt")"
+RUN_B="$(cat "$FULL_ROOT/environment/latest_run_B.txt")"
+
+OUT_A="$(cat "$FULL_ROOT/environment/latest_output_A.txt")"
+OUT_B="$(cat "$FULL_ROOT/environment/latest_output_B.txt")"
+
+echo "$RUN_A"
+echo "$RUN_B"
+echo "$OUT_A"
+echo "$OUT_B"
+```
+
+Các biến trên chứa đường dẫn thực tế trên máy người thực hiện.
+
+Không sử dụng đường dẫn cố định của máy tác giả.
+
+### 26.12. Đọc kết quả tổng hợp Yosys
+
+Xem báo cáo FIFO A:
+
+```bash
+less "$FULL_ROOT/reproduction_summary/synthesis/A_synthesis_stat.rpt"
+```
+
+Xem báo cáo FIFO B:
+
+```bash
+less "$FULL_ROOT/reproduction_summary/synthesis/B_synthesis_stat.rpt"
+```
+
+Tìm diện tích sau ánh xạ:
+
+```bash
+grep -H 'Chip area for module' \
+"$FULL_ROOT"/reproduction_summary/synthesis/*.rpt
+```
+
+Kết quả tham chiếu:
+
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Synthesis cells | 600 | 573 |
+| Mapped area (µm²) | 7130.5888 | 6904.1216 |
+
+Mapped area là tổng diện tích standard cell sau tổng hợp, không phải diện tích toàn bộ die.
+
+FIFO B giảm 3.18% mapped area so với FIFO A.
+
+### 26.13. Kiểm tra dữ liệu thiết kế vật lý
+
+```bash
+find "$OUT_A/final" -type f | sort
+```
+
+```bash
+find "$OUT_B/final" -type f | sort
+```
+
+Ý nghĩa các định dạng thường gặp:
+
+| Định dạng | Nội dung |
+|---|---|
+| GDSII | Hình học layout cuối cùng |
+| DEF | Vị trí cell và thông tin kết nối vật lý |
+| Verilog netlist | Mạch logic sau triển khai |
+| SDC | Ràng buộc thời gian |
+| SPEF | Thông tin ký sinh phục vụ phân tích |
+
+### 26.14. Mở layout FIFO A và FIFO B
+
+```bash
+bash fifo.sh view
+```
+
+Chương trình xác định hai file GDSII của lần chạy mới, kiểm tra kích thước, SHA-256 và trạng thái tái lập trước khi mở KLayout.
+
+Có thể mở riêng từng kiến trúc:
+
+```bash
+klayout "$OUT_A/final/gds/sync_fifo_count.gds" &
+```
+
+```bash
+klayout "$OUT_B/final/gds/sync_fifo_pointer.gds" &
+```
+
+Sau khi cửa sổ KLayout xuất hiện:
+
+1. Quan sát danh sách cell.
+2. Chọn top cell sync_fifo_count hoặc sync_fifo_pointer.
+3. Sử dụng chức năng Zoom Fit để xem toàn bộ layout.
+4. Phóng to để quan sát các standard cell.
+5. Sử dụng danh sách Layers để bật hoặc tắt các lớp hiển thị.
+6. Quan sát vùng bố trí cell, đường kết nối và mạng cấp nguồn.
+
+Không chỉnh sửa hoặc lưu đè file GDSII.
+
+Việc quan sát layout không thay thế kiểm tra DRC và LVS.
+
+### 26.15. Kiểm tra DRC và LVS
+
+```bash
+cat "$FULL_ROOT/reproduction_summary/physical/A_key_metrics.txt"
+```
+
+```bash
+cat "$FULL_ROOT/reproduction_summary/physical/B_key_metrics.txt"
+```
+
+Đọc báo cáo kiểm tra vật lý:
+
+```bash
+less "$FULL_ROOT/reproduction_summary/physical/A_manufacturability.rpt"
+```
+
+```bash
+less "$FULL_ROOT/reproduction_summary/physical/B_manufacturability.rpt"
+```
+
+Kết quả tham chiếu:
+
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Magic DRC | 0 | 0 |
+| LVS errors | 0 | 0 |
+| Pin antenna violations | 0 | 0 |
+| Net antenna violations | 0 | 0 |
+| Clock fanout violations | 6 | 6 |
+
+Cả hai kiến trúc vẫn còn sáu vi phạm giới hạn fanout trên mạng clock. Không được diễn giải kết quả DRC/LVS đạt thành thiết kế đã hoàn toàn sẵn sàng chế tạo.
+
+### 26.16. Đọc kết quả STA
+
+STA được thực hiện tự động tại công đoạn 10 bằng scripts/run_postroute_sta.sh trên dữ liệu vật lý vừa tạo.
+
+```bash
+grep -H -E \
+'period_min|SETUP_WNS_NS|SETUP_TNS_NS|HOLD_WNS_NS|HOLD_TNS_NS' \
+"$FULL_ROOT"/reproduction_summary/sta/*.log
+```
+
+Kết quả tham chiếu:
+
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Setup WNS (ns) | 13.380897 | 13.414628 |
+| Hold WNS (ns) | 0.340383 | 0.301747 |
+| Setup TNS (ns) | 0 | 0 |
+| Hold TNS (ns) | 0 | 0 |
+| Fmax (MHz) | 352.34 | 331.60 |
+
+WNS biểu thị độ dư thời gian nhỏ nhất trong phạm vi phân tích.
+
+TNS biểu thị tổng độ dư thời gian âm của các đường vi phạm.
+
+Setup và hold WNS không âm, TNS bằng 0 cho thấy các ràng buộc tương ứng được đáp ứng trong điều kiện khảo sát.
+
+Fmax là giá trị ước lượng từ STA, không phải tần số đo trên chip thực tế.
+
+### 26.17. Đọc kết quả phân tích công suất
+
+Công đoạn 11 sử dụng scripts/run_power_streaming.sh để tạo dữ liệu hoạt động mức cổng.
+
+Công đoạn 12 sử dụng scripts/run_power_analysis.sh để ước lượng công suất.
+
+Xem nhật ký mô phỏng streaming:
+
+```bash
+less "$FULL_ROOT/logs/power_streaming.log"
+```
+
+Xem báo cáo công suất:
+
+```bash
+cat "$FULL_ROOT/reproduction_summary/power/A_power.txt"
+```
+
+```bash
+cat "$FULL_ROOT/reproduction_summary/power/B_power.txt"
+```
+
+Điều kiện đánh giá:
+
+- Công nghệ SKY130A.
+- Góc công nghệ TT.
+- Điện áp 1.80 V.
+- Nhiệt độ 25 độ C.
+- Tần số 50 MHz.
+- Workload streaming 10000 chu kỳ.
+- Gate-level zero-delay VCD.
+- Nominal SPEF.
+
+Kết quả tham chiếu:
+
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Total power (mW) | 0.7157553 | 0.7122506 |
+
+FIFO B giảm khoảng 0.49% công suất ước lượng so với FIFO A trong điều kiện khảo sát.
+
+### 26.18. Đối chiếu kết quả PPA
+
+Chạy chương trình đối chiếu đã có trên GitHub:
+
+```bash
+cd ~/datn-a4-t01
+
+python3 scripts/check_reproduced_results.py \
+"$FULL_ROOT/reproduction_summary"
+```
+
+Chương trình đọc kết quả của lần chạy mới và so sánh với số liệu tham chiếu.
+
+Kết quả kỳ vọng:
+
+```text
+FUNCTIONAL_EVIDENCE_PASS
+REPRODUCTION_VALIDATION_PASS
+```
+
+Kiểm tra số chỉ tiêu MATCH trong nhật ký của lần chạy:
+
+```bash
+grep 'MATCH' \
+"$FULL_ROOT/reproduction_summary/reproduction_validation.log"
+```
+
+Mục tiêu là 22/22 chỉ tiêu MATCH trong dung sai quy định.
+
+Đọc báo cáo tổng hợp:
+
+```bash
+cat "$FULL_ROOT/reproduction_summary/REPRODUCTION_RESULTS.md"
+```
+
+Không sửa số liệu tham chiếu để ép kết quả MATCH.
+
+### 26.19. Chạy chương trình demo
+
+```bash
+cd ~/datn-a4-t01
+bash demo/run_demo.sh
+```
+
+Terminal sẽ hiển thị menu trình diễn đồ án.
+
+Các mục LIVE thực hiện kiểm chứng trực tiếp.
+
+Các mục SAVED mở dữ liệu đã lưu.
+
+Các mục REPORT hiển thị báo cáo.
+
+Chương trình demo phục vụ quan sát và trình bày. Kết quả SAVED hoặc REPORT không mặc nhiên là kết quả của lần tái lập mới.
+
+### 26.20. Tiêu chí hoàn thành
+
+Người thực hiện chỉ xác nhận hoàn thành tái lập sau khi kiểm tra:
+
+- Môi trường và mã nguồn đúng phiên bản.
+- Kiểm chứng chức năng A/B đạt.
+- T16 đạt 16/16 lượt.
+- T17 đạt 8/8 lượt.
+- Tổng số lỗi kiểm chứng bằng 0.
+- Hai file GDSII mới được tạo.
+- Báo cáo STA và Power được tạo từ dữ liệu vật lý mới.
+- 22/22 chỉ tiêu đối chiếu đạt MATCH.
+- Các ngoại lệ clock fanout được ghi nhận.
+- Nhật ký và báo cáo tổng hợp được lưu lại.
+
+Kết quả trên máy độc lập phải được xác nhận bằng nhật ký thực tế của chính máy đó.
