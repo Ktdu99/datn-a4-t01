@@ -7,6 +7,184 @@
 **Giảng viên hướng dẫn:** ThS. Đinh Văn Nam
 **Năm học:** 2026–2027
 **Loại:** Đồ án tốt nghiệp
+---
+
+## BẮT ĐẦU TẠI ĐÂY
+
+**Bạn chưa từng sử dụng Ubuntu, Docker, OpenLane hoặc thiết kế vi mạch?**
+
+Hãy đọc tài liệu hướng dẫn từng bước dưới đây.
+
+### [HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY ĐỒ ÁN TỪ MÁY MỚI](BAT_DAU.md)
+
+Tài liệu bao gồm:
+
+- Cài Ubuntu hoặc WSL2.
+- Cài Git và tải mã nguồn.
+- Cài công cụ mô phỏng.
+- Cài Docker.
+- Tự động tải OpenLane và SKY130A.
+- Kiểm chứng chức năng FIFO A/B.
+- Tạo mới hai layout GDSII.
+- Phân tích STA và công suất.
+- So sánh kết quả với dữ liệu tham chiếu.
+- Xử lý các lỗi thường gặp.
+
+---
+
+## QUICK START — CHẠY NHANH ĐỒ ÁN
+
+### Bước 1. Tải mã nguồn
+
+Thực hiện trong Ubuntu đã cài Git.
+
+```bash
+git clone --branch feature/fifo-ip --single-branch \
+https://github.com/Ktdu99/datn-a4-t01.git
+
+cd datn-a4-t01
+```
+
+### Bước 2. Cài công cụ cơ bản
+
+```bash
+bash fifo.sh install
+```
+
+### Bước 3. Mô phỏng thử FIFO A/B
+
+```bash
+bash fifo.sh quick
+```
+
+Kết quả mong đợi:
+
+```text
+FIFO_AB_DEMO_PASS
+```
+
+### Bước 4. Kiểm chứng mở rộng
+
+```bash
+bash fifo.sh rtl
+```
+
+Kết quả mong đợi:
+
+```text
+RTL_MATRIX_COMPLETE
+```
+
+### Bước 5. Chuẩn bị môi trường thiết kế ASIC
+
+Cài đặt và khởi động Docker theo
+[hướng dẫn chi tiết](BAT_DAU.md) trước khi chạy.
+
+```bash
+bash fifo.sh setup
+```
+
+```bash
+bash fifo.sh check
+```
+
+### Bước 6. Tái lập toàn bộ RTL đến GDSII
+
+```bash
+bash fifo.sh full
+```
+
+Kết quả mong đợi:
+
+```text
+REPRODUCTION_VALIDATION_PASS
+FULL_RTL_TO_GDSII_REPRODUCTION_PASS
+FIFO_AB_COMPLETE
+```
+
+### Bước 7. Đọc kết quả vừa tạo
+
+```bash
+RUN_DIR="$(cat ~/fifo_latest_full_reproduction.txt)"
+
+cat "$RUN_DIR/reproduction_summary/REPRODUCTION_RESULTS.md"
+```
+
+### Bước 8. Quan sát hai layout GDSII
+
+```bash
+bash fifo.sh gui
+```
+
+```bash
+bash fifo.sh view
+```
+
+---
+
+## KẾT QUẢ THAM CHIẾU
+
+| Chỉ tiêu | FIFO A | FIFO B |
+|---|---:|---:|
+| Số cell sau tổng hợp | 600 | 573 |
+| Mapped area (µm²) | 7130,5888 | 6904,1216 |
+| Fmax (MHz) | 352,34 | 331,60 |
+| Total power (mW) | 0,7157553 | 0,7122506 |
+| Magic DRC | 0 | 0 |
+| LVS | 0 | 0 |
+| Clock fanout violations | 6 | 6 |
+
+Điều kiện so sánh gồm SKY130A, sky130_fd_sc_hd,
+FIFO 16 × 8 bit, 50 MHz và chiến lược AREA 0.
+
+Công suất được ước lượng tại TT, 25 °C, 1,80 V
+với tải streaming 10000 chu kỳ, VCD mức cổng không trễ
+và SPEF danh định.
+
+---
+
+## TRẠNG THÁI KIỂM NGHIỆM KHẢ NĂNG TÁI LẬP
+
+| Nội dung | Trạng thái |
+|---|---|
+| Kiểm chứng chức năng FIFO A/B | PASS |
+| Kiểm chứng T16 | 16/16 PASS |
+| Kiểm chứng T17 | 8/8 PASS |
+| Kiểm tra toàn vẹn 23 tệp đầu vào | PASS |
+| Tự động tải mới OpenLane | PASS |
+| Tự động tải mới SKY130A | PASS |
+| Tạo GDSII kiến trúc A | PASS |
+| Tạo GDSII kiến trúc B | PASS |
+| Phân tích STA | PASS |
+| Phân tích công suất | PASS |
+| Đối chiếu 22 chỉ tiêu | MATCH |
+| Kiểm nghiệm trên máy độc lập | Chưa xác nhận |
+
+Ngày 25/12/2026, quy trình đã được chạy thành công
+trên máy phát triển với OpenLane và PDK được tải mới
+trong thư mục riêng, sử dụng Docker image tham chiếu
+đã có sẵn.
+
+Thời gian chạy luồng đầy đủ trong lần thử này là 292 giây.
+
+Kết quả còn sáu vi phạm clock fanout trên mỗi kiến trúc.
+
+---
+
+## TÀI LIỆU TRUY CẬP NHANH
+
+| Tài liệu | Liên kết |
+|---|---|
+| Hướng dẫn người mới | [BAT_DAU.md](BAT_DAU.md) |
+| Chương trình tái lập | [fifo.sh](fifo.sh) |
+| Quản lý môi trường | [reproducibility](reproducibility/) |
+| Chương trình demo | [demo/run_demo.sh](demo/run_demo.sh) |
+| Hướng dẫn demo | [demo/README.md](demo/README.md) |
+| Kịch bản bảo vệ | [DEFENSE_RUNBOOK.md](demo/DEFENSE_RUNBOOK.md) |
+| Tái lập RTL đến GDSII | [RTL_TO_GDSII_REPRODUCTION.md](docs/RTL_TO_GDSII_REPRODUCTION.md) |
+| Kết quả tham chiếu | [REPRODUCTION_RESULTS.md](results/reproduction_summary/REPRODUCTION_RESULTS.md) |
+
+---
 
 ## 1. Giới thiệu đề tài
 
