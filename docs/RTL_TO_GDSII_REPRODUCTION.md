@@ -1808,10 +1808,10 @@ Dạng sóng này được tạo từ gate-level netlist, khác với dạng só
 Sau khi workspace analysis đã được chuẩn bị:
 
 ```bash
-cd "$FULL_ROOT/analysis"
 FULL_ROOT="$(cat "$HOME/fifo_latest_full_reproduction.txt")"
 source "$FULL_ROOT/environment/setup_env.sh"
 export FIFO_PDK="$PDK_ROOT/sky130A"
+cd "$FULL_ROOT/analysis"
 bash scripts/run_power_streaming.sh
 ```
 
@@ -1898,10 +1898,10 @@ FIFO B giảm khoảng 0,49% công suất so với FIFO A trong điều kiện k
 ### 33.9. Chạy riêng phân tích công suất khi cần
 
 ```bash
-cd "$FULL_ROOT/analysis"
 FULL_ROOT="$(cat "$HOME/fifo_latest_full_reproduction.txt")"
 source "$FULL_ROOT/environment/setup_env.sh"
 export FIFO_PDK="$PDK_ROOT/sky130A"
+cd "$FULL_ROOT/analysis"
 ```
 
 Sử dụng thư mục VCD hợp lệ đã xác định:
