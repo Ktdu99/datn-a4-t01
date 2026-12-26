@@ -1,0 +1,11 @@
+VCD info: dumpfile /home/ktdung/fifo-a09-9MU5qW6X/results/a09_simulation/idle/run_QfCV87fK/B_activity.vcd opened for output.
+WORKLOAD=idle
+MEASURED_CYCLES=10000
+MIN_OCCUPANCY=8
+MAX_OCCUPANCY=8
+FINAL_OCCUPANCY=8
+WRITES=0
+READS=0
+ERRORS=0
+POWER_WORKLOAD_PASS
+tb/tb_fifo_power_a09.sv:285: $finish called at 200911000 (1ps)

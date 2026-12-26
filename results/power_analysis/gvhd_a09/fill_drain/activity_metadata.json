@@ -1,0 +1,27 @@
+{
+  "workload": "fill_drain",
+  "activity_model": "gate_level_zero_delay",
+  "qualification": "REVIEW_REQUIRED",
+  "files": [
+    {
+      "architecture": "A",
+      "source": "/home/ktdung/fifo-a09-9MU5qW6X/results/a09_simulation/fill_drain/run_P2jbbRYL/A_activity.vcd",
+      "source_sha256": "eb7d3bcac37aca7ce404b6be836a6a380da6bc36d49299b4749f3de9928454fa",
+      "normalized_file": "A_activity_zero.vcd",
+      "normalized_sha256": "32d2fa97ccea3975264f84888ed022942a4ac40e0061d687051669c6a95ff29b",
+      "first_timestamp": 891000,
+      "last_timestamp": 200891000,
+      "duration_ticks": 200000000
+    },
+    {
+      "architecture": "B",
+      "source": "/home/ktdung/fifo-a09-9MU5qW6X/results/a09_simulation/fill_drain/run_P2jbbRYL/B_activity.vcd",
+      "source_sha256": "b4f2a6495c444f74cc364d81168784eb5b21dbb4878616afd1087f15cbd91c07",
+      "normalized_file": "B_activity_zero.vcd",
+      "normalized_sha256": "ca104c7b0d4d5f70a5a9abd059eafb2782b8010059a35c5880c2410dafa1a017",
+      "first_timestamp": 891000,
+      "last_timestamp": 200891000,
+      "duration_ticks": 200000000
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "workload": "idle",
+  "activity_model": "gate_level_zero_delay",
+  "qualification": "REVIEW_REQUIRED",
+  "files": [
+    {
+      "architecture": "A",
+      "source": "/home/ktdung/fifo-a09-9MU5qW6X/results/a09_simulation/idle/run_QfCV87fK/A_activity.vcd",
+      "source_sha256": "9f9dbdf7687473662f39a06a50287e2b7b78d1fd85133e3b4cac366e35d964fe",
+      "normalized_file": "A_activity_zero.vcd",
+      "normalized_sha256": "b8d4a7f47b514066bede5af3cd3eb0a315d56ebf37777698c4b40b003c4298e5",
+      "first_timestamp": 911000,
+      "last_timestamp": 200911000,
+      "duration_ticks": 200000000
+    },
+    {
+      "architecture": "B",
+      "source": "/home/ktdung/fifo-a09-9MU5qW6X/results/a09_simulation/idle/run_QfCV87fK/B_activity.vcd",
+      "source_sha256": "e3b562c6c106074c7967aecb39f84401548bad7709a8338820429f9598aa7269",
+      "normalized_file": "B_activity_zero.vcd",
+      "normalized_sha256": "01005dce02b3c0aaa969c6f2eabd428d0e92ccc7610e2483827a225f6a7dfa72",
+      "first_timestamp": 911000,
+      "last_timestamp": 200911000,
+      "duration_ticks": 200000000
+    }
+  ]
+}

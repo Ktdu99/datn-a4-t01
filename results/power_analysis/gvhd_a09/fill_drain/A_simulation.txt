@@ -1,0 +1,11 @@
+VCD info: dumpfile /home/ktdung/fifo-a09-9MU5qW6X/results/a09_simulation/fill_drain/run_P2jbbRYL/A_activity.vcd opened for output.
+WORKLOAD=fill_drain
+MEASURED_CYCLES=10000
+MIN_OCCUPANCY=0
+MAX_OCCUPANCY=16
+FINAL_OCCUPANCY=8
+WRITES=5000
+READS=5000
+ERRORS=0
+POWER_WORKLOAD_PASS
+tb/tb_fifo_power_a09.sv:285: $finish called at 200891000 (1ps)
