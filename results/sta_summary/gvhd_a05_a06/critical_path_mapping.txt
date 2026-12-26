@@ -1,0 +1,36 @@
+===== FIFO A =====
+ sky130_fd_sc_hd__dfxtp_1 _1045_ (.CLK(clknet_4_11_0_clk),
+    .D(_0149_),
+    .Q(\data_count[3] ));
+ sky130_fd_sc_hd__dfxtp_4 _1046_ (.CLK(clknet_4_11_0_clk),
+    .D(_0150_),
+ sky130_fd_sc_hd__dfxtp_4 _1046_ (.CLK(clknet_4_11_0_clk),
+    .D(_0150_),
+    .Q(\data_count[4] ));
+ sky130_fd_sc_hd__clkbuf_16 clkbuf_0_clk (.A(clk),
+    .X(clknet_0_clk));
+ sky130_fd_sc_hd__dfxtp_2 _1044_ (.CLK(clknet_4_11_0_clk),
+    .D(_0148_),
+    .Q(\data_count[2] ));
+ sky130_fd_sc_hd__dfxtp_1 _1045_ (.CLK(clknet_4_11_0_clk),
+    .D(_0149_),
+ sky130_fd_sc_hd__dfxtp_1 _0905_ (.CLK(clknet_4_6_0_clk),
+    .D(_0009_),
+    .Q(\memory[2][0] ));
+ sky130_fd_sc_hd__dfxtp_1 _0906_ (.CLK(clknet_4_13_0_clk),
+    .D(_0010_),
+===== FIFO B =====
+ sky130_fd_sc_hd__dfxtp_1 _983_ (.CLK(clknet_4_12_0_clk),
+    .D(_135_),
+    .Q(\read_pointer[0] ));
+ sky130_fd_sc_hd__dfxtp_2 _984_ (.CLK(clknet_4_12_0_clk),
+    .D(_136_),
+ sky130_fd_sc_hd__dfxtp_1 _879_ (.CLK(clknet_4_10_0_clk),
+    .D(_031_),
+    .Q(net21));
+ sky130_fd_sc_hd__dfxtp_1 _880_ (.CLK(clknet_4_2_0_clk),
+    .D(_032_),
+ sky130_fd_sc_hd__clkbuf_4 output21 (.A(net21),
+    .X(rd_data[6]));
+ sky130_fd_sc_hd__clkbuf_4 output22 (.A(net22),
+    .X(rd_data[7]));

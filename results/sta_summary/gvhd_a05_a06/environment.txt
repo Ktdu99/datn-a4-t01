@@ -1,0 +1,25 @@
+FIFO IP - A05 AND A06 VALIDATION
+2026-12-26T18:59:37+07:00
+SOURCE_COMMIT=7c6c9fdfceadf814899c78b295306e0946a2b05b
+===== OPERATING SYSTEM =====
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+===== DOCKER =====
+Docker version 29.8.0, build 88096ef
+===== DOCKER IMAGE ID =====
+sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+===== PDK REVISION =====
+0fe599b2afb6708d281543108caf8310912f54af
+===== OPENLANE COMMIT =====
+ff5509f65b17bfa4068d5336495ab1718987ff69
