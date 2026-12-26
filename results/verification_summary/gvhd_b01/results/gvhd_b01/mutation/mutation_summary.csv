@@ -1,0 +1,13 @@
+mutation,architecture,description,detected_runs,total_runs,status
+M01,A,Early full,2,2,DETECTED
+M02,A,Write when full,2,2,DETECTED
+M03,A,Read when empty,2,2,DETECTED
+M04,A,Disable overflow,2,2,DETECTED
+M05,A,Incorrect simultaneous count,2,2,DETECTED
+M06,A,Corrupt read data,2,2,DETECTED
+M07,B,Ignore wrap bit in full,2,2,DETECTED
+M08,B,Ignore wrap bit in empty,2,2,DETECTED
+M09,B,Incorrect write pointer increment,2,2,DETECTED
+M10,B,Read when empty,2,2,DETECTED
+M11,B,Disable underflow,2,2,DETECTED
+M12,B,Incorrect reset data,2,2,DETECTED

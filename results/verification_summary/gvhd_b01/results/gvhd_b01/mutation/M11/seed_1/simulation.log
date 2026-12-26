@@ -1,0 +1,38 @@
+VCD info: dumpfile t17.vcd opened for output.
+[FAIL] cycle=42 B.underflow actual=0 expected=1
+[FAIL] cycle=42 A/B.underflow actual=1 expected=0
+[FAIL] cycle=43 B.underflow actual=0 expected=1
+[FAIL] cycle=43 A/B.underflow actual=1 expected=0
+[FAIL] cycle=284 B.underflow actual=0 expected=1
+[FAIL] cycle=284 A/B.underflow actual=1 expected=0
+[FAIL] cycle=285 B.underflow actual=0 expected=1
+[FAIL] cycle=285 A/B.underflow actual=1 expected=0
+[FAIL] cycle=296 B.underflow actual=0 expected=1
+[FAIL] cycle=296 A/B.underflow actual=1 expected=0
+[FAIL] cycle=299 B.underflow actual=0 expected=1
+[FAIL] cycle=299 A/B.underflow actual=1 expected=0
+[FAIL] cycle=301 B.underflow actual=0 expected=1
+[FAIL] cycle=301 A/B.underflow actual=1 expected=0
+[FAIL] cycle=303 B.underflow actual=0 expected=1
+[FAIL] cycle=303 A/B.underflow actual=1 expected=0
+[FAIL] cycle=318 B.underflow actual=0 expected=1
+[FAIL] cycle=318 A/B.underflow actual=1 expected=0
+[FAIL] cycle=319 B.underflow actual=0 expected=1
+[FAIL] cycle=319 A/B.underflow actual=1 expected=0
+T17_DATA_WIDTH=8
+T17_DEPTH=16
+T17_SEED=1
+T17_CYCLES=2151
+T17_CHECKS=32295
+T17_ERRORS=54
+T17_WRITES=1083
+T17_READS=1075
+T17_OVERFLOWS=47
+T17_UNDERFLOWS=27
+T17_SIMULTANEOUS=509
+T17_FULL_BOTH=25
+T17_EMPTY_BOTH=11
+T17_WRAPS=133
+T17_RESETS=2
+FATAL: /home/ktdung/fifo-b01-NJURvCPg/tb/tb_fifo_equivalence.sv:332: T17_EQUIVALENCE_FAIL
+       Time: 43191000  Scope: tb_fifo_equivalence

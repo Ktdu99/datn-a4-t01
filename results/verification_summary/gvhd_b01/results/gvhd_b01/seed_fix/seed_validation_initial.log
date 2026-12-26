@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/ktdung/fifo-b01-NJURvCPg/scripts/check_b01_seed.py", line 135, in <module>
+    assert normalize(before) == normalize(after), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('A', 1, 'Simulation log changed')

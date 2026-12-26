@@ -1,0 +1,38 @@
+VCD info: dumpfile t17.vcd opened for output.
+[FAIL] cycle=18 A.rd_data actual=5a expected=a5
+[FAIL] cycle=18 A/B.rd_data actual=5a expected=a5
+[FAIL] cycle=19 A.rd_data actual=59 expected=a6
+[FAIL] cycle=19 A/B.rd_data actual=59 expected=a6
+[FAIL] cycle=20 A.rd_data actual=58 expected=a7
+[FAIL] cycle=20 A/B.rd_data actual=58 expected=a7
+[FAIL] cycle=21 A.rd_data actual=57 expected=a8
+[FAIL] cycle=21 A/B.rd_data actual=57 expected=a8
+[FAIL] cycle=22 A.rd_data actual=56 expected=a9
+[FAIL] cycle=22 A/B.rd_data actual=56 expected=a9
+[FAIL] cycle=23 A.rd_data actual=55 expected=aa
+[FAIL] cycle=23 A/B.rd_data actual=55 expected=aa
+[FAIL] cycle=24 A.rd_data actual=54 expected=ab
+[FAIL] cycle=24 A/B.rd_data actual=54 expected=ab
+[FAIL] cycle=25 A.rd_data actual=53 expected=ac
+[FAIL] cycle=25 A/B.rd_data actual=53 expected=ac
+[FAIL] cycle=26 A.rd_data actual=52 expected=ad
+[FAIL] cycle=26 A/B.rd_data actual=52 expected=ad
+[FAIL] cycle=27 A.rd_data actual=51 expected=ae
+[FAIL] cycle=27 A/B.rd_data actual=51 expected=ae
+T17_DATA_WIDTH=8
+T17_DEPTH=16
+T17_SEED=1
+T17_CYCLES=2151
+T17_CHECKS=32295
+T17_ERRORS=4262
+T17_WRITES=1083
+T17_READS=1075
+T17_OVERFLOWS=47
+T17_UNDERFLOWS=27
+T17_SIMULTANEOUS=509
+T17_FULL_BOTH=25
+T17_EMPTY_BOTH=11
+T17_WRAPS=133
+T17_RESETS=2
+FATAL: /home/ktdung/fifo-b01-NJURvCPg/tb/tb_fifo_equivalence.sv:332: T17_EQUIVALENCE_FAIL
+       Time: 43191000  Scope: tb_fifo_equivalence

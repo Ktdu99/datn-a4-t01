@@ -1,0 +1,14 @@
+FIFO A | seed=1 | signals=10 | events=46750 | MATCH
+FIFO A | seed=2 | signals=10 | events=46808 | MATCH
+FIFO A | seed=3 | signals=10 | events=46848 | MATCH
+FIFO A | seed=4 | signals=10 | events=46981 | MATCH
+FIFO A | seed=5 | signals=10 | events=46667 | MATCH
+FIFO A | seed=20260924 | signals=10 | events=46606 | MATCH
+FIFO B | seed=1 | signals=10 | events=46750 | MATCH
+FIFO B | seed=2 | signals=10 | events=46808 | MATCH
+FIFO B | seed=3 | signals=10 | events=46848 | MATCH
+FIFO B | seed=4 | signals=10 | events=46981 | MATCH
+FIFO B | seed=5 | signals=10 | events=46667 | MATCH
+FIFO B | seed=20260924 | signals=10 | events=46606 | MATCH
+VCD_MATCHED_PAIRS = 12/12
+B01_SEED_WAVEFORM_EQUIVALENCE_PASS

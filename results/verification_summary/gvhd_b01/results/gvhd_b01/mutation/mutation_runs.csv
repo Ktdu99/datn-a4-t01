@@ -1,0 +1,27 @@
+mutation,architecture,description,seed,cycles,checks,errors,status,first_failure
+BASELINE,AB,Original RTL,1,2151,32295,0,PASS,
+BASELINE,AB,Original RTL,20260924,2154,32340,0,PASS,
+M01,A,Early full,1,2151,32295,1918,DETECTED,[FAIL] cycle=15 A.full actual=1 expected=0
+M01,A,Early full,20260924,2154,32340,2526,DETECTED,[FAIL] cycle=15 A.full actual=1 expected=0
+M02,A,Write when full,1,2151,32295,3896,DETECTED,[FAIL] cycle=17 A.full actual=0 expected=1
+M02,A,Write when full,20260924,2154,32340,3340,DETECTED,[FAIL] cycle=17 A.full actual=0 expected=1
+M03,A,Read when empty,1,2151,32295,2860,DETECTED,[FAIL] cycle=42 A.empty actual=0 expected=1
+M03,A,Read when empty,20260924,2154,32340,2544,DETECTED,[FAIL] cycle=42 A.empty actual=0 expected=1
+M04,A,Disable overflow,1,2151,32295,94,DETECTED,[FAIL] cycle=17 A.overflow actual=0 expected=1
+M04,A,Disable overflow,20260924,2154,32340,88,DETECTED,[FAIL] cycle=17 A.overflow actual=0 expected=1
+M05,A,Incorrect simultaneous count,1,2151,32295,6168,DETECTED,[FAIL] cycle=33 A.empty actual=1 expected=0
+M05,A,Incorrect simultaneous count,20260924,2154,32340,6142,DETECTED,[FAIL] cycle=33 A.empty actual=1 expected=0
+M06,A,Corrupt read data,1,2151,32295,4262,DETECTED,[FAIL] cycle=18 A.rd_data actual=5a expected=a5
+M06,A,Corrupt read data,20260924,2154,32340,4272,DETECTED,[FAIL] cycle=18 A.rd_data actual=5a expected=a5
+M07,B,Ignore wrap bit in full,1,2151,32295,16786,DETECTED,[FAIL] cycle=0 B.full actual=1 expected=0
+M07,B,Ignore wrap bit in full,20260924,2154,32340,16812,DETECTED,[FAIL] cycle=0 B.full actual=1 expected=0
+M08,B,Ignore wrap bit in empty,1,2151,32295,14564,DETECTED,[FAIL] cycle=16 B.empty actual=1 expected=0
+M08,B,Ignore wrap bit in empty,20260924,2154,32340,13982,DETECTED,[FAIL] cycle=16 B.empty actual=1 expected=0
+M09,B,Incorrect write pointer increment,1,2151,32295,5348,DETECTED,[FAIL] cycle=8 B.full actual=1 expected=0
+M09,B,Incorrect write pointer increment,20260924,2154,32340,5228,DETECTED,[FAIL] cycle=8 B.full actual=1 expected=0
+M10,B,Read when empty,1,2151,32295,2860,DETECTED,[FAIL] cycle=42 B.empty actual=0 expected=1
+M10,B,Read when empty,20260924,2154,32340,2544,DETECTED,[FAIL] cycle=42 B.empty actual=0 expected=1
+M11,B,Disable underflow,1,2151,32295,54,DETECTED,[FAIL] cycle=42 B.underflow actual=0 expected=1
+M11,B,Disable underflow,20260924,2154,32340,26,DETECTED,[FAIL] cycle=42 B.underflow actual=0 expected=1
+M12,B,Incorrect reset data,1,2151,32295,44,DETECTED,[FAIL] cycle=0 B.rd_data actual=ff expected=00
+M12,B,Incorrect reset data,20260924,2154,32340,40,DETECTED,[FAIL] cycle=0 B.rd_data actual=ff expected=00

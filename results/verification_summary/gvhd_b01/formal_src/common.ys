@@ -1,0 +1,17 @@
+read_verilog -sv formal_src/sync_fifo_count.v
+read_verilog -sv formal_src/sync_fifo_pointer.v
+read_verilog -sv formal_src/fifo_formal.sv
+
+prep -top fifo_formal -flatten
+
+memory_map
+
+opt
+
+dffunmap
+
+opt_clean
+
+check -assert
+
+select -module fifo_formal

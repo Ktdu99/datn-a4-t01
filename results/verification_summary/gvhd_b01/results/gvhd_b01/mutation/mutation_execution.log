@@ -1,0 +1,36 @@
+BASELINE AB  seed=1          errors=0      PASS
+BASELINE AB  seed=20260924   errors=0      PASS
+M01      A   seed=1          errors=1918   DETECTED
+M01      A   seed=20260924   errors=2526   DETECTED
+M02      A   seed=1          errors=3896   DETECTED
+M02      A   seed=20260924   errors=3340   DETECTED
+M03      A   seed=1          errors=2860   DETECTED
+M03      A   seed=20260924   errors=2544   DETECTED
+M04      A   seed=1          errors=94     DETECTED
+M04      A   seed=20260924   errors=88     DETECTED
+M05      A   seed=1          errors=6168   DETECTED
+M05      A   seed=20260924   errors=6142   DETECTED
+M06      A   seed=1          errors=4262   DETECTED
+M06      A   seed=20260924   errors=4272   DETECTED
+M07      B   seed=1          errors=16786  DETECTED
+M07      B   seed=20260924   errors=16812  DETECTED
+M08      B   seed=1          errors=14564  DETECTED
+M08      B   seed=20260924   errors=13982  DETECTED
+M09      B   seed=1          errors=5348   DETECTED
+M09      B   seed=20260924   errors=5228   DETECTED
+M10      B   seed=1          errors=2860   DETECTED
+M10      B   seed=20260924   errors=2544   DETECTED
+M11      B   seed=1          errors=54     DETECTED
+M11      B   seed=20260924   errors=26     DETECTED
+M12      B   seed=1          errors=44     DETECTED
+M12      B   seed=20260924   errors=40     DETECTED
+
+===== B01 MUTATION SUMMARY =====
+BASELINE_RUNS = 2
+TOTAL_MUTATIONS = 12
+TOTAL_MUTATION_RUNS = 24
+DETECTED_MUTATIONS = 12/12
+DETECTED_RUNS = 24/24
+MUTATION_SCORE = 100.00%
+ORIGINAL_RTL_UNCHANGED_PASS
+B01_ALL_MUTATIONS_DETECTED_PASS

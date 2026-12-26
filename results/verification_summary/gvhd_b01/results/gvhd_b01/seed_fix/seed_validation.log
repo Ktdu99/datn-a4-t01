@@ -1,0 +1,18 @@
+FIFO A | seed=1 | before=69070 | after=1 | MATCH | Errors=0
+FIFO A | seed=2 | before=138139 | after=2 | MATCH | Errors=0
+FIFO A | seed=3 | before=207208 | after=3 | MATCH | Errors=0
+FIFO A | seed=4 | before=276277 | after=4 | MATCH | Errors=0
+FIFO A | seed=5 | before=345346 | after=5 | MATCH | Errors=0
+FIFO A | seed=20260924 | before=-757578739 | after=20260924 | MATCH | Errors=0
+FIFO B | seed=1 | before=69070 | after=1 | MATCH | Errors=0
+FIFO B | seed=2 | before=138139 | after=2 | MATCH | Errors=0
+FIFO B | seed=3 | before=207208 | after=3 | MATCH | Errors=0
+FIFO B | seed=4 | before=276277 | after=4 | MATCH | Errors=0
+FIFO B | seed=5 | before=345346 | after=5 | MATCH | Errors=0
+FIFO B | seed=20260924 | before=-757578739 | after=20260924 | MATCH | Errors=0
+
+TOTAL_SIMULATION_RUNS = 24
+MATCHED_PAIRS = 12/12
+CORRECTED_SEEDS = 12/12
+B01_SEED_CORRECTION_PASS
+B01_REGRESSION_UNCHANGED_PASS
