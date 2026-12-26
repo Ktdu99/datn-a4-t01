@@ -1,0 +1,40 @@
+SOURCE_FILES=26
+CLOCK_PERIOD_NS=20; CLOCK_MHZ=50
+
+=== a08_pvt_rc.csv ===
+FIFO,PVT,RC,setup_ns,hold_ns,slew,cap,fanout
+A,SS,min,11.06,0.88,0,0,6
+B,SS,min,11.44,0.81,0,0,6
+A,SS,nom,10.96,0.88,0,0,6
+B,SS,nom,11.36,0.82,0,0,6
+A,SS,max,10.88,0.89,3,0,6
+B,SS,max,11.28,0.83,0,0,6
+A,TT,min,13.43,0.34,0,0,6
+B,TT,min,13.46,0.30,0,0,6
+A,TT,nom,13.38,0.34,0,0,6
+B,TT,nom,13.41,0.30,0,0,6
+A,TT,max,13.33,0.35,0,0,6
+B,TT,max,13.37,0.31,0,0,6
+A,FF,min,14.28,0.13,0,0,6
+B,FF,min,14.27,0.09,0,0,6
+A,FF,nom,14.25,0.13,0,0,6
+B,FF,nom,14.24,0.10,0,0,6
+A,FF,max,14.22,0.14,0,0,6
+B,FF,max,14.20,0.10,0,0,6
+
+=== a08_pvt_worst.csv ===
+PVT,FIFO,setup_worst_ns,hold_worst_ns,max_slew,max_cap,max_fanout
+SS,A,10.88,0.88,3,0,6
+SS,B,11.28,0.81,0,0,6
+TT,A,13.33,0.34,0,0,6
+TT,B,13.37,0.30,0,0,6
+FF,A,14.22,0.13,0,0,6
+FF,B,14.20,0.09,0,0,6
+
+=== a08_slew_violations.csv ===
+FIFO,PVT,RC,pin,limit_ns,slew_ns,slack_ns,source
+A,SS,max,output12/A,0.75,0.77,-0.02,openlane/sync_fifo_count_phys/runs/PHYS_A_50MHZ/reports/signoff/28-mca/rcx_max_sta.checks.rpt
+A,SS,max,_0482_/C,0.75,0.77,-0.02,openlane/sync_fifo_count_phys/runs/PHYS_A_50MHZ/reports/signoff/28-mca/rcx_max_sta.checks.rpt
+A,SS,max,_0448_/Y,0.75,0.77,-0.02,openlane/sync_fifo_count_phys/runs/PHYS_A_50MHZ/reports/signoff/28-mca/rcx_max_sta.checks.rpt
+A08_SETUP_HOLD_50MHZ_PASS
+A08_EXTRACTION_PASS
