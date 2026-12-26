@@ -1,0 +1,4 @@
+FIFO,PVT,RC,pin,limit_ns,slew_ns,slack_ns,source
+A,SS,max,output12/A,0.75,0.77,-0.02,openlane/sync_fifo_count_phys/runs/PHYS_A_50MHZ/reports/signoff/28-mca/rcx_max_sta.checks.rpt
+A,SS,max,_0482_/C,0.75,0.77,-0.02,openlane/sync_fifo_count_phys/runs/PHYS_A_50MHZ/reports/signoff/28-mca/rcx_max_sta.checks.rpt
+A,SS,max,_0448_/Y,0.75,0.77,-0.02,openlane/sync_fifo_count_phys/runs/PHYS_A_50MHZ/reports/signoff/28-mca/rcx_max_sta.checks.rpt

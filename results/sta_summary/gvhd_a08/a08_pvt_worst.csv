@@ -1,0 +1,7 @@
+PVT,FIFO,setup_worst_ns,hold_worst_ns,max_slew,max_cap,max_fanout
+SS,A,10.88,0.88,3,0,6
+SS,B,11.28,0.81,0,0,6
+TT,A,13.33,0.34,0,0,6
+TT,B,13.37,0.30,0,0,6
+FF,A,14.22,0.13,0,0,6
+FF,B,14.20,0.09,0,0,6
