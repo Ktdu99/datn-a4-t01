@@ -1,0 +1,11 @@
+case,FIFO,top,clock_period_ns,placement_density,synth_strategy,design_dir
+C0,A,sync_fifo_count,20.0,0.45,AREA 0,openlane/a07_C0_A
+C0,B,sync_fifo_pointer,20.0,0.45,AREA 0,openlane/a07_C0_B
+C1,A,sync_fifo_count,20.0,0.4,AREA 0,openlane/a07_C1_A
+C1,B,sync_fifo_pointer,20.0,0.4,AREA 0,openlane/a07_C1_B
+C2,A,sync_fifo_count,20.0,0.5,AREA 0,openlane/a07_C2_A
+C2,B,sync_fifo_pointer,20.0,0.5,AREA 0,openlane/a07_C2_B
+C3,A,sync_fifo_count,5.0,0.45,AREA 0,openlane/a07_C3_A
+C3,B,sync_fifo_pointer,5.0,0.45,AREA 0,openlane/a07_C3_B
+C4,A,sync_fifo_count,4.0,0.45,AREA 0,openlane/a07_C4_A
+C4,B,sync_fifo_pointer,4.0,0.45,AREA 0,openlane/a07_C4_B

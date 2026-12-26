@@ -1,0 +1,96 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= Typical Corner ===================================
+
+Startpoint: _984_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: full (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock source latency
+                  0.11    0.08    0.08 ^ clk (in)
+     1    0.02                           clk (net)
+                  0.11    0.00    0.08 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+                  0.13    0.23    0.31 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+    16    0.12                           clknet_0_clk (net)
+                  0.13    0.00    0.31 ^ clkbuf_4_12_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+                  0.07    0.18    0.50 ^ clkbuf_4_12_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+    10    0.03                           clknet_4_12_0_clk (net)
+                  0.07    0.00    0.50 ^ _984_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                  0.11    0.41    0.91 v _984_/Q (sky130_fd_sc_hd__dfxtp_2)
+     8    0.04                           read_pointer[1] (net)
+                  0.11    0.00    0.91 v _423_/A (sky130_fd_sc_hd__xor2_1)
+                  0.09    0.21    1.12 v _423_/X (sky130_fd_sc_hd__xor2_1)
+     2    0.01                           _148_ (net)
+                  0.09    0.00    1.12 v _428_/A (sky130_fd_sc_hd__or4_4)
+                  0.12    0.64    1.76 v _428_/X (sky130_fd_sc_hd__or4_4)
+     6    0.03                           _153_ (net)
+                  0.12    0.00    1.76 v _430_/A (sky130_fd_sc_hd__nor2_2)
+                  0.27    0.29    2.05 ^ _430_/Y (sky130_fd_sc_hd__nor2_2)
+     3    0.02                           net13 (net)
+                  0.27    0.00    2.05 ^ output13/A (sky130_fd_sc_hd__clkbuf_4)
+                  0.12    0.28    2.33 ^ output13/X (sky130_fd_sc_hd__clkbuf_4)
+     1    0.04                           full (net)
+                  0.12    0.00    2.33 ^ full (out)
+                                  2.33   data arrival time
+
+                         20.00   20.00   clock clk (rise edge)
+                          0.00   20.00   clock network delay (propagated)
+                         -0.25   19.75   clock uncertainty
+                          0.00   19.75   clock reconvergence pessimism
+                         -4.00   15.75   output external delay
+                                 15.75   data required time
+-----------------------------------------------------------------------------
+                                 15.75   data required time
+                                 -2.33   data arrival time
+-----------------------------------------------------------------------------
+                                 13.42   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= Typical Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= Typical Corner ===================================
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_4_1_0_clk/X                       10     12     -2 (VIOLATED)
+clkbuf_4_2_0_clk/X                       10     12     -2 (VIOLATED)
+clkbuf_4_8_0_clk/X                       10     12     -2 (VIOLATED)
+clkbuf_4_5_0_clk/X                       10     11        (VIOLATED)
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 0 unannotated drivers.
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+max fanout violation count 5
+max cap violation count 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================

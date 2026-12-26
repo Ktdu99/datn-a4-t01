@@ -1,0 +1,7 @@
+CASE=C2
+ARCH=B
+TOP=sync_fifo_pointer
+RUN=/home/ktdung/fifo-a07-5e4wy2de/openlane/a07_C2_B/runs/A07_C2_B
+FLOW_EXIT_CODE=0
+ELAPSED_SECONDS=130
+FLOW_STATUS=COMPLETED

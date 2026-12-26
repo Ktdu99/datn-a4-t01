@@ -1,0 +1,19 @@
+Design Name: sync_fifo_pointer
+Run Directory: /home/ktdung/fifo-a07-5e4wy2de/openlane/a07_C4_B/runs/A07_C4_B
+----------------------------------------
+
+Magic DRC Summary:
+Source: /home/ktdung/fifo-a07-5e4wy2de/openlane/a07_C4_B/runs/A07_C4_B/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: /home/ktdung/fifo-a07-5e4wy2de/openlane/a07_C4_B/runs/A07_C4_B/logs/signoff/38-sync_fifo_pointer.lef.lvs.log
+Number of nets: 786                        |Number of nets: 786                        
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: /home/ktdung/fifo-a07-5e4wy2de/openlane/a07_C4_B/runs/A07_C4_B/logs/signoff/40-arc.log
+Pin violations: 0
+Net violations: 0
