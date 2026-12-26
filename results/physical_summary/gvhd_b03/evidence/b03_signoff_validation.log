@@ -1,0 +1,20 @@
+C25 FIFO A RC=min | setup=11.06 ns | hold=0.13 ns | slew=0 | cap=0 | fanout=6
+C25 FIFO A RC=max | setup=10.88 ns | hold=0.14 ns | slew=3 | cap=0 | fanout=6
+C25 FIFO A RC=nom | setup=10.96 ns | hold=0.13 ns | slew=0 | cap=0 | fanout=6
+C25 FIFO B RC=min | setup=11.44 ns | hold=0.09 ns | slew=0 | cap=0 | fanout=6
+C25 FIFO B RC=max | setup=11.28 ns | hold=0.10 ns | slew=0 | cap=0 | fanout=6
+C25 FIFO B RC=nom | setup=11.36 ns | hold=0.10 ns | slew=0 | cap=0 | fanout=6
+C10 FIFO A RC=min | setup=11.06 ns | hold=0.13 ns | slew=0 | cap=0 | fanout=6
+C10 FIFO A RC=max | setup=10.88 ns | hold=0.14 ns | slew=3 | cap=0 | fanout=6
+C10 FIFO A RC=nom | setup=10.96 ns | hold=0.13 ns | slew=0 | cap=0 | fanout=6
+C10 FIFO B RC=min | setup=11.44 ns | hold=0.09 ns | slew=0 | cap=0 | fanout=6
+C10 FIFO B RC=max | setup=11.28 ns | hold=0.10 ns | slew=0 | cap=0 | fanout=6
+C10 FIFO B RC=nom | setup=11.36 ns | hold=0.10 ns | slew=0 | cap=0 | fanout=6
+C5 FIFO A RC=min | setup=11.06 ns | hold=0.13 ns | slew=0 | cap=0 | fanout=6
+C5 FIFO A RC=max | setup=10.88 ns | hold=0.14 ns | slew=3 | cap=0 | fanout=6
+C5 FIFO A RC=nom | setup=10.96 ns | hold=0.13 ns | slew=0 | cap=0 | fanout=6
+C5 FIFO B RC=min | setup=11.44 ns | hold=0.09 ns | slew=0 | cap=0 | fanout=6
+C5 FIFO B RC=max | setup=11.28 ns | hold=0.10 ns | slew=0 | cap=0 | fanout=6
+C5 FIFO B RC=nom | setup=11.36 ns | hold=0.10 ns | slew=0 | cap=0 | fanout=6
+SETUP_HOLD_PASS=18/18
+B03_SIGNOFF_TIMING_PASS

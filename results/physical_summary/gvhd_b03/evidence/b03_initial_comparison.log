@@ -1,0 +1,148 @@
+================================
+CASE=C25 | FIFO=A
+================================
+CASE=C25
+ARCH=A
+FLOW_EXIT_CODE=0
+ELAPSED_SECONDS=142
+FLOW_STATUS=COMPLETED
+===== CTS CONFIGURATION =====
+set ::env(CTS_SINK_CLUSTERING_SIZE) "25"
+set ::env(MAX_FANOUT_CONSTRAINT) "10"
+===== CTS EXECUTION =====
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 25 and with maximum cluster diameter of 50.0 um.
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== VIOLATION COUNTS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT FANOUT =====
+                  0.10    0.16    0.22 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.19    0.39    0.51 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.13    0.23    0.31 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_1026_/CLK ^
+   0.86
+_0938_/CLK ^
+   0.75     -0.05       0.06
+
+================================
+CASE=C25 | FIFO=B
+================================
+CASE=C25
+ARCH=B
+FLOW_EXIT_CODE=0
+ELAPSED_SECONDS=129
+FLOW_STATUS=COMPLETED
+===== CTS CONFIGURATION =====
+set ::env(CTS_SINK_CLUSTERING_SIZE) "25"
+set ::env(MAX_FANOUT_CONSTRAINT) "10"
+===== CTS EXECUTION =====
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 25 and with maximum cluster diameter of 50.0 um.
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== VIOLATION COUNTS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT FANOUT =====
+                  0.10    0.16    0.22 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.19    0.40    0.53 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.13    0.23    0.31 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_941_/CLK ^
+   0.87
+_877_/CLK ^
+   0.76     -0.05       0.06
+
+================================
+CASE=C10 | FIFO=A
+================================
+CASE=C10
+ARCH=A
+FLOW_EXIT_CODE=0
+ELAPSED_SECONDS=139
+FLOW_STATUS=COMPLETED
+===== CTS CONFIGURATION =====
+set ::env(CTS_SINK_CLUSTERING_SIZE) "10"
+set ::env(MAX_FANOUT_CONSTRAINT) "10"
+===== CTS EXECUTION =====
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 10 and with maximum cluster diameter of 50.0 um.
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== VIOLATION COUNTS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT FANOUT =====
+                  0.10    0.16    0.22 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.19    0.39    0.51 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.13    0.23    0.31 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_1026_/CLK ^
+   0.86
+_0938_/CLK ^
+   0.75     -0.05       0.06
+
+================================
+CASE=C10 | FIFO=B
+================================
+CASE=C10
+ARCH=B
+FLOW_EXIT_CODE=0
+ELAPSED_SECONDS=126
+FLOW_STATUS=COMPLETED
+===== CTS CONFIGURATION =====
+set ::env(CTS_SINK_CLUSTERING_SIZE) "10"
+set ::env(MAX_FANOUT_CONSTRAINT) "10"
+===== CTS EXECUTION =====
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 10 and with maximum cluster diameter of 50.0 um.
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== VIOLATION COUNTS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT FANOUT =====
+                  0.10    0.16    0.22 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.19    0.40    0.53 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                  0.13    0.23    0.31 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_941_/CLK ^
+   0.87
+_877_/CLK ^
+   0.76     -0.05       0.06
+

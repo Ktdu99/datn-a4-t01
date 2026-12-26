@@ -1,0 +1,7 @@
+C25 FIFO A | nonphysical_cells=781 | logic_area=8873.5104 um2 | cts_area=245.2352 um2
+C25 FIFO B | nonphysical_cells=753 | logic_area=8744.6368 um2 | cts_area=245.2352 um2
+C10 FIFO A | nonphysical_cells=781 | logic_area=8873.5104 um2 | cts_area=245.2352 um2
+C10 FIFO B | nonphysical_cells=753 | logic_area=8744.6368 um2 | cts_area=245.2352 um2
+C5 FIFO A | nonphysical_cells=781 | logic_area=8873.5104 um2 | cts_area=245.2352 um2
+C5 FIFO B | nonphysical_cells=753 | logic_area=8744.6368 um2 | cts_area=245.2352 um2
+B03_AREA_VALIDATION_PASS

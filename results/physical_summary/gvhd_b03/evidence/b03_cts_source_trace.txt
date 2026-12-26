@@ -1,0 +1,13 @@
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-42-
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-43-set arg_list [list]
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-44-
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-45-lappend arg_list -buf_list $::env(CTS_CLK_BUFFER_LIST)
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-46-lappend arg_list -root_buf $::env(CTS_ROOT_BUFFER)
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl:47:lappend arg_list -sink_clustering_size $::env(CTS_SINK_CLUSTERING_SIZE)
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl:48:lappend arg_list -sink_clustering_max_diameter $::env(CTS_SINK_CLUSTERING_MAX_DIAMETER)
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl:49:lappend arg_list -sink_clustering_enable
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-50-
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-51-if { $::env(CTS_DISTANCE_BETWEEN_BUFFERS) != 0 } {
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-52-    lappend arg_list -distance_between_buffers $::env(CTS_DISTANCE_BETWEEN_BUFFERS)
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-53-}
+/home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane/scripts/openroad/cts.tcl-54-

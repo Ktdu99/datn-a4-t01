@@ -1,0 +1,7 @@
+case,architecture,top,clock_period_ns,placement_density,max_fanout,cluster_size,design_dir
+C25,A,sync_fifo_count,20.0,0.45,10,25,openlane/b03_C25_A
+C10,A,sync_fifo_count,20.0,0.45,10,10,openlane/b03_C10_A
+C25,B,sync_fifo_pointer,20.0,0.45,10,25,openlane/b03_C25_B
+C10,B,sync_fifo_pointer,20.0,0.45,10,10,openlane/b03_C10_B
+C5,A,sync_fifo_count,20.0,0.45,10,5,openlane/b03_C5_A
+C5,B,sync_fifo_pointer,20.0,0.45,10,5,openlane/b03_C5_B

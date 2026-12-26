@@ -1,0 +1,7 @@
+case,architecture,clock_buffers,root_fanout,root_buffer_loads,root_register_loads,def_clock_violations,sta_violations,count_match
+C25,A,17,16,16,0,6,6,MATCH
+C25,B,17,16,16,0,6,6,MATCH
+C10,A,17,16,16,0,6,6,MATCH
+C10,B,17,16,16,0,6,6,MATCH
+C5,A,17,16,16,0,6,6,MATCH
+C5,B,17,16,16,0,6,6,MATCH

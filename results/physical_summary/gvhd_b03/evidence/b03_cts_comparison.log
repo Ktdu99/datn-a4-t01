@@ -1,0 +1,192 @@
+================================
+C25 | FIFO A
+================================
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 25 and with maximum cluster diameter of 50.0 um.
+    Sinks per sub-region: 76
+    Sinks per sub-region: 38
+    Sinks per sub-region: 19
+    Sinks per sub-region: 10
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0018]     Created 17 clock buffers.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:1, 7:3, 8:2, 9:3, 10:2, 11:1, 12:3, 14:1..
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== FANOUT VIOLATIONS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT =====
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_1026_/CLK ^
+   0.86
+_0938_/CLK ^
+   0.75     -0.05       0.06
+
+================================
+C25 | FIFO B
+================================
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 25 and with maximum cluster diameter of 50.0 um.
+    Sinks per sub-region: 74
+    Sinks per sub-region: 37
+    Sinks per sub-region: 19
+    Sinks per sub-region: 10
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0018]     Created 17 clock buffers.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:3, 8:1, 9:5, 10:2, 11:3, 12:2..
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== FANOUT VIOLATIONS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT =====
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_941_/CLK ^
+   0.87
+_877_/CLK ^
+   0.76     -0.05       0.06
+
+================================
+C10 | FIFO A
+================================
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 10 and with maximum cluster diameter of 50.0 um.
+    Sinks per sub-region: 76
+    Sinks per sub-region: 38
+    Sinks per sub-region: 19
+    Sinks per sub-region: 10
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0018]     Created 17 clock buffers.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:1, 7:3, 8:2, 9:3, 10:2, 11:1, 12:3, 14:1..
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== FANOUT VIOLATIONS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT =====
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_1026_/CLK ^
+   0.86
+_0938_/CLK ^
+   0.75     -0.05       0.06
+
+================================
+C10 | FIFO B
+================================
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 10 and with maximum cluster diameter of 50.0 um.
+    Sinks per sub-region: 74
+    Sinks per sub-region: 37
+    Sinks per sub-region: 19
+    Sinks per sub-region: 10
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0018]     Created 17 clock buffers.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:3, 8:1, 9:5, 10:2, 11:3, 12:2..
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== FANOUT VIOLATIONS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT =====
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_941_/CLK ^
+   0.87
+_877_/CLK ^
+   0.76     -0.05       0.06
+
+================================
+C5 | FIFO A
+================================
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 5 and with maximum cluster diameter of 50.0 um.
+    Sinks per sub-region: 76
+    Sinks per sub-region: 38
+    Sinks per sub-region: 19
+    Sinks per sub-region: 10
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0018]     Created 17 clock buffers.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:1, 7:3, 8:2, 9:3, 10:2, 11:1, 12:3, 14:1..
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== FANOUT VIOLATIONS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT =====
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_1026_/CLK ^
+   0.86
+_0938_/CLK ^
+   0.75     -0.05       0.06
+
+================================
+C5 | FIFO B
+================================
+[INFO CTS-0029]  Sinks will be clustered in groups of up to 5 and with maximum cluster diameter of 50.0 um.
+    Sinks per sub-region: 74
+    Sinks per sub-region: 37
+    Sinks per sub-region: 19
+    Sinks per sub-region: 10
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0018]     Created 17 clock buffers.
+[INFO CTS-0016]     Fanout distribution for the current clock = 6:3, 8:1, 9:5, 10:2, 11:3, 12:2..
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0004] Total number of Buffers Inserted: 17.
+===== FANOUT VIOLATIONS =====
+max slew violation count 0
+max fanout violation count 6
+max cap violation count 0
+===== CLOCK ROOT =====
+clkbuf_0_clk/X                           10     16     -6 (VIOLATED)
+===== CLOCK SKEW =====
+
+===========================================================================
+report_clock_skew
+============================================================================
+Clock clk
+Latency      CRPR       Skew
+_941_/CLK ^
+   0.87
+_877_/CLK ^
+   0.76     -0.05       0.06
+

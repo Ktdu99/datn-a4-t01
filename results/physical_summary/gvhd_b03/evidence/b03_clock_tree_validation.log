@@ -1,0 +1,7 @@
+C25 FIFO A | buffers=17 | root_fanout=16 | root_buffer_loads=16 | root_register_loads=0 | DEF_clock_violations=6 | STA_violations=6
+C25 FIFO B | buffers=17 | root_fanout=16 | root_buffer_loads=16 | root_register_loads=0 | DEF_clock_violations=6 | STA_violations=6
+C10 FIFO A | buffers=17 | root_fanout=16 | root_buffer_loads=16 | root_register_loads=0 | DEF_clock_violations=6 | STA_violations=6
+C10 FIFO B | buffers=17 | root_fanout=16 | root_buffer_loads=16 | root_register_loads=0 | DEF_clock_violations=6 | STA_violations=6
+C5 FIFO A | buffers=17 | root_fanout=16 | root_buffer_loads=16 | root_register_loads=0 | DEF_clock_violations=6 | STA_violations=6
+C5 FIFO B | buffers=17 | root_fanout=16 | root_buffer_loads=16 | root_register_loads=0 | DEF_clock_violations=6 | STA_violations=6
+B03_CLOCK_TREE_EXTRACTION_COMPLETED
