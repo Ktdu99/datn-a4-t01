@@ -43,6 +43,7 @@ module tb_sync_fifo_count;
     integer simultaneous_event_count;
 
     integer seed;
+    integer seed_input;
     integer random_word;
     integer i;
 
@@ -460,7 +461,7 @@ module tb_sync_fifo_count;
             $display(
                 "[TEST T14] Random regression: cycles=%0d seed=%0d",
                 RANDOM_CYCLES,
-                seed
+                seed_input
             );
 
             for (
@@ -527,6 +528,7 @@ module tb_sync_fifo_count;
         if (!$value$plusargs("SEED=%d", seed))
             seed = 20260924;
 
+        seed_input = seed;
         random_word = $urandom(seed);
 
         /*
@@ -552,7 +554,7 @@ module tb_sync_fifo_count;
         $display("FIFO ARCHITECTURE A VERIFICATION SUMMARY");
         $display("DATA_WIDTH             : %0d", DATA_WIDTH);
         $display("DEPTH                  : %0d", DEPTH);
-        $display("Random seed            : %0d", seed);
+        $display("Random seed            : %0d", seed_input);
         $display("Cycles                 : %0d", cycle_count);
         $display("Checks                 : %0d", check_count);
         $display(
