@@ -1,0 +1,25 @@
+/usr/bin/id: cannot find name for user ID 1000
+/usr/bin/id: cannot find name for group ID 1000
+/usr/bin/id: cannot find name for user ID 1000
+OpenLane v1.0.2 (ff5509f65b17bfa4068d5336495ab1718987ff69)
+All rights reserved. (c) 2020-2025 Efabless Corporation and contributors.
+Available under the Apache License, version 2.0. See the LICENSE file for more details.
+
+B02_DESIGN_DIR=/home/ktdung/fifo-b02-Ysny5PGy/openlane/b02_B_D16
+B02_RUN_TAG=B02_B_D16
+[INFO]: Using configuration in 'openlane/b02_B_D16/config.json'...
+[INFO]: PDK Root: /home/ktdung/fifo-fresh-install-HK7Ku0or/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af
+[INFO]: Process Design Kit: sky130A
+[INFO]: Standard Cell Library: sky130_fd_sc_hd
+[INFO]: Optimization Standard Cell Library: sky130_fd_sc_hd
+[INFO]: Run Directory: /home/ktdung/fifo-b02-Ysny5PGy/openlane/b02_B_D16/runs/B02_B_D16
+[INFO]: Saving runtime environment...
+[INFO]: Preparing LEF files for the nom corner...
+[INFO]: Preparing LEF files for the min corner...
+[INFO]: Preparing LEF files for the max corner...
+[STEP 1]
+[INFO]: Running Synthesis (log: openlane/b02_B_D16/runs/B02_B_D16/logs/synthesis/1-synthesis.log)...
+[STEP 2]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/b02_B_D16/runs/B02_B_D16/logs/synthesis/2-sta.log)...
+B02_SYNTHESIS_COMPLETED
+RUN_DIR=/home/ktdung/fifo-b02-Ysny5PGy/openlane/b02_B_D16/runs/B02_B_D16

@@ -1,0 +1,6 @@
+D=8 | FF reduction=2 | Other cell reduction=5
+D=16 | FF reduction=3 | Other cell reduction=24
+D=32 | FF reduction=4 | Other cell reduction=68
+FIFO A: D16 CELL DISTRIBUTION MATCH
+FIFO B: D16 CELL DISTRIBUTION MATCH
+B02_CELL_GROUP_ANALYSIS_PASS

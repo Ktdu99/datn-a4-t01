@@ -1,0 +1,39 @@
+
+63. Printing statistics.
+
+=== sync_fifo_pointer ===
+
+   Number of wires:                327
+   Number of wire bits:            341
+   Number of public wires:          82
+   Number of public wire bits:      96
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                329
+     sky130_fd_sc_hd__a21o_2         2
+     sky130_fd_sc_hd__a21oi_2        4
+     sky130_fd_sc_hd__a31o_2         3
+     sky130_fd_sc_hd__a41o_2         1
+     sky130_fd_sc_hd__a41oi_2        1
+     sky130_fd_sc_hd__and2_2         8
+     sky130_fd_sc_hd__and3_2         5
+     sky130_fd_sc_hd__and3b_2        1
+     sky130_fd_sc_hd__and4_2         4
+     sky130_fd_sc_hd__buf_1         91
+     sky130_fd_sc_hd__dfxtp_2       82
+     sky130_fd_sc_hd__inv_2          5
+     sky130_fd_sc_hd__mux2_2        80
+     sky130_fd_sc_hd__mux4_2        16
+     sky130_fd_sc_hd__nand2_2        4
+     sky130_fd_sc_hd__nor2_2         2
+     sky130_fd_sc_hd__o211a_2        2
+     sky130_fd_sc_hd__o21ai_2        1
+     sky130_fd_sc_hd__o41a_2         2
+     sky130_fd_sc_hd__or2_2          1
+     sky130_fd_sc_hd__or4_2          5
+     sky130_fd_sc_hd__xnor2_2        4
+     sky130_fd_sc_hd__xor2_2         5
+
+   Chip area for module '\sync_fifo_pointer': 3907.497600
+

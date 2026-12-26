@@ -1,0 +1,7 @@
+depth,architecture,memory_bits,management_bits,predicted_flip_flops,measured_flip_flops,total_cells,mapped_area_um2
+8,A,64,10,84,84,336,3972.560000
+8,B,64,8,82,82,329,3907.497600
+16,A,128,13,151,151,600,7130.588800
+16,B,128,10,148,148,573,6904.121600
+32,A,256,16,282,282,1170,13467.916800
+32,B,256,12,278,278,1098,13065.030400

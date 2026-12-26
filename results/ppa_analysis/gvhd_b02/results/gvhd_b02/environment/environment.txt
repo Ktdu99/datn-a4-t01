@@ -1,0 +1,10 @@
+===== SOURCE COMMIT =====
+01707f415de754bd3bc6e63666ef4604fd0c3248
+===== OPENLANE COMMIT =====
+ff5509f65b17bfa4068d5336495ab1718987ff69
+===== PDK PATH =====
+/home/ktdung/fifo-fresh-install-HK7Ku0or/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+===== DOCKER IMAGE =====
+sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+===== LIBERTY SHA256 =====
+8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135  /home/ktdung/fifo-fresh-install-HK7Ku0or/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

@@ -1,0 +1,12 @@
+
+===== FIFO A | DEPTH 8 =====
+   Number of cells:                336
+     sky130_fd_sc_hd__dfxtp_2       84
+   Chip area for module '\sync_fifo_count': 3972.560000
+B02_A_D8_SYNTHESIS_PASS
+
+===== FIFO B | DEPTH 8 =====
+   Number of cells:                329
+     sky130_fd_sc_hd__dfxtp_2       82
+   Chip area for module '\sync_fifo_pointer': 3907.497600
+B02_B_D8_SYNTHESIS_PASS

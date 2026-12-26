@@ -1,0 +1,4 @@
+depth,cells_A,cells_B,ff_A,ff_B,other_cells_A,other_cells_B,ff_reduction,other_cells_reduction,cell_reduction_percent,area_reduction_percent
+8,336,329,84,82,252,247,2,5,2.08333333,1.63779528
+16,600,573,151,148,449,425,3,24,4.50000000,3.17599579
+32,1170,1098,282,278,888,820,4,68,6.15384615,2.99145299
