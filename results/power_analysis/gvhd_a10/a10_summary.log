@@ -1,0 +1,54 @@
+
+========== FIFO A ==========
+clock           cells=  17 reported=  17 internal=80.083266 switching=96.173952 leakage=0.000127361 total=176.257347 uW
+registers       cells= 151 reported= 151 internal=315.744708 switching=18.828531 leakage=0.001275283 total=334.574511 uW
+logic           cells= 613 reported= 613 internal=98.169351 switching=106.750278 leakage=0.002324281 total=204.921951 uW
+physical_only   cells=1644 reported=1644 internal=0.000000 switching=0.000000 leakage=0.001733427 total=0.001733 uW
+A09_TOTAL_MATCH: PASS
+INSTANCE_POWER_CLOSURE: PASS
+READ_POINTER_0: driver=_1038_, fanout=9
+READ_POINTER_PATH_SWITCHING=5.579439 uW
+
+========== FIFO B ==========
+clock           cells=  17 reported=  17 internal=80.016110 switching=94.700316 leakage=0.000127361 total=174.716555 uW
+registers       cells= 148 reported= 148 internal=309.001998 switching=12.160709 leakage=0.001249290 total=321.163953 uW
+logic           cells= 588 reported= 588 internal=99.560174 switching=116.806193 leakage=0.002342022 total=216.368708 uW
+physical_only   cells=1592 reported=1592 internal=0.000000 switching=0.000000 leakage=0.001665385 total=0.001665 uW
+A09_TOTAL_MATCH: PASS
+INSTANCE_POWER_CLOSURE: PASS
+READ_POINTER_0: driver=_983_, fanout=1
+READ_POINTER_PATH_SWITCHING=6.056028 uW
+
+========== POWER COMPARISON (uW) ==========
+clock           internal   A=80.083266 B=80.016110 B-A=-0.067156
+clock           switching  A=96.173952 B=94.700316 B-A=-1.473636
+clock           leakage    A=0.000127 B=0.000127 B-A=+0.000000
+clock           total      A=176.257347 B=174.716555 B-A=-1.540792
+registers       internal   A=315.744708 B=309.001998 B-A=-6.742710
+registers       switching  A=18.828531 B=12.160709 B-A=-6.667822
+registers       leakage    A=0.001275 B=0.001249 B-A=-0.000026
+registers       total      A=334.574511 B=321.163953 B-A=-13.410558
+logic           internal   A=98.169351 B=99.560174 B-A=+1.390823
+logic           switching  A=106.750278 B=116.806193 B-A=+10.055915
+logic           leakage    A=0.002324 B=0.002342 B-A=+0.000018
+logic           total      A=204.921951 B=216.368708 B-A=+11.446757
+physical_only   internal   A=0.000000 B=0.000000 B-A=+0.000000
+physical_only   switching  A=0.000000 B=0.000000 B-A=+0.000000
+physical_only   leakage    A=0.001733 B=0.001665 B-A=-0.000068
+physical_only   total      A=0.001733 B=0.001665 B-A=-0.000068
+total           internal   A=493.997325 B=488.578283 B-A=-5.419043
+total           switching  A=221.752761 B=223.667218 B-A=+1.914457
+total           leakage    A=0.005460 B=0.005384 B-A=-0.000076
+total           total      A=715.755542 B=712.250881 B-A=-3.504661
+
+========== CLOCK SWITCHING SHARE ==========
+A: 47.394021%
+B: 44.774185%
+
+========== REGISTER INTERNAL POWER ==========
+A average: 2.091025 uW/FF
+B average: 2.087851 uW/FF
+Three FF count effect: 6.263554 uW
+Actual register internal reduction: 6.742710 uW
+
+A10_ALL_VALIDATION_PASS
