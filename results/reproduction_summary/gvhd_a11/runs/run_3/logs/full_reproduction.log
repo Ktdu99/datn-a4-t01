@@ -1,0 +1,1479 @@
+
+============================================================
+FIFO IP - AUTOMATIC RTL TO GDSII REPRODUCTION
+============================================================
+Source repository : /home/ktdung/ktdu-datn/datn-a4-t01
+Working directory : /home/ktdung/fifo-full-reproduction-xtNSiadd
+OpenLane          : /home/ktdung/fifo-fresh-install-HK7Ku0or/OpenLane
+PDK root          : /home/ktdung/fifo-fresh-install-HK7Ku0or/pdk
+Docker image      : ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69-amd64
+Started           : Fri Dec 25 13:41:03 +07 2026
+
+============================================================
+STEP 1 - ENVIRONMENT CHECK
+============================================================
+[OK] git
+[OK] docker
+[OK] python3
+[OK] iverilog
+[OK] vvp
+[OK] sha256sum
+[OK] diff
+ENVIRONMENT_VALIDATION_PASS
+
+============================================================
+STEP 2 - CREATE ISOLATED WORKSPACE
+============================================================
+Source commit: da040369b8f2436a8344ac2f2a7ee1d284668116
+REPOSITORY_COMMIT=da040369b8f2436a8344ac2f2a7ee1d284668116
+OPENLANE_COMMIT=ff5509f65b17bfa4068d5336495ab1718987ff69
+DOCKER_IMAGE=ghcr.io/the-openroad-project/openlane:ff5509f65b17bfa4068d5336495ab1718987ff69-amd64
+DOCKER_IMAGE_ID=sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+PDK=sky130A
+PDK_REVISION=0fe599b2afb6708d281543108caf8310912f54af
+LIBRARY=sky130_fd_sc_hd
+CLOCK_PERIOD_NS=20
+CLOCK_FREQUENCY_MHZ=50
+DATA_WIDTH=8
+DEPTH=16
+ISOLATED_WORKSPACE_PASS
+
+============================================================
+STEP 3 - FUNCTIONAL VERIFICATION
+============================================================
+========================================
+ FIFO A/B - FUNCTIONAL VERIFICATION DEMO
+========================================
+SEED=1
+RANDOM_CYCLES=300
+
+OUTPUT_DIR=/tmp/fifo-demo-DGVuZSPg
+
+===== DEMO A: COUNT-BASED FIFO =====
+Compiling Architecture A...
+Running Architecture A verification...
+VCD info: dumpfile sim/waveforms/sync_fifo_count.vcd opened for output.
+
+[TEST T01] Reset
+
+[TEST T02-T04] Basic FIFO ordering
+
+[TEST T08] Underflow
+
+[TEST T05] Fill FIFO
+
+[TEST T06] Overflow
+
+[TEST T10] Simultaneous request at full
+
+[TEST T09] Normal simultaneous read/write
+
+[TEST T07] Drain FIFO
+
+[TEST T11] Simultaneous request at empty
+
+[TEST T12] Multiple pointer wrap-arounds
+
+[TEST T13] Reset while FIFO contains data
+
+[TEST T14] Random regression: cycles=300 seed=69070
+
+============================================================
+FIFO ARCHITECTURE A VERIFICATION SUMMARY
+DATA_WIDTH             : 8
+DEPTH                  : 16
+Random seed            : 69070
+Cycles                 : 466
+Checks                 : 1402
+Accepted writes        : 223
+Accepted reads         : 215
+Overflow events        : 9
+Underflow events       : 17
+Simultaneous events    : 63
+Errors                 : 0
+============================================================
+ALL TESTS PASSED
+/tmp/fifo-demo-DGVuZSPg/tb/tb_sync_fifo_count.sv:586: $finish called at 9491000 (1ps)
+ARCHITECTURE A REGRESSION PASSED
+DEMO_A_PASS
+
+===== DEMO B: EXTENDED-POINTER FIFO =====
+Compiling Architecture B...
+Running Architecture B verification...
+VCD info: dumpfile sim/waveforms/sync_fifo_pointer.vcd opened for output.
+
+[TEST T01] Reset
+
+[TEST T02-T04] Basic FIFO ordering
+
+[TEST T08] Underflow
+
+[TEST T05] Fill FIFO
+
+[TEST T06] Overflow
+
+[TEST T10] Simultaneous request at full
+
+[TEST T09] Normal simultaneous read/write
+
+[TEST T07] Drain FIFO
+
+[TEST T11] Simultaneous request at empty
+
+[TEST T12] Multiple pointer wrap-arounds
+
+[TEST T13] Reset while FIFO contains data
+
+[TEST T14] Random regression: cycles=300 seed=69070
+
+============================================================
+FIFO ARCHITECTURE B VERIFICATION SUMMARY
+DATA_WIDTH             : 8
+DEPTH                  : 16
+Random seed            : 69070
+Cycles                 : 466
+Checks                 : 1402
+Accepted writes        : 223
+Accepted reads         : 215
+Overflow events        : 9
+Underflow events       : 17
+Simultaneous events    : 63
+Errors                 : 0
+============================================================
+ALL TESTS PASSED
+/tmp/fifo-demo-DGVuZSPg/tb/tb_sync_fifo_pointer.sv:586: $finish called at 9491000 (1ps)
+ARCHITECTURE B REGRESSION PASSED
+DEMO_B_PASS
+
+===== VERIFY LOG FILES =====
+DEMO_LOG_VALIDATION_PASS
+
+===== GENERATED WAVEFORMS =====
+/tmp/fifo-demo-DGVuZSPg/sim/waveforms/sync_fifo_pointer.vcd
+/tmp/fifo-demo-DGVuZSPg/sim/waveforms/sync_fifo_count.vcd
+
+===== SUMMARY =====
+FIFO A : PASS
+FIFO B : PASS
+SEED   : 1
+CYCLES : 300
+OUTPUT : /tmp/fifo-demo-DGVuZSPg
+FIFO_AB_DEMO_PASS
+FUNCTIONAL_VERIFICATION_PASS
+
+============================================================
+STEP 4 - T16 PARAMETER VERIFICATION
+============================================================
+===== T16 PARAMETER REGRESSION =====
+Running on branch: 
+RESULT_DIRECTORY = /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/verification_t16/20261225_134107_832714
+A             8      8      1         2092    6280    0       PASS
+A             8      8      20260924  2084    6256    0       PASS
+A             8      16     1         2171    6517    0       PASS
+A             8      16     20260924  2156    6472    0       PASS
+A             8      32     1         2330    6994    0       PASS
+A             8      32     20260924  2300    6904    0       PASS
+A             16     16     1         2171    6517    0       PASS
+A             16     16     20260924  2156    6472    0       PASS
+B             8      8      1         2092    6280    0       PASS
+B             8      8      20260924  2084    6256    0       PASS
+B             8      16     1         2171    6517    0       PASS
+B             8      16     20260924  2156    6472    0       PASS
+B             8      32     1         2330    6994    0       PASS
+B             8      32     20260924  2300    6904    0       PASS
+B             16     16     1         2171    6517    0       PASS
+B             16     16     20260924  2156    6472    0       PASS
+
+===== FINAL =====
+T16_PARAMETER_MATRIX_PASS
+TOTAL_RUNS = 16
+CONFIGURATIONS = 4
+ARCHITECTURES = 2
+SEEDS_PER_CONFIGURATION = 2
+SOURCE_HASHES_PRESERVED_PASS
+RESULTS = /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/verification_t16/20261225_134107_832714
+NO_RTL_OR_BASELINE_RESULTS_MODIFIED
+T16_REPRODUCTION_PASS
+
+============================================================
+STEP 5 - T17 EQUIVALENCE VERIFICATION
+============================================================
+===== T17 EQUIVALENCE MATRIX =====
+Running on branch: 
+RESULT_DIRECTORY = /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/verification_t17/matrix_20261225_134108_761499
+COMPILE_PASS W8 D8
+8     8     1        2079   31215   0      PASS
+8     8     20260924 2078   31200   0      PASS
+COMPILE_PASS W8 D16
+8     16    1        2151   32295   0      PASS
+8     16    20260924 2154   32340   0      PASS
+COMPILE_PASS W8 D32
+8     32    1        2302   34560   0      PASS
+8     32    20260924 2314   34740   0      PASS
+COMPILE_PASS W16 D16
+16    16    1        2151   32295   0      PASS
+16    16    20260924 2154   32340   0      PASS
+
+===== FINAL =====
+T17_EQUIVALENCE_MATRIX_PASS
+TOTAL_RUNS = 8
+CONFIGURATIONS = 4
+SEEDS_PER_CONFIGURATION = 2
+TOTAL_CHECKS = 260985
+ALL_COVERAGE_COUNTERS_NONZERO_PASS
+CHECK_COUNT_CONSISTENCY_PASS
+SOURCE_HASHES_PRESERVED_PASS
+RESULTS = /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/verification_t17/matrix_20261225_134108_761499
+NO_RTL_OR_BASELINE_RESULTS_MODIFIED
+T17_REPRODUCTION_PASS
+
+============================================================
+STEP 6 - RTL TO GDSII A
+============================================================
+============================================================
+ FIFO IP - RTL TO GDSII REPRODUCTION
+============================================================
+Architecture : A
+Top module   : sync_fifo_count
+Design       : openlane/sync_fifo_count_phys
+PDK          : sky130A
+Library      : sky130_fd_sc_hd
+Clock        : 50 MHz
+Period       : 20 ns
+DATA_WIDTH   : 8
+DEPTH        : 16
+Run tag      : REPRO_A_50MHZ_20261225_134110
+Run directory: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110
+Log          : /home/ktdung/fifo-full-reproduction-xtNSiadd/logs/REPRO_A_50MHZ_20261225_134110.log
+============================================================
+
+===== STEP 1: INPUT VALIDATION =====
+[OK] DESIGN_NAME = sync_fifo_count
+[OK] VERILOG_FILES = dir::../../rtl/sync_fifo_count.v
+[OK] CLOCK_PORT = clk
+[OK] CLOCK_PERIOD = 20.0
+[OK] PDK = sky130A
+[OK] STD_CELL_LIBRARY = sky130_fd_sc_hd
+[OK] SYNTH_PARAMETERS = DATA_WIDTH=8 DEPTH=16
+[OK] SYNTH_STRATEGY = AREA 0
+[OK] FP_CORE_UTIL = 35
+[OK] PL_TARGET_DENSITY = 0.45
+CONFIGURATION_PASS
+
+===== STEP 2: SOURCE INFORMATION =====
+da040369b8f2436a8344ac2f2a7ee1d284668116
+3eabfd780a007e2c39fb4e67e2785d5dad3d40a0584c18ea42fc77d636ba2e74  rtl/sync_fifo_count.v
+bb02f280e7a3bdefddee1001313d6651bd79b04c58dd4d2213cca19ee0faa317  openlane/sync_fifo_count_phys/config.json
+ff5509f65b17bfa4068d5336495ab1718987ff69
+sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+/home/ktdung/fifo-fresh-install-HK7Ku0or/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+
+===== STEP 3: OPENLANE FLOW =====
+/usr/bin/id: cannot find name for user ID 1000
+/usr/bin/id: cannot find name for group ID 1000
+/usr/bin/id: cannot find name for user ID 1000
+OpenLane v1.0.2 (ff5509f65b17bfa4068d5336495ab1718987ff69)
+All rights reserved. (c) 2020-2025 Efabless Corporation and contributors.
+Available under the Apache License, version 2.0. See the LICENSE file for more details.
+
+[INFO]: Using configuration in 'openlane/sync_fifo_count_phys/config.json'...
+[INFO]: PDK Root: /home/ktdung/fifo-fresh-install-HK7Ku0or/pdk
+[INFO]: Process Design Kit: sky130A
+[INFO]: Standard Cell Library: sky130_fd_sc_hd
+[INFO]: Optimization Standard Cell Library: sky130_fd_sc_hd
+[INFO]: Run Directory: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110
+[INFO]: Saving runtime environment...
+[INFO]: Preparing LEF files for the nom corner...
+[INFO]: Preparing LEF files for the min corner...
+[INFO]: Preparing LEF files for the max corner...
+[INFO]: Running linter (Verilator) (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/synthesis/linter.log)...
+[INFO]: 0 errors found by linter
+[WARNING]: 2 warnings found by linter
+[STEP 1]
+[INFO]: Running Synthesis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/synthesis/1-synthesis.log)...
+[STEP 2]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/synthesis/2-sta.log)...
+[STEP 3]
+[INFO]: Running Initial Floorplanning (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/floorplan/3-initial_fp.log)...
+[WARNING]: Current core area is too small for the power grid settings chosen. The power grid will be scaled down.
+[INFO]: Floorplanned with width 142.6 and height 141.44.
+[STEP 4]
+[INFO]: Running IO Placement...
+[STEP 5]
+[INFO]: Running Tap/Decap Insertion (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/floorplan/5-tap.log)...
+[INFO]: Power planning with power {VPWR} and ground {VGND}...
+[STEP 6]
+[INFO]: Generating PDN (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/floorplan/6-pdn.log)...
+[STEP 7]
+[INFO]: Running Global Placement (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/placement/7-global.log)...
+[STEP 8]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/placement/8-gpl_sta.log)...
+[STEP 9]
+[INFO]: Running Placement Resizer Design Optimizations (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/placement/9-resizer.log)...
+[STEP 10]
+[INFO]: Running Detailed Placement (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/placement/10-detailed.log)...
+[STEP 11]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/placement/11-dpl_sta.log)...
+[STEP 12]
+[INFO]: Running Clock Tree Synthesis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/cts/12-cts.log)...
+[STEP 13]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/cts/13-cts_sta.log)...
+[STEP 14]
+[INFO]: Running Placement Resizer Timing Optimizations (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/cts/14-resizer.log)...
+[STEP 15]
+[INFO]: Running Global Routing Resizer Design Optimizations (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/15-resizer_design.log)...
+[STEP 16]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/16-rsz_design_sta.log)...
+[STEP 17]
+[INFO]: Running Global Routing Resizer Timing Optimizations (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/17-resizer_timing.log)...
+[STEP 18]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/18-rsz_timing_sta.log)...
+[STEP 19]
+[INFO]: Running Global Routing (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/19-global.log)...
+[INFO]: Starting OpenROAD Antenna Repair Iterations...
+[STEP 20]
+[INFO]: Writing Verilog (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/19-global_write_netlist.log)...
+[STEP 21]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/21-grt_sta.log)...
+[STEP 22]
+[INFO]: Running Fill Insertion (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/22-fill.log)...
+[STEP 23]
+[INFO]: Running Detailed Routing (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/23-detailed.log)...
+[INFO]: No DRC violations after detailed routing.
+[STEP 24]
+[INFO]: Checking Wire Lengths (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/routing/24-wire_lengths.log)...
+[STEP 25]
+[INFO]: Running SPEF Extraction at the min process corner (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/25-parasitics_extraction.min.log)...
+[STEP 26]
+[INFO]: Running Multi-Corner Static Timing Analysis at the min process corner (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/26-rcx_mcsta.min.log)...
+[STEP 27]
+[INFO]: Running SPEF Extraction at the max process corner (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/27-parasitics_extraction.max.log)...
+[STEP 28]
+[INFO]: Running Multi-Corner Static Timing Analysis at the max process corner (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/28-rcx_mcsta.max.log)...
+[STEP 29]
+[INFO]: Running SPEF Extraction at the nom process corner (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/29-parasitics_extraction.nom.log)...
+[STEP 30]
+[INFO]: Running Multi-Corner Static Timing Analysis at the nom process corner (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/30-rcx_mcsta.nom.log)...
+[STEP 31]
+[INFO]: Running Single-Corner Static Timing Analysis at the nom process corner (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/31-rcx_sta.log)...
+[WARNING]: Module sky130_fd_sc_hd__tapvpwrvgnd_1 blackboxed during sta
+[WARNING]: Module sky130_ef_sc_hd__decap_12 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_1 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_2 blackboxed during sta
+[STEP 32]
+[INFO]: Running Magic to generate various views...
+[INFO]: Streaming out GDSII with Magic (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/32-gdsii.log)...
+[INFO]: Generating MAGLEF views...
+[INFO]: Generating lef with Magic (/home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/32-lef.log)...
+[STEP 33]
+[INFO]: Streaming out GDSII with KLayout (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/33-gdsii-klayout.log)...
+[STEP 34]
+[INFO]: Running XOR on the layouts using KLayout (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/34-xor.log)...
+[INFO]: No XOR differences between KLayout and Magic gds.
+[STEP 35]
+[INFO]: Running Magic Spice Export from LEF (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/35-spice.log)...
+[STEP 36]
+[INFO]: Writing Powered Verilog (logs: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/36-write_powered_def.log, openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/36-write_powered_verilog.log)...
+[STEP 37]
+[INFO]: Writing Verilog (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/36-write_powered_verilog.log)...
+[STEP 38]
+[INFO]: Running LVS (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/38-lvs.lef.log)...
+[STEP 39]
+[INFO]: Running Magic DRC (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/39-drc.log)...
+[INFO]: Converting Magic DRC database to various tool-readable formats...
+[INFO]: No DRC violations after GDS streaming out.
+[STEP 40]
+[INFO]: Running OpenROAD Antenna Rule Checker (log: openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/logs/signoff/40-arc.log)...
+[INFO]: Saving current set of views in 'openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/results/final'...
+[INFO]: Saving runtime environment...
+[INFO]: Generating final set of reports...
+[INFO]: Created manufacturability report at 'openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/reports/manufacturability.rpt'.
+[INFO]: Created metrics report at 'openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/reports/metrics.csv'.
+[WARNING]: There are max fanout violations in the design at the typical corner. Please refer to 'openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/reports/signoff/31-rcx_sta.checks.rpt'.
+[INFO]: There are no hold violations in the design at the typical corner.
+[INFO]: There are no setup violations in the design at the typical corner.
+[SUCCESS]: Flow complete.
+[INFO]: Note that the following warnings have been generated:
+[WARNING]: 2 warnings found by linter
+[WARNING]: Current core area is too small for the power grid settings chosen. The power grid will be scaled down.
+[WARNING]: Module sky130_fd_sc_hd__tapvpwrvgnd_1 blackboxed during sta
+[WARNING]: Module sky130_ef_sc_hd__decap_12 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_1 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_2 blackboxed during sta
+[WARNING]: There are max fanout violations in the design at the typical corner. Please refer to 'openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/reports/signoff/31-rcx_sta.checks.rpt'.
+
+
+===== STEP 4: OUTPUT VALIDATION =====
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/results/final/gds/sync_fifo_count.gds
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/results/final/def/sync_fifo_count.def
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/results/final/lef/sync_fifo_count.lef
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/reports/metrics.csv
+
+===== STEP 5: SOURCE INTEGRITY =====
+rtl/sync_fifo_count.v: OK
+openlane/sync_fifo_count_phys/config.json: OK
+
+===== STEP 6: PHYSICAL RESULT COLLECTION =====
+[PASS] Đã thu thập physical implementation A
+[PASS] GDSII: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_a/REPRO_A_50MHZ_20261225_134110/final/gds/sync_fifo_count.gds
+[PASS] Metrics: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_a/REPRO_A_50MHZ_20261225_134110/key_metrics.txt
+[INFO] Clock max-fanout được giữ dưới dạng documented QoR waiver.
+
+===== STEP 7: GDSII INTEGRITY =====
+da5b0602cdfd49e013ee83af300ac745017967a68348a4b81371797991edcf56  /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/results/final/gds/sync_fifo_count.gds
+
+===== STEP 8: KEY METRICS =====
+run_tag=REPRO_A_50MHZ_20261225_134110
+repository_commit=da040369b8f2436a8344ac2f2a7ee1d284668116
+rtl_sha256=3eabfd780a007e2c39fb4e67e2785d5dad3d40a0584c18ea42fc77d636ba2e74
+architecture=A_count_based
+data_width=8
+depth=16
+pdk=sky130A
+std_cell_library=sky130_fd_sc_hd
+clock_period_ns=20.0
+target_frequency_mhz=50.0
+flow_status=flow completed
+total_runtime=0h2m20s0ms
+routed_runtime=0h1m58s0ms
+die_area_mm2=0.025295218625
+core_area_um2=20169.343999999997
+placement_utilization_pct=36.68
+synth_cell_count=600
+total_cells_after_physical=2425
+wire_length_um=18677
+via_count=4905
+tritonroute_violations=0
+magic_drc_violations=0
+lvs_total_errors=0
+pin_antenna_violations=0
+net_antenna_violations=0
+postroute_wns_ns=0.0
+postroute_tns_ns=0.0
+critical_path_ns=2.37
+linter_warning_count=2
+clock_max_fanout_violation_count=6
+clock_max_fanout_assessment=ACCEPTED_QOR_WAIVER
+power_estimate_status=NOT_USED_WITHOUT_QUALIFIED_SWITCHING_ACTIVITY
+
+============================================================
+ ARCHITECTURE A - RTL TO GDSII COMPLETED
+============================================================
+Top module   : sync_fifo_count
+Run tag      : REPRO_A_50MHZ_20261225_134110
+Elapsed time : 142 seconds
+GDSII        : /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_count_phys/runs/REPRO_A_50MHZ_20261225_134110/results/final/gds/sync_fifo_count.gds
+Results      : /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_a/REPRO_A_50MHZ_20261225_134110
+Log          : /home/ktdung/fifo-full-reproduction-xtNSiadd/logs/REPRO_A_50MHZ_20261225_134110.log
+
+Review timing, fanout and physical reports separately.
+
+RTL_TO_GDSII_A_PASS
+============================================================
+GDSII_A_GENERATED
+
+============================================================
+STEP 7 - RTL TO GDSII B
+============================================================
+============================================================
+ FIFO IP - RTL TO GDSII REPRODUCTION
+============================================================
+Architecture : B
+Top module   : sync_fifo_pointer
+Design       : openlane/sync_fifo_pointer_phys
+PDK          : sky130A
+Library      : sky130_fd_sc_hd
+Clock        : 50 MHz
+Period       : 20 ns
+DATA_WIDTH   : 8
+DEPTH        : 16
+Run tag      : REPRO_B_50MHZ_20261225_134332
+Run directory: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332
+Log          : /home/ktdung/fifo-full-reproduction-xtNSiadd/logs/REPRO_B_50MHZ_20261225_134332.log
+============================================================
+
+===== STEP 1: INPUT VALIDATION =====
+[OK] DESIGN_NAME = sync_fifo_pointer
+[OK] VERILOG_FILES = dir::../../rtl/sync_fifo_pointer.v
+[OK] CLOCK_PORT = clk
+[OK] CLOCK_PERIOD = 20.0
+[OK] PDK = sky130A
+[OK] STD_CELL_LIBRARY = sky130_fd_sc_hd
+[OK] SYNTH_PARAMETERS = DATA_WIDTH=8 DEPTH=16
+[OK] SYNTH_STRATEGY = AREA 0
+[OK] FP_CORE_UTIL = 35
+[OK] PL_TARGET_DENSITY = 0.45
+CONFIGURATION_PASS
+
+===== STEP 2: SOURCE INFORMATION =====
+da040369b8f2436a8344ac2f2a7ee1d284668116
+678342f2a6d33ef3a8d1ea7673b362502f31d2e3c2cafb0e0456d3993afa0899  rtl/sync_fifo_pointer.v
+13631de3cb66bff3ec8a72943a57ee31281c464447b2570fb719b2b33491582c  openlane/sync_fifo_pointer_phys/config.json
+ff5509f65b17bfa4068d5336495ab1718987ff69
+sha256:832662c878405772fdb759a11daf21c32fd50072be6b6f4305ca377b4650779a
+/home/ktdung/fifo-fresh-install-HK7Ku0or/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+
+===== STEP 3: OPENLANE FLOW =====
+/usr/bin/id: cannot find name for user ID 1000
+/usr/bin/id: cannot find name for group ID 1000
+/usr/bin/id: cannot find name for user ID 1000
+OpenLane v1.0.2 (ff5509f65b17bfa4068d5336495ab1718987ff69)
+All rights reserved. (c) 2020-2025 Efabless Corporation and contributors.
+Available under the Apache License, version 2.0. See the LICENSE file for more details.
+
+[INFO]: Using configuration in 'openlane/sync_fifo_pointer_phys/config.json'...
+[INFO]: PDK Root: /home/ktdung/fifo-fresh-install-HK7Ku0or/pdk
+[INFO]: Process Design Kit: sky130A
+[INFO]: Standard Cell Library: sky130_fd_sc_hd
+[INFO]: Optimization Standard Cell Library: sky130_fd_sc_hd
+[INFO]: Run Directory: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332
+[INFO]: Saving runtime environment...
+[INFO]: Preparing LEF files for the nom corner...
+[INFO]: Preparing LEF files for the min corner...
+[INFO]: Preparing LEF files for the max corner...
+[INFO]: Running linter (Verilator) (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/synthesis/linter.log)...
+[INFO]: 0 errors found by linter
+[INFO]: 0 warnings found by linter
+[STEP 1]
+[INFO]: Running Synthesis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/synthesis/1-synthesis.log)...
+[STEP 2]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/synthesis/2-sta.log)...
+[STEP 3]
+[INFO]: Running Initial Floorplanning (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/floorplan/3-initial_fp.log)...
+[WARNING]: Current core area is too small for the power grid settings chosen. The power grid will be scaled down.
+[INFO]: Floorplanned with width 140.3 and height 138.72.
+[STEP 4]
+[INFO]: Running IO Placement...
+[STEP 5]
+[INFO]: Running Tap/Decap Insertion (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/floorplan/5-tap.log)...
+[INFO]: Power planning with power {VPWR} and ground {VGND}...
+[STEP 6]
+[INFO]: Generating PDN (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/floorplan/6-pdn.log)...
+[STEP 7]
+[INFO]: Running Global Placement (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/placement/7-global.log)...
+[STEP 8]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/placement/8-gpl_sta.log)...
+[STEP 9]
+[INFO]: Running Placement Resizer Design Optimizations (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/placement/9-resizer.log)...
+[STEP 10]
+[INFO]: Running Detailed Placement (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/placement/10-detailed.log)...
+[STEP 11]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/placement/11-dpl_sta.log)...
+[STEP 12]
+[INFO]: Running Clock Tree Synthesis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/cts/12-cts.log)...
+[STEP 13]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/cts/13-cts_sta.log)...
+[STEP 14]
+[INFO]: Running Placement Resizer Timing Optimizations (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/cts/14-resizer.log)...
+[STEP 15]
+[INFO]: Running Global Routing Resizer Design Optimizations (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/15-resizer_design.log)...
+[STEP 16]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/16-rsz_design_sta.log)...
+[STEP 17]
+[INFO]: Running Global Routing Resizer Timing Optimizations (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/17-resizer_timing.log)...
+[STEP 18]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/18-rsz_timing_sta.log)...
+[STEP 19]
+[INFO]: Running Global Routing (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/19-global.log)...
+[INFO]: Starting OpenROAD Antenna Repair Iterations...
+[STEP 20]
+[INFO]: Writing Verilog (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/19-global_write_netlist.log)...
+[STEP 21]
+[INFO]: Running Single-Corner Static Timing Analysis (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/21-grt_sta.log)...
+[STEP 22]
+[INFO]: Running Fill Insertion (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/22-fill.log)...
+[STEP 23]
+[INFO]: Running Detailed Routing (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/23-detailed.log)...
+[INFO]: No DRC violations after detailed routing.
+[STEP 24]
+[INFO]: Checking Wire Lengths (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/routing/24-wire_lengths.log)...
+[STEP 25]
+[INFO]: Running SPEF Extraction at the min process corner (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/25-parasitics_extraction.min.log)...
+[STEP 26]
+[INFO]: Running Multi-Corner Static Timing Analysis at the min process corner (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/26-rcx_mcsta.min.log)...
+[STEP 27]
+[INFO]: Running SPEF Extraction at the max process corner (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/27-parasitics_extraction.max.log)...
+[STEP 28]
+[INFO]: Running Multi-Corner Static Timing Analysis at the max process corner (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/28-rcx_mcsta.max.log)...
+[STEP 29]
+[INFO]: Running SPEF Extraction at the nom process corner (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/29-parasitics_extraction.nom.log)...
+[STEP 30]
+[INFO]: Running Multi-Corner Static Timing Analysis at the nom process corner (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/30-rcx_mcsta.nom.log)...
+[STEP 31]
+[INFO]: Running Single-Corner Static Timing Analysis at the nom process corner (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/31-rcx_sta.log)...
+[WARNING]: Module sky130_fd_sc_hd__tapvpwrvgnd_1 blackboxed during sta
+[WARNING]: Module sky130_ef_sc_hd__decap_12 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_1 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_2 blackboxed during sta
+[STEP 32]
+[INFO]: Running Magic to generate various views...
+[INFO]: Streaming out GDSII with Magic (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/32-gdsii.log)...
+[INFO]: Generating MAGLEF views...
+[INFO]: Generating lef with Magic (/home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/32-lef.log)...
+[STEP 33]
+[INFO]: Streaming out GDSII with KLayout (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/33-gdsii-klayout.log)...
+[STEP 34]
+[INFO]: Running XOR on the layouts using KLayout (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/34-xor.log)...
+[INFO]: No XOR differences between KLayout and Magic gds.
+[STEP 35]
+[INFO]: Running Magic Spice Export from LEF (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/35-spice.log)...
+[STEP 36]
+[INFO]: Writing Powered Verilog (logs: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/36-write_powered_def.log, openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/36-write_powered_verilog.log)...
+[STEP 37]
+[INFO]: Writing Verilog (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/36-write_powered_verilog.log)...
+[STEP 38]
+[INFO]: Running LVS (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/38-lvs.lef.log)...
+[STEP 39]
+[INFO]: Running Magic DRC (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/39-drc.log)...
+[INFO]: Converting Magic DRC database to various tool-readable formats...
+[INFO]: No DRC violations after GDS streaming out.
+[STEP 40]
+[INFO]: Running OpenROAD Antenna Rule Checker (log: openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/logs/signoff/40-arc.log)...
+[INFO]: Saving current set of views in 'openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/results/final'...
+[INFO]: Saving runtime environment...
+[INFO]: Generating final set of reports...
+[INFO]: Created manufacturability report at 'openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/reports/manufacturability.rpt'.
+[INFO]: Created metrics report at 'openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/reports/metrics.csv'.
+[WARNING]: There are max fanout violations in the design at the typical corner. Please refer to 'openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/reports/signoff/31-rcx_sta.checks.rpt'.
+[INFO]: There are no hold violations in the design at the typical corner.
+[INFO]: There are no setup violations in the design at the typical corner.
+[SUCCESS]: Flow complete.
+[INFO]: Note that the following warnings have been generated:
+[WARNING]: Current core area is too small for the power grid settings chosen. The power grid will be scaled down.
+[WARNING]: Module sky130_fd_sc_hd__tapvpwrvgnd_1 blackboxed during sta
+[WARNING]: Module sky130_ef_sc_hd__decap_12 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_1 blackboxed during sta
+[WARNING]: Module sky130_fd_sc_hd__fill_2 blackboxed during sta
+[WARNING]: There are max fanout violations in the design at the typical corner. Please refer to 'openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/reports/signoff/31-rcx_sta.checks.rpt'.
+
+
+===== STEP 4: OUTPUT VALIDATION =====
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/results/final/gds/sync_fifo_pointer.gds
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/results/final/def/sync_fifo_pointer.def
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/results/final/lef/sync_fifo_pointer.lef
+[OK] /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/reports/metrics.csv
+
+===== STEP 5: SOURCE INTEGRITY =====
+rtl/sync_fifo_pointer.v: OK
+openlane/sync_fifo_pointer_phys/config.json: OK
+
+===== STEP 6: PHYSICAL RESULT COLLECTION =====
+[PASS] Đã thu thập physical implementation B
+[PASS] GDSII: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_b/REPRO_B_50MHZ_20261225_134332/final/gds/sync_fifo_pointer.gds
+[PASS] Metrics: /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_b/REPRO_B_50MHZ_20261225_134332/key_metrics.txt
+[INFO] Clock max-fanout được giữ dưới dạng documented QoR waiver.
+
+===== STEP 7: GDSII INTEGRITY =====
+481669ff8ef2b9c521e1f7c739978f5bdbf9a9682b73dd25ebb46d6653992f17  /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/results/final/gds/sync_fifo_pointer.gds
+
+===== STEP 8: KEY METRICS =====
+run_tag=REPRO_B_50MHZ_20261225_134332
+repository_commit=da040369b8f2436a8344ac2f2a7ee1d284668116
+rtl_sha256=678342f2a6d33ef3a8d1ea7673b362502f31d2e3c2cafb0e0456d3993afa0899
+architecture=B_extended_pointer
+data_width=8
+depth=16
+pdk=sky130A
+std_cell_library=sky130_fd_sc_hd
+clock_period_ns=20.0
+target_frequency_mhz=50.0
+flow_status=flow completed
+total_runtime=0h2m5s0ms
+routed_runtime=0h1m43s0ms
+die_area_mm2=0.024573192900000002
+core_area_um2=19462.415999999997
+placement_utilization_pct=36.83
+synth_cell_count=573
+total_cells_after_physical=2345
+wire_length_um=18170
+via_count=4609
+tritonroute_violations=0
+magic_drc_violations=0
+lvs_total_errors=0
+pin_antenna_violations=0
+net_antenna_violations=0
+postroute_wns_ns=0.0
+postroute_tns_ns=0.0
+critical_path_ns=2.34
+linter_warning_count=0
+clock_max_fanout_violation_count=6
+clock_max_fanout_assessment=ACCEPTED_QOR_WAIVER
+power_estimate_status=NOT_USED_WITHOUT_QUALIFIED_SWITCHING_ACTIVITY
+
+============================================================
+ ARCHITECTURE B - RTL TO GDSII COMPLETED
+============================================================
+Top module   : sync_fifo_pointer
+Run tag      : REPRO_B_50MHZ_20261225_134332
+Elapsed time : 127 seconds
+GDSII        : /home/ktdung/fifo-full-reproduction-xtNSiadd/project/openlane/sync_fifo_pointer_phys/runs/REPRO_B_50MHZ_20261225_134332/results/final/gds/sync_fifo_pointer.gds
+Results      : /home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_b/REPRO_B_50MHZ_20261225_134332
+Log          : /home/ktdung/fifo-full-reproduction-xtNSiadd/logs/REPRO_B_50MHZ_20261225_134332.log
+
+Review timing, fanout and physical reports separately.
+
+RTL_TO_GDSII_B_PASS
+============================================================
+GDSII_B_GENERATED
+
+============================================================
+STEP 8 - COLLECT PHYSICAL EVIDENCE
+============================================================
+PHYSICAL_EVIDENCE_PASS
+
+============================================================
+STEP 9 - PREPARE REPRODUCED PHYSICAL INPUTS
+============================================================
+PHYSICAL_INPUT_MATCH_PASS
+
+============================================================
+STEP 10 - POST-ROUTE STATIC TIMING ANALYSIS
+============================================================
+===== POST-ROUTE STA REPRODUCTION =====
+Project: /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis
+PDK: /home/ktdung/fifo-fresh-install-HK7Ku0or/pdk/ciel/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+Output: /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/sta_reproduced/run_bjZpXcbp
+
+===== RUN STA A =====
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+===== READ TECHNOLOGY LEF =====
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+===== READ STANDARD CELL LEF =====
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 437 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+===== READ EF STANDARD CELL LEF =====
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 4 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+===== READ LIBERTY =====
+===== READ DEF =====
+[INFO ODB-0127] Reading DEF file: /work/results/physical_a/PHYS_A_50MHZ/final/def/sync_fifo_count.def
+[INFO ODB-0128] Design: sync_fifo_count
+[INFO ODB-0130]     Created 26 pins.
+[INFO ODB-0131]     Created 2425 components and 11521 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 9160 connections.
+[INFO ODB-0133]     Created 793 nets and 2361 connections.
+[INFO ODB-0134] Finished DEF file: /work/results/physical_a/PHYS_A_50MHZ/final/def/sync_fifo_count.def
+===== READ SDC =====
+===== READ SPEF =====
+===== CHECK SETUP =====
+===== REPORT CLOCK MIN PERIOD =====
+clk period_min = 2.84 fmax = 352.34
+===== REPORT SETUP PATHS =====
+Startpoint: _1045_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: empty (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.50    0.50   clock network delay (propagated)
+           0.07    0.00    0.50 ^ _1045_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.01    0.07    0.36    0.86 v _1045_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.02    0.15    0.79    1.65 v _0447_/X (sky130_fd_sc_hd__or4_2)
+   0.02    0.44    0.41    2.05 ^ _0448_/Y (sky130_fd_sc_hd__nor2_1)
+   0.03    0.12    0.32    2.37 ^ output12/X (sky130_fd_sc_hd__clkbuf_4)
+           0.12    0.00    2.37 ^ empty (out)
+                           2.37   data arrival time
+
+                  20.00   20.00   clock clk (rise edge)
+                   0.00   20.00   clock network delay (propagated)
+                  -0.25   19.75   clock uncertainty
+                   0.00   19.75   clock reconvergence pessimism
+                  -4.00   15.75   output external delay
+                          15.75   data required time
+-----------------------------------------------------------------------
+                          15.75   data required time
+                          -2.37   data arrival time
+-----------------------------------------------------------------------
+                          13.38   slack (MET)
+
+
+Startpoint: _1044_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: full (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.50    0.50   clock network delay (propagated)
+           0.07    0.00    0.50 ^ _1044_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.02    0.07    0.38    0.88 v _1044_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.01    0.34    0.36    1.24 ^ _0449_/Y (sky130_fd_sc_hd__nor4_1)
+   0.00    0.06    0.15    1.39 ^ max_cap25/X (sky130_fd_sc_hd__clkbuf_1)
+   0.00    0.04    0.12    1.51 ^ _0450_/X (sky130_fd_sc_hd__and2_1)
+   0.03    0.27    0.26    1.77 ^ _0451_/X (sky130_fd_sc_hd__dlymetal6s2s_1)
+   0.03    0.11    0.28    2.05 ^ output13/X (sky130_fd_sc_hd__clkbuf_4)
+           0.11    0.00    2.05 ^ full (out)
+                           2.05   data arrival time
+
+                  20.00   20.00   clock clk (rise edge)
+                   0.00   20.00   clock network delay (propagated)
+                  -0.25   19.75   clock uncertainty
+                   0.00   19.75   clock reconvergence pessimism
+                  -4.00   15.75   output external delay
+                          15.75   data required time
+-----------------------------------------------------------------------
+                          15.75   data required time
+                          -2.05   data arrival time
+-----------------------------------------------------------------------
+                          13.70   slack (MET)
+
+
+Startpoint: wr_en (input port clocked by clk)
+Endpoint: _1022_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.00    0.00   clock network delay (propagated)
+                   4.00    4.00 ^ input external delay
+   0.00    0.02    0.01    4.01 ^ wr_en (in)
+   0.01    0.18    0.18    4.19 ^ input11/X (sky130_fd_sc_hd__buf_1)
+   0.02    0.08    0.31    4.50 v _0644_/X (sky130_fd_sc_hd__a21bo_2)
+   0.02    0.15    0.65    5.15 v _0645_/X (sky130_fd_sc_hd__or4_2)
+   0.01    0.06    0.10    5.25 ^ _0646_/Y (sky130_fd_sc_hd__inv_2)
+   0.00    0.05    0.12    5.37 ^ _0804_/X (sky130_fd_sc_hd__and2_1)
+   0.06    0.19    0.25    5.62 ^ _0805_/X (sky130_fd_sc_hd__clkbuf_4)
+   0.00    0.06    0.37    5.99 v _0816_/X (sky130_fd_sc_hd__mux2_1)
+   0.00    0.03    0.10    6.09 v _0817_/X (sky130_fd_sc_hd__clkbuf_1)
+           0.03    0.00    6.09 v _1022_/D (sky130_fd_sc_hd__dfxtp_1)
+                           6.09   data arrival time
+
+                  20.00   20.00   clock clk (rise edge)
+                   0.45   20.45   clock network delay (propagated)
+                  -0.25   20.20   clock uncertainty
+                   0.00   20.20   clock reconvergence pessimism
+                          20.20 ^ _1022_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                  -0.10   20.10   library setup time
+                          20.10   data required time
+-----------------------------------------------------------------------
+                          20.10   data required time
+                          -6.09   data arrival time
+-----------------------------------------------------------------------
+                          14.01   slack (MET)
+
+
+===== REPORT HOLD PATHS =====
+Startpoint: _1037_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1037_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.44    0.44   clock network delay (propagated)
+           0.05    0.00    0.44 ^ _1037_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.02    0.10    0.34    0.78 v _1037_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.00    0.10    0.16    0.93 ^ _0849_/X (sky130_fd_sc_hd__xor2_1)
+   0.00    0.03    0.05    0.98 v _0850_/Y (sky130_fd_sc_hd__nor2_1)
+           0.03    0.00    0.98 v _1037_/D (sky130_fd_sc_hd__dfxtp_1)
+                           0.98   data arrival time
+
+                   0.00    0.00   clock clk (rise edge)
+                   0.48    0.48   clock network delay (propagated)
+                   0.25    0.73   clock uncertainty
+                  -0.05    0.69   clock reconvergence pessimism
+                           0.69 ^ _1037_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                  -0.05    0.64   library hold time
+                           0.64   data required time
+-----------------------------------------------------------------------
+                           0.64   data required time
+                          -0.98   data arrival time
+-----------------------------------------------------------------------
+                           0.34   slack (MET)
+
+
+Startpoint: _1046_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1046_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.45    0.45   clock network delay (propagated)
+           0.07    0.00    0.45 ^ _1046_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.04    0.07    0.37    0.82 v _1046_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.00    0.09    0.11    0.93 ^ _0891_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00    0.04    0.15    1.08 ^ _0895_/X (sky130_fd_sc_hd__o311a_1)
+           0.04    0.00    1.08 ^ _1046_/D (sky130_fd_sc_hd__dfxtp_4)
+                           1.08   data arrival time
+
+                   0.00    0.00   clock clk (rise edge)
+                   0.50    0.50   clock network delay (propagated)
+                   0.25    0.75   clock uncertainty
+                  -0.05    0.70   clock reconvergence pessimism
+                           0.70 ^ _1046_/CLK (sky130_fd_sc_hd__dfxtp_4)
+                  -0.03    0.67   library hold time
+                           0.67   data required time
+-----------------------------------------------------------------------
+                           0.67   data required time
+                          -1.08   data arrival time
+-----------------------------------------------------------------------
+                           0.40   slack (MET)
+
+
+Startpoint: _1034_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1035_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.45    0.45   clock network delay (propagated)
+           0.07    0.00    0.45 ^ _1034_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.01    0.11    0.35    0.80 ^ _1034_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.01    0.12    0.18    0.97 ^ _0503_/X (sky130_fd_sc_hd__and2_1)
+   0.00    0.04    0.11    1.09 ^ _0844_/X (sky130_fd_sc_hd__o21a_1)
+           0.04    0.00    1.09 ^ _1035_/D (sky130_fd_sc_hd__dfxtp_1)
+                           1.09   data arrival time
+
+                   0.00    0.00   clock clk (rise edge)
+                   0.48    0.48   clock network delay (propagated)
+                   0.25    0.73   clock uncertainty
+                  -0.03    0.70   clock reconvergence pessimism
+                           0.70 ^ _1035_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                  -0.03    0.67   library hold time
+                           0.67   data required time
+-----------------------------------------------------------------------
+                           0.67   data required time
+                          -1.09   data arrival time
+-----------------------------------------------------------------------
+                           0.41   slack (MET)
+
+
+===== SETUP METRICS =====
+SETUP_WNS_NS=13.380896769350827
+SETUP_TNS_NS=0.0
+===== HOLD METRICS =====
+HOLD_WNS_NS=0.34038317572421795
+HOLD_TNS_NS=0.0
+===== POSTROUTE STA COMPLETE =====
+STA A: COMPLETED
+
+===== RUN STA B =====
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+===== READ TECHNOLOGY LEF =====
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+===== READ STANDARD CELL LEF =====
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 437 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+===== READ EF STANDARD CELL LEF =====
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 4 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+===== READ LIBERTY =====
+===== READ DEF =====
+[INFO ODB-0127] Reading DEF file: /work/results/physical_b/PHYS_B_50MHZ/final/def/sync_fifo_pointer.def
+[INFO ODB-0128] Design: sync_fifo_pointer
+[INFO ODB-0130]     Created 26 pins.
+[INFO ODB-0131]     Created 2345 components and 11122 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 8850 connections.
+[INFO ODB-0133]     Created 765 nets and 2272 connections.
+[INFO ODB-0134] Finished DEF file: /work/results/physical_b/PHYS_B_50MHZ/final/def/sync_fifo_pointer.def
+===== READ SDC =====
+===== READ SPEF =====
+===== CHECK SETUP =====
+===== REPORT CLOCK MIN PERIOD =====
+clk period_min = 3.02 fmax = 331.60
+===== REPORT SETUP PATHS =====
+Startpoint: _984_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: full (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.50    0.50   clock network delay (propagated)
+           0.06    0.00    0.50 ^ _984_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.05    0.25    0.50    0.99 ^ _984_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.01    0.08    0.13    1.13 v _423_/X (sky130_fd_sc_hd__xor2_1)
+   0.03    0.12    0.64    1.77 v _428_/X (sky130_fd_sc_hd__or4_4)
+   0.02    0.27    0.29    2.06 ^ _430_/Y (sky130_fd_sc_hd__nor2_2)
+   0.03    0.11    0.28    2.33 ^ output13/X (sky130_fd_sc_hd__clkbuf_4)
+           0.11    0.00    2.34 ^ full (out)
+                           2.34   data arrival time
+
+                  20.00   20.00   clock clk (rise edge)
+                   0.00   20.00   clock network delay (propagated)
+                  -0.25   19.75   clock uncertainty
+                   0.00   19.75   clock reconvergence pessimism
+                  -4.00   15.75   output external delay
+                          15.75   data required time
+-----------------------------------------------------------------------
+                          15.75   data required time
+                          -2.34   data arrival time
+-----------------------------------------------------------------------
+                          13.41   slack (MET)
+
+
+Startpoint: _984_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: empty (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.50    0.50   clock network delay (propagated)
+           0.06    0.00    0.50 ^ _984_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.05    0.25    0.50    0.99 ^ _984_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.01    0.08    0.13    1.13 v _423_/X (sky130_fd_sc_hd__xor2_1)
+   0.00    0.21    0.29    1.41 ^ _431_/Y (sky130_fd_sc_hd__nor4_1)
+   0.02    0.20    0.24    1.65 ^ wire25/X (sky130_fd_sc_hd__buf_1)
+   0.00    0.06    0.17    1.82 ^ _432_/X (sky130_fd_sc_hd__and2_1)
+   0.02    0.22    0.22    2.04 ^ _433_/X (sky130_fd_sc_hd__buf_1)
+   0.03    0.11    0.26    2.30 ^ output12/X (sky130_fd_sc_hd__clkbuf_4)
+           0.11    0.00    2.30 ^ empty (out)
+                           2.30   data arrival time
+
+                  20.00   20.00   clock clk (rise edge)
+                   0.00   20.00   clock network delay (propagated)
+                  -0.25   19.75   clock uncertainty
+                   0.00   19.75   clock reconvergence pessimism
+                  -4.00   15.75   output external delay
+                          15.75   data required time
+-----------------------------------------------------------------------
+                          15.75   data required time
+                          -2.30   data arrival time
+-----------------------------------------------------------------------
+                          13.45   slack (MET)
+
+
+Startpoint: _877_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: rd_data[4] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.49    0.49   clock network delay (propagated)
+           0.05    0.00    0.49 ^ _877_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.02    0.16    0.41    0.90 ^ _877_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.03    0.11    0.24    1.13 ^ output19/X (sky130_fd_sc_hd__clkbuf_4)
+           0.11    0.00    1.13 ^ rd_data[4] (out)
+                           1.13   data arrival time
+
+                  20.00   20.00   clock clk (rise edge)
+                   0.00   20.00   clock network delay (propagated)
+                  -0.25   19.75   clock uncertainty
+                   0.00   19.75   clock reconvergence pessimism
+                  -4.00   15.75   output external delay
+                          15.75   data required time
+-----------------------------------------------------------------------
+                          15.75   data required time
+                          -1.13   data arrival time
+-----------------------------------------------------------------------
+                          14.62   slack (MET)
+
+
+===== REPORT HOLD PATHS =====
+Startpoint: _980_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _981_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.46    0.46   clock network delay (propagated)
+           0.07    0.00    0.46 ^ _980_/CLK (sky130_fd_sc_hd__dfxtp_4)
+   0.04    0.07    0.37    0.82 v _980_/Q (sky130_fd_sc_hd__dfxtp_4)
+   0.01    0.08    0.09    0.91 ^ _809_/Y (sky130_fd_sc_hd__nand2_1)
+   0.00    0.04    0.06    0.97 v _814_/Y (sky130_fd_sc_hd__a21boi_1)
+           0.04    0.00    0.97 v _981_/D (sky130_fd_sc_hd__dfxtp_2)
+                           0.97   data arrival time
+
+                   0.00    0.00   clock clk (rise edge)
+                   0.50    0.50   clock network delay (propagated)
+                   0.25    0.75   clock uncertainty
+                  -0.05    0.71   clock reconvergence pessimism
+                           0.71 ^ _981_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                  -0.04    0.67   library hold time
+                           0.67   data required time
+-----------------------------------------------------------------------
+                           0.67   data required time
+                          -0.97   data arrival time
+-----------------------------------------------------------------------
+                           0.30   slack (MET)
+
+
+Startpoint: _979_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _979_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.44    0.44   clock network delay (propagated)
+           0.05    0.00    0.44 ^ _979_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.03    0.14    0.37    0.82 ^ _979_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.00    0.04    0.16    0.97 ^ _808_/X (sky130_fd_sc_hd__o211a_1)
+           0.04    0.00    0.97 ^ _979_/D (sky130_fd_sc_hd__dfxtp_2)
+                           0.97   data arrival time
+
+                   0.00    0.00   clock clk (rise edge)
+                   0.49    0.49   clock network delay (propagated)
+                   0.25    0.74   clock uncertainty
+                  -0.05    0.69   clock reconvergence pessimism
+                           0.69 ^ _979_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                  -0.03    0.67   library hold time
+                           0.67   data required time
+-----------------------------------------------------------------------
+                           0.67   data required time
+                          -0.97   data arrival time
+-----------------------------------------------------------------------
+                           0.31   slack (MET)
+
+
+Startpoint: _987_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _987_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------
+                   0.00    0.00   clock clk (rise edge)
+                   0.46    0.46   clock network delay (propagated)
+           0.07    0.00    0.46 ^ _987_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.02    0.13    0.37    0.83 ^ _987_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.00    0.04    0.14    0.97 ^ _829_/X (sky130_fd_sc_hd__a31o_1)
+   0.00    0.02    0.03    1.00 v _830_/Y (sky130_fd_sc_hd__nor2_1)
+           0.02    0.00    1.00 v _987_/D (sky130_fd_sc_hd__dfxtp_2)
+                           1.00   data arrival time
+
+                   0.00    0.00   clock clk (rise edge)
+                   0.50    0.50   clock network delay (propagated)
+                   0.25    0.75   clock uncertainty
+                  -0.05    0.71   clock reconvergence pessimism
+                           0.71 ^ _987_/CLK (sky130_fd_sc_hd__dfxtp_2)
+                  -0.03    0.68   library hold time
+                           0.68   data required time
+-----------------------------------------------------------------------
+                           0.68   data required time
+                          -1.00   data arrival time
+-----------------------------------------------------------------------
+                           0.33   slack (MET)
+
+
+===== SETUP METRICS =====
+SETUP_WNS_NS=13.414628010328183
+SETUP_TNS_NS=0.0
+===== HOLD METRICS =====
+HOLD_WNS_NS=0.30174674724073486
+HOLD_TNS_NS=0.0
+===== POSTROUTE STA COMPLETE =====
+STA B: COMPLETED
+
+===== REPRODUCTION COMPLETED =====
+OUTPUT=/home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/sta_reproduced/run_bjZpXcbp
+REVIEW REQUIRED BEFORE COMMIT
+STA_REPRODUCTION_PASS
+
+============================================================
+STEP 11 - GATE-LEVEL STREAMING SIMULATION
+============================================================
+Thu muc ket qua: /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/power_streaming/run_1v95F7GM
+
+=== COMPILE A ===
+
+=== SIMULATE A ===
+VCD info: dumpfile /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/power_streaming/run_1v95F7GM/A_streaming.vcd opened for output.
+WORKLOAD=streaming
+MEASURED_CYCLES=10000
+WRITES=10000
+READS=10000
+ERRORS=0
+POWER_WORKLOAD_PASS
+tb/tb_fifo_power.sv:193: $finish called at 200891000 (1ps)
+
+=== COMPILE B ===
+
+=== SIMULATE B ===
+VCD info: dumpfile /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/power_streaming/run_1v95F7GM/B_streaming.vcd opened for output.
+WORKLOAD=streaming
+MEASURED_CYCLES=10000
+WRITES=10000
+READS=10000
+ERRORS=0
+POWER_WORKLOAD_PASS
+tb/tb_fifo_power.sv:193: $finish called at 200891000 (1ps)
+
+A/B STREAMING SIMULATION PASSED
+OUTPUT: /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/power_streaming/run_1v95F7GM
+STREAMING_REPRODUCTION_PASS
+
+============================================================
+STEP 12 - POWER ANALYSIS
+============================================================
+Input:  /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/power_streaming/run_1v95F7GM
+Output: /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/power_analysis/run_Uua6YnrW
+A: first=891000, last=200891000, duration=200000000 VCD ticks
+B: first=891000, last=200891000, duration=200000000 VCD ticks
+
+=== POWER ANALYSIS A ===
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+=== EXPERIMENT ===
+Architecture: A
+Top: sync_fifo_count
+Corner: TT / 25 C / 1.80 V
+Parasitics: nominal
+Activity: streaming, gate-level zero-delay
+VCD: /work/results/power_analysis/run_Uua6YnrW/A_streaming_zero.vcd
+=== READ TECHNOLOGY ===
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 437 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 4 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+=== READ LIBERTY ===
+=== READ DESIGN ===
+[INFO ODB-0127] Reading DEF file: /work/results/physical_a/PHYS_A_50MHZ/final/def/sync_fifo_count.def
+[INFO ODB-0128] Design: sync_fifo_count
+[INFO ODB-0130]     Created 26 pins.
+[INFO ODB-0131]     Created 2425 components and 11521 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 9160 connections.
+[INFO ODB-0133]     Created 793 nets and 2361 connections.
+[INFO ODB-0134] Finished DEF file: /work/results/physical_a/PHYS_A_50MHZ/final/def/sync_fifo_count.def
+=== READ CONSTRAINTS ===
+=== READ PARASITICS ===
+Found 0 unannotated drivers.
+Found 0 partially unannotated drivers.
+=== READ ACTIVITY ===
+Annotated 3872 pin activities.
+=== UNITS ===
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+=== POWER ===
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           3.157447e-04 1.882853e-05 1.275283e-09 3.345745e-04  46.7%
+Combinational        1.782526e-04 2.029241e-04 4.185095e-09 3.811808e-04  53.3%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                4.939972e-04 2.217526e-04 5.460372e-09 7.157553e-04 100.0%
+                            69.0%        31.0%         0.0%
+=== LIMITATIONS ===
+No report_activity_annotation command in this build.
+Zero-delay activity does not fully model timing glitches.
+Result requires review before use in PPA conclusions.
+POWER_REPORT_COMPLETED
+
+=== POWER ANALYSIS B ===
+OpenROAD 41a51eaf4ca2171c92ff38afb91eb37bbd3f36da 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+=== EXPERIMENT ===
+Architecture: B
+Top: sync_fifo_pointer
+Corner: TT / 25 C / 1.80 V
+Parasitics: nominal
+Activity: streaming, gate-level zero-delay
+VCD: /work/results/power_analysis/run_Uua6YnrW/B_streaming_zero.vcd
+=== READ TECHNOLOGY ===
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0223]     Created 14 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 437 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef
+[INFO ODB-0222] Reading LEF file: /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef at line 2.
+
+[INFO ODB-0225]     Created 4 library cells
+[INFO ODB-0226] Finished LEF file:  /pdk/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef
+=== READ LIBERTY ===
+=== READ DESIGN ===
+[INFO ODB-0127] Reading DEF file: /work/results/physical_b/PHYS_B_50MHZ/final/def/sync_fifo_pointer.def
+[INFO ODB-0128] Design: sync_fifo_pointer
+[INFO ODB-0130]     Created 26 pins.
+[INFO ODB-0131]     Created 2345 components and 11122 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 8850 connections.
+[INFO ODB-0133]     Created 765 nets and 2272 connections.
+[INFO ODB-0134] Finished DEF file: /work/results/physical_b/PHYS_B_50MHZ/final/def/sync_fifo_pointer.def
+=== READ CONSTRAINTS ===
+=== READ PARASITICS ===
+Found 0 unannotated drivers.
+Found 0 partially unannotated drivers.
+=== READ ACTIVITY ===
+Annotated 3795 pin activities.
+=== UNITS ===
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+=== POWER ===
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           3.090020e-04 1.216071e-05 1.249291e-09 3.211640e-04  45.1%
+Combinational        1.795763e-04 2.115064e-04 4.134794e-09 3.910869e-04  54.9%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                4.885781e-04 2.236671e-04 5.384078e-09 7.122506e-04 100.0%
+                            68.6%        31.4%         0.0%
+=== LIMITATIONS ===
+No report_activity_annotation command in this build.
+Zero-delay activity does not fully model timing glitches.
+Result requires review before use in PPA conclusions.
+POWER_REPORT_COMPLETED
+
+POWER REPORTS GENERAT
+ED - REVIEW REQUIRED
+OUTPUT: /home/ktdung/fifo-full-reproduction-xtNSiadd/analysis/results/power_analysis/run_Uua6YnrW
+POWER_REPRODUCTION_PASS
+
+============================================================
+STEP 13 - INPUT INTEGRITY CHECK
+============================================================
+rtl/sync_fifo_count.v: OK
+rtl/sync_fifo_pointer.v: OK
+PHYSICAL_INPUT_INTEGRITY_PASS
+
+============================================================
+STEP 14 - REPRODUCTION VALIDATION
+============================================================
+
+========================================================================
+FUNCTIONAL VERIFICATION VALIDATION
+========================================================================
+[PASS] functional_verification.log: FIFO_AB_DEMO_PASS
+[PASS] functional_verification.log: DEMO_A_PASS
+[PASS] functional_verification.log: DEMO_B_PASS
+[PASS] functional_verification.log: DEMO_LOG_VALIDATION_PASS
+[PASS] t16.log: T16_PARAMETER_MATRIX_PASS
+[PASS] t16.log: SOURCE_HASHES_PRESERVED_PASS
+[PASS] t17.log: T17_EQUIVALENCE_MATRIX_PASS
+[PASS] t17.log: ALL_COVERAGE_COUNTERS_NONZERO_PASS
+[PASS] t17.log: CHECK_COUNT_CONSISTENCY_PASS
+[PASS] t17.log: SOURCE_HASHES_PRESERVED_PASS
+FUNCTIONAL_EVIDENCE_PASS
+========================================================================
+FIFO IP - REPRODUCTION VALIDATION
+========================================================================
+
+ARCHITECTURE A
+cells              Reference=600                  Actual=600                  MATCH
+area               Reference=7130.5888            Actual=7130.5888            MATCH
+fmax               Reference=352.34               Actual=352.34               MATCH
+power              Reference=0.7157553            Actual=0.7157553            MATCH
+setup_wns          Reference=13.380896769350827   Actual=13.380896769350827   MATCH
+hold_wns           Reference=0.34038317572421795  Actual=0.34038317572421795  MATCH
+setup_tns          Reference=0.0                  Actual=0.0                  MATCH
+hold_tns           Reference=0.0                  Actual=0.0                  MATCH
+drc                Reference=0                    Actual=0                    MATCH
+lvs                Reference=0                    Actual=0                    MATCH
+fanout             Reference=6                    Actual=6                    MATCH
+
+ARCHITECTURE B
+cells              Reference=573                  Actual=573                  MATCH
+area               Reference=6904.1216            Actual=6904.1216            MATCH
+fmax               Reference=331.6                Actual=331.6                MATCH
+power              Reference=0.7122506            Actual=0.7122506            MATCH
+setup_wns          Reference=13.414628010328183   Actual=13.414628010328183   MATCH
+hold_wns           Reference=0.30174674724073486  Actual=0.30174674724073486  MATCH
+setup_tns          Reference=0.0                  Actual=0.0                  MATCH
+hold_tns           Reference=0.0                  Actual=0.0                  MATCH
+drc                Reference=0                    Actual=0                    MATCH
+lvs                Reference=0                    Actual=0                    MATCH
+fanout             Reference=6                    Actual=6                    MATCH
+
+========================================================================
+PPA COMPARISON
+========================================================================
+Synthesis cells          A=600 B=573 Reduction=4.50%
+Mapped area (um2)        A=7130.5888 B=6904.1216 Reduction=3.18%
+Fmax (MHz)               A=352.34 B=331.60 Reduction=5.89%
+Total power (mW)         A=0.7157553 B=0.7122506 Reduction=0.49%
+
+========================================================================
+REPRODUCTION_VALIDATION_PASS
+Report: /home/ktdung/fifo-full-reproduction-xtNSiadd/reproduction_summary/REPRODUCTION_RESULTS.md
+========================================================================
+
+============================================================
+AUTOMATIC REPRODUCTION COMPLETED
+============================================================
+Repository commit: da040369b8f2436a8344ac2f2a7ee1d284668116
+Elapsed seconds  : 292
+Working directory: /home/ktdung/fifo-full-reproduction-xtNSiadd
+
+Architecture A GDSII:
+/home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_a/REPRO_A_50MHZ_20261225_134110/final/gds/sync_fifo_count.gds
+
+Architecture B GDSII:
+/home/ktdung/fifo-full-reproduction-xtNSiadd/project/results/physical_b/REPRO_B_50MHZ_20261225_134332/final/gds/sync_fifo_pointer.gds
+
+Final report:
+/home/ktdung/fifo-full-reproduction-xtNSiadd/reproduction_summary/REPRODUCTION_RESULTS.md
+
+Complete log:
+/home/ktdung/fifo-full-reproduction-xtNSiadd/logs/full_reproduction.log
+
+Review clock fanout violations separately.
+
+FULL_RTL_TO_GDSII_REPRODUCTION_PASS
+============================================================
