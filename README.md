@@ -1036,7 +1036,7 @@ Tổng cộng: 12/12 lượt regression đạt PASS.
 
 Báo cáo:
 
-[T16_T17_INDEPENDENT_AUDIT.md](results/verification_summary/T16_T17_INDEPENDENT_AUDIT.md)
+[Báo cáo kiểm tra và đối chiếu T16/T17](results/verification_summary/T16_T17_INDEPENDENT_AUDIT.md)
 
 T17 là kiểm chứng tương đương dựa trên mô phỏng, không phải formal equivalence verification.
 

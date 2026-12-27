@@ -1,45 +1,82 @@
-# Báo cáo kiểm toán độc lập T16 và T17
+# Báo cáo kiểm tra và đối chiếu kết quả kiểm chứng T16 và T17
 
-## Phạm vi kiểm toán
+## Nguồn gốc và phạm vi
 
-- **T16:** Kiểm thử hồi quy FIFO A và FIFO B với nhiều cấu hình tham số.
-- **T17:** So sánh kết quả mô phỏng của FIFO A và FIFO B theo từng chu kỳ, đồng thời đối chiếu với mô hình FIFO tham chiếu độc lập (scoreboard).
-- **Cấu hình đã kiểm thử** (độ rộng dữ liệu × số phần tử): 8 × 8, 8 × 16, 8 × 32 và 16 × 16.
-- **Giá trị khởi tạo ngẫu nhiên (seed):** `1` và `20260924`.
-- Mã RTL được giữ nguyên trong các thử nghiệm này.
+Tài liệu do sinh viên Khổng Thị Dung soạn với sự hỗ trợ
+của công cụ AI. Số liệu sử dụng được tổng hợp từ dữ liệu
+mô phỏng và hồ sơ kiểm chứng chức năng của đồ án.
+
+
+Đây là tài liệu tổng hợp và đối chiếu dữ liệu kiểm chứng
+chức năng trong phạm vi đồ án, không phải báo cáo đánh giá
+độc lập của một tổ chức hoặc chuyên gia bên ngoài.
+
+Tài liệu được ghi nhận lần đầu tại commit b08ea72 ngày
+23/10/2026 và được cập nhật tại commit fffae17 ngày
+22/11/2026.
+
+Tên tệp lịch sử được giữ nguyên để bảo toàn các đường dẫn
+đã sử dụng trong tài liệu và hồ sơ minh chứng của đồ án.
+
+## Phương pháp kiểm chứng
+
+- T16: Kiểm chứng hồi quy FIFO A và FIFO B tại nhiều cấu hình tham số.
+- T17: Đối chiếu kết quả mô phỏng của hai kiến trúc theo từng chu kỳ
+  với mô hình FIFO tham chiếu.
+- Cấu hình khảo sát: 8 x 8, 8 x 16, 8 x 32 và 16 x 16 (độ rộng dữ liệu tính bằng bit x số phần tử).
+- Seed: 1 và 20260924.
+- Mã RTL được giữ nguyên trong các lượt kiểm chứng này.
 
 ## Kết quả
 
 | Bài kiểm thử | Số lượt chạy | Số chu kỳ | Số phép kiểm tra | Số lỗi |
 |---|---:|---:|---:|---:|
-| T16 | 16 | 34.920 | 104.824 | 0 |
-| T17 | 8 | 17.383 | 260.985 | 0 |
-| **Tổng cộng** | **24** | **52.303** | **365.809** | **0** |
+| T16 | 16 | 34920 | 104824 | 0 |
+| T17 | 8 | 17383 | 260985 | 0 |
+| Tổng cộng | 24 | 52303 | 365809 | 0 |
 
-## Bằng chứng
+## Dữ liệu thực nghiệm
 
-- T16: `results/verification_t16/20261023_162821_187749`
-- T17: `results/verification_t17/matrix_20261023_163641_700949`
+- T16: results/verification_t16/20261023_162821_187749
+- T17: results/verification_t17/matrix_20261023_163641_700949
 
-Kiểm toán đã đối chiếu sự hiện diện và tính nhất quán của cả hai tệp kê khai kết quả (manifest), toàn bộ nhật ký mô phỏng và toàn bộ tệp dạng sóng.
+Các kết quả được tổng hợp từ nhật ký mô phỏng,
+manifest và dữ liệu dạng sóng của các lượt kiểm chứng.
 
-Các mã băm SHA-256 trong hai tệp kê khai khớp với các tệp RTL, testbench và script tương ứng tại thời điểm kiểm toán.
+Báo cáo lịch sử ghi nhận việc đối chiếu SHA-256
+của RTL, testbench và script tại thời điểm kiểm tra.
 
-## Diễn giải và giới hạn
+Các nhãn kết quả trong nhật ký ban đầu được giữ nguyên
+để phục vụ truy vết:
 
-- Kết quả cho thấy FIFO hoạt động đúng trong các cấu hình và chuỗi kích thích đã kiểm thử.
-- T17 kiểm tra năm tín hiệu đầu ra của cả hai kiến trúc: dữ liệu đọc, cờ đầy (`full`), cờ rỗng (`empty`), cờ tràn (`overflow`) và cờ đọc khi rỗng (`underflow`).
-- Các bộ đếm độ bao phủ xác nhận những trường hợp biên được chọn đã được kiểm thử. Phạm vi này chưa bao quát toàn bộ mã nguồn.
-- Kết luận tương đương của T17 dựa trên các ca mô phỏng đã chạy. Chứng minh tương đương hình thức nằm ngoài phạm vi kiểm toán.
-- Việc xác nhận timing sau bố trí và đi dây, cũng như các kiểm tra sign-off, cần bằng chứng riêng.
-- Các kết luận về công suất, hiệu năng và diện tích (PPA) chỉ áp dụng cho những cấu hình và điều kiện triển khai vật lý đã được đánh giá.
+    T16_INDEPENDENT_AUDIT_PASS
+    T17_INDEPENDENT_AUDIT_PASS
+    COMBINED_VERIFICATION_AUDIT_PASS
 
-## Kết luận
+Các nhãn này được giữ nguyên từ tài liệu lịch sử để phục vụ truy vết, không biểu thị kết quả đánh giá của bên thứ ba.
 
-Cả T16 và T17 đều đạt kiểm toán. Tổng cộng có 24 lượt chạy, 365.809 phép kiểm tra và 0 lỗi được ghi nhận.
+## Phạm vi kết luận
 
-```text
-T16_INDEPENDENT_AUDIT_PASS
-T17_INDEPENDENT_AUDIT_PASS
-COMBINED_VERIFICATION_AUDIT_PASS
-```
+T16 và T17 ghi nhận tổng cộng 24 lượt kiểm chứng,
+365809 phép kiểm tra và 0 lỗi trong các cấu hình
+và chuỗi kích thích đã thực hiện.
+
+T17 là kiểm chứng tương đương dựa trên mô phỏng.
+
+Kiểm chứng hình thức và kiểm chứng lỗi có chủ đích được
+thực hiện bổ sung sau đó trong hồ sơ B01:
+
+results/verification_summary/gvhd_b01/
+
+Kết quả kiểm chứng chức năng không thay thế các kết quả
+phân tích thời gian, công suất và kiểm tra vật lý.
+
+## Giới hạn kiểm chứng
+
+T17 kiểm tra dữ liệu đọc, full, empty, overflow và underflow.
+
+Các bộ đếm độ bao phủ phản ánh những trường hợp biên đã
+được khảo sát, không phải độ bao phủ toàn bộ mã RTL.
+
+Kết quả T16 và T17 chỉ áp dụng cho các cấu hình và chuỗi
+kích thích đã thực hiện.

@@ -1,30 +1,53 @@
 # Nhật ký đồ án
 
-Tuần 1 bắt đầu ngày 07/09/2026. Mỗi tuần tính từ thứ Hai đến Chủ nhật. Bảng cập nhật đến ngày 20/11/2026.
+Bản đối chiếu bổ sung ngày 27/12/2026.
 
-| Tuần | Ngày hoặc khoảng thời gian | Công việc hoặc quyết định | Bằng chứng, lý do hoặc trạng thái | Người quyết định |
-| ---: | --- | --- | --- | --- |
-| 1 | 07–13/09 | Tìm hiểu logic số, mạch tuần tự, FIFO đồng bộ, trạng thái đầy/rỗng, reset và thao tác đọc/ghi. | Theo xác nhận của sinh viên. | Khổng Thị Dung |
-| 2 | 14–20/09 | Tìm hiểu bộ đếm occupancy, con trỏ mở rộng, Verilog cơ bản và quy trình từ RTL đến GDSII. | Theo xác nhận của sinh viên. | Khổng Thị Dung |
-| 3 | 21–27/09 | Xác định cấu hình FIFO 8 bit × 16 phần tử, giao diện, yêu cầu chức năng và các ca kiểm thử. | [Đặc tả](docs/chang1_specification.md), [kế hoạch kiểm thử](docs/test_plan.md). Tuần được dựng lại theo trình tự công việc. | Khổng Thị Dung |
-| 4 | 28/09–04/10 | Xây dựng FIFO A dùng bộ đếm occupancy. Hiện thực RTL và testbench ban đầu. | [Kiến trúc A](docs/chang2_architecture_a.md), [tài liệu RTL](docs/chang3_rtl_a.md), [mã RTL](rtl/sync_fifo_count.v), [testbench](tb/tb_sync_fifo_count.sv). Tuần được dựng lại theo trình tự công việc. | Khổng Thị Dung |
-| 5 | 05–11/10 | Kiểm chứng FIFO A, chọn cấu hình tổng hợp chuẩn và kiểm tra khả năng tái lập netlist. | [Kết quả tổng hợp](results/synthesis_a/SYNTH_A_50MHZ/), [kiểm tra tái lập](results/synthesis_a/reproducibility_a.txt). | Khổng Thị Dung |
-| 5 | 08/10/2026 | Chọn FIFO A dùng bộ đếm làm baseline, với `DATA_WIDTH=8` và `DEPTH=16`. | RTL đã vượt qua các ca kiểm thử định trước, ca biên và regression với nhiều seed trước khi tổng hợp. | Khổng Thị Dung |
-| 5 | 08/10/2026 | Chọn baseline tổng hợp ở 50 MHz, PDK SKY130A, thư viện `sky130_fd_sc_hd` và chiến lược AREA 0. | Dùng cấu hình ổn định để đánh giá diện tích, timing và làm mốc so sánh với FIFO B. | Khổng Thị Dung |
-| 5 | 08/10/2026 | Giữ kết quả tổng hợp và phân loại cảnh báo driver của OpenLane là cảnh báo sai. | Netlist có kết nối ở tất cả đầu ra. Yosys kiểm tra lại với Liberty đầy đủ và báo 0 vấn đề. STA đạt setup và hold. | Khổng Thị Dung |
-| 5 | 08/10/2026 | Giữ `SYNTH_A_50MHZ` làm baseline chính thức và dùng lần chạy REPRO để kiểm tra tái lập. | Hai lần chạy có cùng chỉ số và cấu hình. Hai netlist có cùng SHA-256. |Khổng Thị Dung |
-| 6 | 12–18/10 | Hoàn tất đánh giá triển khai vật lý A. Chọn và kiểm chứng FIFO B, sau đó triển khai B đến GDSII. | [Kiến trúc B](docs/chang7_architecture_b.md), [kiểm chứng B](docs/chang8_verification_b.md), [kết quả vật lý A](results/physical_a/), [kết quả vật lý B](results/physical_b/). Mỗi kiến trúc còn 6 vi phạm max-fanout trên clock, đã ghi nhận bằng QoR waiver. | Khổng Thị Dung |
-| 6 | 15/10/2026 | Chấp nhận baseline triển khai vật lý FIFO A với QoR waiver cho 6 vi phạm max-fanout trên cây clock. | Bằng chứng triển khai vật lý FIFO A được ghi tại E07–E10 trong [sổ bằng chứng](EVIDENCE_LEDGER.md). | Khổng Thị Dung |
-| 6 | 15/10/2026 | Chọn kiến trúc FIFO B dùng con trỏ mở rộng. | Giữ giao diện của FIFO A và bỏ bộ đếm occupancy để tạo phương án so sánh PPA. | Khổng Thị Dung |
-| 6 | 15/10/2026 | Dùng cùng golden model và tập ca kiểm thử để kiểm chứng A và B. | Hai kiến trúc được đánh giá bằng cùng phương pháp kiểm chứng. | Khổng Thị Dung |
-| 6 | 16/10/2026 | Dùng cùng cấu hình OpenLane cho A và B, chỉ thay top module và file RTL. | Giữ điều kiện so sánh PPA đồng nhất. Ghi waiver cho 6 vi phạm max-fanout trên clock vì timing, routing, DRC, LVS và antenna đều đạt. | Khổng Thị Dung |
-| 6 | 16/10/2026 | Ưu tiên FIFO B cho báo cáo và demo cuối kỳ. | Với cùng constraint, B giảm 4,5% số cell tổng hợp, 3,5050% core area, 2,8544% die area và 1,2658% critical path theo báo cáo physical. Tại thời điểm này, dữ liệu công suất chưa đủ để kết luận toàn bộ PPA. | Khổng Thị Dung |
-| 7 | 19–25/10 | Hoàn tất regression A/B, phân tích PPA, ước lượng công suất streaming và STA sau routing. T16 đạt 16/16 và T17 đạt 8/8 theo mô phỏng. | Nhật ký ngày 22/10 và [báo cáo T16/T17](results/verification_summary/T16_T17_INDEPENDENT_AUDIT.md) ngày 23/10. T17 kiểm chứng sự tương đương trong các ca mô phỏng đã chạy. | Khổng Thị Dung |
-| 7 | 22/10/2026 | Chấp nhận regression tổng hợp A/B làm bằng chứng kiểm chứng cuối kỳ. | A và B chạy cùng 6 seed, tổng cộng 12/12 lượt PASS. Có log, manifest và checksum để truy vết. Xem E24 và [báo cáo regression](results/verification_summary/verification_summary.md). | Khổng Thị Dung |
-| 7 | 22/10/2026 | Bổ sung ước lượng công suất với workload streaming vào so sánh PPA. | Tại TT, 25°C, 1,8 V và 50 MHz, A khoảng 0,715755 mW và B khoảng 0,712251 mW. B thấp hơn khoảng 0,49%. Kết quả ước lượng dùng VCD zero-delay và nominal SPEF. Xem E25 và [báo cáo công suất](results/power_summary/power_comparison.md). | Khổng Thị Dung |
-| 7 | 22/10/2026 | Dùng STA độc lập sau routing để đánh giá setup, hold và Fmax. | Cả A và B đạt 50 MHz với setup/hold TNS bằng 0. Fmax từ chu kỳ clock tối thiểu là 352,34 MHz cho A và 331,60 MHz cho B. A cao hơn khoảng 6,26%. Xem E26, E28 và [báo cáo STA](results/sta_summary/sta_comparison.md). | Khổng Thị Dung |
-| 7 | 22/10/2026 | Dùng FIFO B để minh họa lợi thế diện tích trong báo cáo và demo. Trình bày FIFO A là phương án có Fmax cao hơn. | B có diện tích nhỏ hơn và công suất ước lượng thấp hơn trong workload streaming. Cả hai đạt 50 MHz. Kết luận áp dụng tại TT, 25°C, 1,8 V. Chưa có sign-off đa góc hoặc số đo trên silicon. Mỗi kiến trúc vẫn có 6 vi phạm max-fanout trên clock đã ghi waiver. Xem E21–E28 và [báo cáo PPA](results/ppa_summary/ppa_comparison.md). | Khổng Thị Dung |
-| 8 | 26/10–01/11 | Đưa kết quả kỹ thuật vào luận văn. |  Đã rà soát    | Khổng Thị Dung |
-| 9 | 02–08/11 | Rà soát bìa, phần đầu, trích dẫn và phân trang luận văn. | Đã rà soát   | Khổng Thị Dung |
-| 10 | 09–15/11 | Kiểm tra slide, demo và khả năng tái lập. | Đã rà soát   | Khổng Thị Dung |
-| 11 | 16–22/11, cập nhật đến 20/11 | Rà soát báo cáo tiến độ, hướng dẫn giảng viên, mẫu issue và các đường dẫn. Dọn các bản sao lưu đã chọn. | Commit `4704cfe` ghi nhận đợt cập nhật repository ngày 20/11. Commit `f534594` cập nhật báo cáo tiến độ và tài liệu hướng dẫn. | Khổng Thị Dung |
+Các mốc bên dưới được xác định từ ngày ghi nhận commit trong lịch sử Git của đồ án. Ngày commit không được sử dụng để suy diễn ngày bắt đầu công việc.
+
+Các nội dung được ghi bổ sung sau khi thực hiện được đối chiếu với commit và dữ liệu thực nghiệm tương ứng.
+
+## Các mốc công việc có minh chứng
+
+| Ngày ghi nhận | Nội dung công việc | Commit |
+|---|---|---|
+| 18/09/2026 | Khởi tạo kho mã nguồn đồ án. | [6842ed6](https://github.com/Ktdu99/datn-a4-t01/commit/6842ed66d99d3024f1f65aec4dd653f8bcddbed1) |
+| 24/09/2026 | Bổ sung đặc tả và kế hoạch kiểm thử IP FIFO. | [4870052](https://github.com/Ktdu99/datn-a4-t01/commit/487005272cc1b6ec670e5f925374a0c8a66aef00) |
+| 24/09/2026 | Bổ sung RTL và kết quả kiểm tra ban đầu của FIFO A. | [c4ebaa1](https://github.com/Ktdu99/datn-a4-t01/commit/c4ebaa164b53e815ab264433f9ff5ea1fb2b23d3) |
+| 08/10/2026 | Hoàn thành kiểm chứng chức năng FIFO A. | [898b96b](https://github.com/Ktdu99/datn-a4-t01/commit/898b96bafda2e72642c273ff71418ac405f2ac80) |
+| 08/10/2026 | Hoàn thành tổng hợp logic và STA FIFO A. | [5fec9ea](https://github.com/Ktdu99/datn-a4-t01/commit/5fec9ea56a8583e4dfeb98d70c8b06483a5147d0) |
+| 08/10/2026 | Hoàn thành triển khai vật lý và GDSII FIFO A. | [302d038](https://github.com/Ktdu99/datn-a4-t01/commit/302d038aec1f3fbcd5d329f08d2553f5b8a45c09) |
+| 15/10/2026 | Bổ sung RTL FIFO B sử dụng con trỏ mở rộng. | [e9ff2ad](https://github.com/Ktdu99/datn-a4-t01/commit/e9ff2ada19d742a9e79f74af19daec5a629d4c7f) |
+| 15/10/2026 | Hoàn thành kiểm chứng chức năng FIFO B. | [a3bb0ec](https://github.com/Ktdu99/datn-a4-t01/commit/a3bb0eca2a280e4d7e48147d94df856d34dd2c18) |
+| 16/10/2026 | Hoàn thành triển khai vật lý và GDSII FIFO B. | [faaf8db](https://github.com/Ktdu99/datn-a4-t01/commit/faaf8db91c297b4d3f7b5f5b64ddcd95fb945d30) |
+| 16/10/2026 | Bổ sung kết quả so sánh PPA hai kiến trúc. | [6cb1bc0](https://github.com/Ktdu99/datn-a4-t01/commit/6cb1bc0c9cc58190ec374fb9fff1ff4cbe97c520) |
+| 22/10/2026 | Bổ sung phân tích công suất với tải streaming. | [e7330b5](https://github.com/Ktdu99/datn-a4-t01/commit/e7330b5ace8d9c9d81a32aa8bebae3e98f78805e) |
+| 22/10/2026 | Lưu kết quả kiểm chứng hồi quy A/B. | [dae62cc](https://github.com/Ktdu99/datn-a4-t01/commit/dae62ccb6ab1057ac382e4d857500e4ccf8d8148) |
+| 22/10/2026 | Bổ sung chương trình STA sau định tuyến. | [3af2ebc](https://github.com/Ktdu99/datn-a4-t01/commit/3af2ebc9eeeac3fc045cd04a4a974dbef7ad1e64) |
+| 23/10/2026 | Bổ sung kết quả kiểm chứng T16 và T17. | [b08ea72](https://github.com/Ktdu99/datn-a4-t01/commit/b08ea72f127b673df88d4c187be3dc600797e0f9) |
+| 20/11/2026 | Cập nhật hướng dẫn dự án và đường dẫn tài liệu. | [4704cfe](https://github.com/Ktdu99/datn-a4-t01/commit/4704cfeb154c6f5e542bb79e7a7db2d57980cba0) |
+| 16/12/2026 | Hoàn thiện quy trình tự động tái lập RTL đến GDSII. | [da04036](https://github.com/Ktdu99/datn-a4-t01/commit/da040369b8f2436a8344ac2f2a7ee1d284668116) |
+| 25/12/2026 | Mở rộng tài liệu hướng dẫn demo và tái lập. | [72ca61a](https://github.com/Ktdu99/datn-a4-t01/commit/72ca61ab2cdf9eef63cb2c774921c123eca6ef5c) |
+| 25/12/2026 | Điều chỉnh trình tự khởi tạo workspace. | [510812c](https://github.com/Ktdu99/datn-a4-t01/commit/510812c4a6a446ba1918f5e9093442d7f6da2a38) |
+| 25/12/2026 | Dọn kho mã nguồn và các tài liệu dư thừa. | [7c4afcf](https://github.com/Ktdu99/datn-a4-t01/commit/7c4afcf319e9654016b1302f86e4142ec2b22879) |
+| 26/12/2026 | Bổ sung phân tích Fmax có xét I/O và đường tới hạn. | [58dd886](https://github.com/Ktdu99/datn-a4-t01/commit/58dd886f3f4c73ec3175d219bf637a137603bb7d) |
+| 26/12/2026 | Bổ sung minh chứng STA và khảo sát chu kỳ clock. | [772a9d6](https://github.com/Ktdu99/datn-a4-t01/commit/772a9d6a9d40e6ede00dc02c1c281ce354acaa03) |
+| 27/12/2026 | Đối chiếu STA đa góc công nghệ và ký sinh RC. | [a0ed776](https://github.com/Ktdu99/datn-a4-t01/commit/a0ed776022bbcf82282be7e606781e6215956594) |
+| 27/12/2026 | Bổ sung nhật ký kiểm tra kết quả A08. | [f0b460e](https://github.com/Ktdu99/datn-a4-t01/commit/f0b460e632d644a7bdca23ef5805e3297c22d0df) |
+| 27/12/2026 | Phân tích công suất trên ba chế độ hoạt động. | [32b9f8f](https://github.com/Ktdu99/datn-a4-t01/commit/32b9f8f1306d098377e0f941f13be505c64591bc) |
+| 27/12/2026 | Phân tích công suất theo từng cell. | [b7ce6dd](https://github.com/Ktdu99/datn-a4-t01/commit/b7ce6dd9483f725802e364c62c59f6a06fdfddeb) |
+| 27/12/2026 | Khảo sát PPA theo mật độ đặt cell và chu kỳ clock. | [10377b7](https://github.com/Ktdu99/datn-a4-t01/commit/10377b7113e1db29b11b5b864a8a06b3e04e8929) |
+| 27/12/2026 | Bổ sung log gốc của bốn lần kiểm nghiệm tái lập. | [b70384f](https://github.com/Ktdu99/datn-a4-t01/commit/b70384f0c10da6ffe8306e36c8e0c6cf20927938) |
+| 27/12/2026 | Kiểm chứng lỗi có chủ đích, kiểm chứng hình thức và sửa seed. | [ea6e084](https://github.com/Ktdu99/datn-a4-t01/commit/ea6e084c6a7866fb60f167edba23f95c3e2b9cfe) |
+| 27/12/2026 | Lưu minh chứng đầy đủ cho B01. | [01707f4](https://github.com/Ktdu99/datn-a4-t01/commit/01707f415de754bd3bc6e63666ef4604fd0c3248) |
+| 27/12/2026 | Khảo sát diện tích theo độ sâu bộ nhớ FIFO. | [f51e521](https://github.com/Ktdu99/datn-a4-t01/commit/f51e521b58a08b8cd765e3e9eb9dbcfa38607522) |
+| 27/12/2026 | Khảo sát cây clock và các vi phạm fanout. | [441b220](https://github.com/Ktdu99/datn-a4-t01/commit/441b2207fdb2ec83cca0d15c97b7b9c99a18f4be) |
+
+## Ghi chú về quá trình đối chiếu
+
+- Các nội dung tìm hiểu lý thuyết trong tuần 1 và tuần 2 được lưu trong nhật ký cũ dưới dạng tự ghi nhận.
+- Đặc tả và RTL FIFO A đã được ghi nhận ngày 24/09/2026.
+- Kết quả kiểm chứng, tổng hợp và triển khai vật lý FIFO A được ghi nhận ngày 08/10/2026.
+- Các khoảng thời gian không có minh chứng commit cụ thể không được tự gán công việc hoặc ngày hoàn thành.
+- Các mốc báo cáo PPA ban đầu phản ánh kết quả tại thời điểm thực hiện. Kết luận hiện tại sử dụng các kiểm tra bổ sung sau nhận xét của giảng viên.
+
+Các kết quả kỹ thuật và nhật ký thực nghiệm được giữ nguyên.

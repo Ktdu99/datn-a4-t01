@@ -176,7 +176,7 @@ FIFO_AB_COMPLETE
 
 Báo cáo:
 
-[Kiểm toán T16/T17](results/verification_summary/T16_T17_INDEPENDENT_AUDIT.md)
+[Kiểm tra và đối chiếu kết quả T16/T17](results/verification_summary/T16_T17_INDEPENDENT_AUDIT.md)
 
 ### Waveform FIFO A
 

@@ -1,0 +1,44 @@
+================================
+FILE=rtl/sync_fifo_count.v
+================================
+c4ebaa1 | Author: 2026-09-24T17:00:30+07:00 | Commit: 2026-09-24T17:00:30+07:00 | Thiết kế và kiểm tra RTL FIFO phương án A
+================================
+FILE=rtl/sync_fifo_pointer.v
+================================
+e9ff2ad | Author: 2026-10-15T22:21:13+07:00 | Commit: 2026-10-15T22:21:13+07:00 | Thiết kế RTL FIFO kiến trúc B dùng con trỏ mở rộng
+================================
+FILE=tb/tb_sync_fifo_count.sv
+================================
+898b96b | Author: 2026-10-08T13:16:54+07:00 | Commit: 2026-10-08T13:16:54+07:00 | Hoàn thành verification FIFO phương án A
+ea6e084 | Author: 2026-12-27T04:45:27+07:00 | Commit: 2026-12-27T04:45:27+07:00 | Validate mutation testing formal equivalence and seed correction for GVHD B01
+================================
+FILE=tb/tb_sync_fifo_pointer.sv
+================================
+a3bb0ec | Author: 2026-10-15T23:17:28+07:00 | Commit: 2026-10-15T23:17:28+07:00 | Hoàn thành verification FIFO kiến trúc B
+ea6e084 | Author: 2026-12-27T04:45:27+07:00 | Commit: 2026-12-27T04:45:27+07:00 | Validate mutation testing formal equivalence and seed correction for GVHD B01
+================================
+FILE=tb/tb_fifo_equivalence.sv
+================================
+b08ea72 | Author: 2026-10-23T16:57:43+07:00 | Commit: 2026-10-23T16:57:43+07:00 | Add IEEE33 thesis review and T16 T17 verification evidence
+================================
+FILE=docs/chang1_specification.md
+================================
+019e6ec | Author: 2026-10-08T16:47:47+07:00 | Commit: 2026-10-08T16:47:47+07:00 | Bổ sung báo cáo PASS cho Chặng 1 đến Chặng 4
+251cf2e | Author: 2026-10-08T17:12:56+07:00 | Commit: 2026-10-08T17:12:56+07:00 | Hoàn thiện báo cáo PASS Chặng 1 đến Chặng 5
+0d0de8f | Author: 2026-10-16T02:37:43+07:00 | Commit: 2026-10-16T02:37:43+07:00 | Sửa code fence tài liệu Chặng 1 đến Chặng 4
+339cbda | Author: 2026-11-22T03:58:49+07:00 | Commit: 2026-11-22T03:58:49+07:00 | Update chang1_specification.md
+================================
+FILE=docs/test_plan.md
+================================
+4870052 | Author: 2026-09-24T15:15:57+07:00 | Commit: 2026-09-24T15:15:57+07:00 | Thêm đặc tả và test plan cho IP FIFO
+================================
+FILE=DECISION_LOG.md
+================================
+6842ed6 | Author: 2026-09-18T19:11:23+07:00 | Commit: 2026-09-18T19:11:23+07:00 | Khởi tạo repo đề tài từ bộ template của chương trình
+5fec9ea | Author: 2026-10-08T16:13:20+07:00 | Commit: 2026-10-08T16:13:20+07:00 | Hoàn thành synthesis và STA kiến trúc FIFO A
+302d038 | Author: 2026-10-08T18:45:40+07:00 | Commit: 2026-10-08T18:45:40+07:00 | Hoàn thành physical implementation và GDSII FIFO A
+e9ff2ad | Author: 2026-10-15T22:21:13+07:00 | Commit: 2026-10-15T22:21:13+07:00 | Thiết kế RTL FIFO kiến trúc B dùng con trỏ mở rộng
+a3bb0ec | Author: 2026-10-15T23:17:28+07:00 | Commit: 2026-10-15T23:17:28+07:00 | Hoàn thành verification FIFO kiến trúc B
+faaf8db | Author: 2026-10-16T01:14:54+07:00 | Commit: 2026-10-16T01:14:54+07:00 | Hoàn thành physical implementation và GDSII FIFO B
+4e89e68 | Author: 2026-10-16T02:17:47+07:00 | Commit: 2026-10-16T02:17:47+07:00 | Cập nhật bằng chứng và kết luận Chặng 10
+3593c22 | Author: 2026-10-22T23:59:22+07:00 | Commit: 2026-10-22T23:59:22+07:00 | docs: finalize FIFO A B technical decision log

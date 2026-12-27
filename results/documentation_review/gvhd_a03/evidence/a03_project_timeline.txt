@@ -1,0 +1,36 @@
+4870052 | 2026-09-24T15:15:57+07:00 | 2026-09-24T15:15:57+07:00 | Thêm đặc tả và test plan cho IP FIFO
+c4ebaa1 | 2026-09-24T17:00:30+07:00 | 2026-09-24T17:00:30+07:00 | Thiết kế và kiểm tra RTL FIFO phương án A
+898b96b | 2026-10-08T13:16:54+07:00 | 2026-10-08T13:16:54+07:00 | Hoàn thành verification FIFO phương án A
+5fec9ea | 2026-10-08T16:13:20+07:00 | 2026-10-08T16:13:20+07:00 | Hoàn thành synthesis và STA kiến trúc FIFO A
+019e6ec | 2026-10-08T16:47:47+07:00 | 2026-10-08T16:47:47+07:00 | Bổ sung báo cáo PASS cho Chặng 1 đến Chặng 4
+251cf2e | 2026-10-08T17:12:56+07:00 | 2026-10-08T17:12:56+07:00 | Hoàn thiện báo cáo PASS Chặng 1 đến Chặng 5
+6d20468 | 2026-10-08T17:22:22+07:00 | 2026-10-08T17:22:22+07:00 | Bổ sung biểu đồ standard cell của FIFO A
+b3daf70 | 2026-10-08T17:34:21+07:00 | 2026-10-08T17:34:21+07:00 | Hiển thị biểu đồ trên màn hình và bỏ bản PDF
+ba14f49 | 2026-10-08T17:37:21+07:00 | 2026-10-08T17:37:21+07:00 | Thêm cấu hình physical flow FIFO A
+302d038 | 2026-10-08T18:45:40+07:00 | 2026-10-08T18:45:40+07:00 | Hoàn thành physical implementation và GDSII FIFO A
+baf9aa9 | 2026-10-15T21:29:03+07:00 | 2026-10-15T21:29:03+07:00 | Bổ sung dạng sóng verification FIFO A
+5347e65 | 2026-10-15T21:44:09+07:00 | 2026-10-15T21:44:09+07:00 | Sửa ảnh dạng sóng verification FIFO A
+e9ff2ad | 2026-10-15T22:21:13+07:00 | 2026-10-15T22:21:13+07:00 | Thiết kế RTL FIFO kiến trúc B dùng con trỏ mở rộng
+a3bb0ec | 2026-10-15T23:17:28+07:00 | 2026-10-15T23:17:28+07:00 | Hoàn thành verification FIFO kiến trúc B
+9cf8378 | 2026-10-15T23:54:17+07:00 | 2026-10-15T23:54:17+07:00 | Thêm cấu hình physical flow FIFO B
+faaf8db | 2026-10-16T01:14:54+07:00 | 2026-10-16T01:14:54+07:00 | Hoàn thành physical implementation và GDSII FIFO B
+6cb1bc0 | 2026-10-16T02:13:37+07:00 | 2026-10-16T02:13:37+07:00 | So sánh PPA kiến trúc FIFO A và B
+337d110 | 2026-10-16T02:23:27+07:00 | 2026-10-16T02:23:27+07:00 | Hoàn thiện báo cáo so sánh PPA Chặng 10
+0d0de8f | 2026-10-16T02:37:43+07:00 | 2026-10-16T02:37:43+07:00 | Sửa code fence tài liệu Chặng 1 đến Chặng 4
+dabf21a | 2026-10-16T02:55:21+07:00 | 2026-10-16T02:55:21+07:00 | Khởi tạo kế hoạch hoàn thiện Chặng 11
+e7330b5 | 2026-10-22T21:28:02+07:00 | 2026-10-22T21:28:02+07:00 | feat(power): add FIFO A B streaming power analysis
+dae62cc | 2026-10-22T22:16:52+07:00 | 2026-10-22T22:16:52+07:00 | docs(verification): archive FIFO A B regression evidence
+3af2ebc | 2026-10-22T23:19:48+07:00 | 2026-10-22T23:19:48+07:00 | feat(sta): add reproducible post-route STA scripts for FIFO A B
+364301b | 2026-10-23T00:43:41+07:00 | 2026-10-23T00:43:41+07:00 | docs(finalization): update chapter 11 with verified STA power and deliverables
+1c55e6d | 2026-10-23T15:41:33+07:00 | 2026-10-23T15:41:33+07:00 | Archive FIFO ASIC evidence and thesis review
+b08ea72 | 2026-10-23T16:57:43+07:00 | 2026-10-23T16:57:43+07:00 | Add IEEE33 thesis review and T16 T17 verification evidence
+6655741 | 2026-11-04T16:57:33+07:00 | 2026-11-04T16:57:33+07:00 | chore: remove seven exact duplicate documents
+4704cfe | 2026-11-20T15:18:33+07:00 | 2026-11-20T15:18:33+07:00 | Update project guide and fix repository paths
+7866df0 | 2026-11-22T03:40:28+07:00 | 2026-11-22T03:40:28+07:00 | Update verification_a_results.md
+fdf3c01 | 2026-11-22T03:49:54+07:00 | 2026-11-22T03:49:54+07:00 | Update specification.md
+339cbda | 2026-11-22T03:58:49+07:00 | 2026-11-22T03:58:49+07:00 | Update chang1_specification.md
+da04036 | 2026-12-16T22:10:55+07:00 | 2026-12-16T22:10:55+07:00 | Complete automated FIFO A/B RTL-to-GDSII reproduction with Docker, OpenLane, STA, power analysis, PPA validation and documentation
+72ca61a | 2026-12-25T17:56:48+07:00 | 2026-12-25T17:56:48+07:00 | Expand beginner-friendly FIFO RTL-to-GDSII reproduction and demo documentation for independent computers
+510812c | 2026-12-25T18:01:30+07:00 | 2026-12-25T18:01:30+07:00 | Fix workspace initialization order in reproduction guide
+7c4afcf | 2026-12-25T18:44:00+07:00 | 2026-12-25T18:44:00+07:00 | Clean repository by removing thesis, presentation, defense materials and redundant experimental artifacts
+ea6e084 | 2026-12-27T04:45:27+07:00 | 2026-12-27T04:45:27+07:00 | Validate mutation testing formal equivalence and seed correction for GVHD B01

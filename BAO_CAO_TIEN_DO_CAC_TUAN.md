@@ -1,38 +1,38 @@
-# Báo cáo tiến độ đồ án từ tuần 1 đến tuần 11 (cập nhật 20/11/2026)
+# Báo cáo tiến độ đồ án theo tuần
 
-- **Đề tài:** Thiết kế và đánh giá IP FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở
-- **Mã đề tài:** A4-T01
-- **Sinh viên:** Khổng Thị Dung
-- **Branch trong repository:** `feature/fifo-ip`
+- Mã đề tài: A4-T01.
+- Sinh viên: Khổng Thị Dung.
+- Nhánh mã nguồn: feature/fifo-ip.
+- Đối chiếu bổ sung ngày: 27/12/2026.
 
-> Tuần 1 bắt đầu ngày 07/09/2026; mỗi tuần tính từ thứ Hai đến Chủ nhật. Nhật ký có ngày cụ thể trong DECISION_LOG.md.
+Tuần 1 bắt đầu ngày 07/09/2026. Các mốc dưới đây được
+đối chiếu với lịch sử Git. Ngày commit là ngày ghi nhận
+mã nguồn hoặc tài liệu, không mặc nhiên là ngày bắt đầu công việc.
 
-## Tiến độ theo tuần
+| Tuần | Thời gian | Nội dung ghi nhận | Minh chứng |
+|---|---|---|---|
+| 1 | 07–13/09 | Tìm hiểu lý thuyết logic số, mạch tuần tự và FIFO đồng bộ. | Nội dung tự ghi nhận trong nhật ký cũ. |
+| 2 | 14–20/09 | Tìm hiểu kiến trúc FIFO và quy trình EDA; khởi tạo kho mã nguồn ngày 18/09. | 6842ed6; phần tìm hiểu lý thuyết theo nhật ký cũ. |
+| 3 | 21–27/09 | Bổ sung đặc tả, kế hoạch kiểm thử và RTL FIFO A ngày 24/09. | 4870052, c4ebaa1. |
+| 4 | 28/09–04/10 | Không xác định mốc hoàn thành riêng cho RTL hoặc testbench A trong tuần này từ lịch sử commit đã đối chiếu. | Không suy diễn ngày thực hiện. |
+| 5 | 05–11/10 | Hoàn thành kiểm chứng, tổng hợp logic, STA và triển khai vật lý FIFO A ngày 08/10. | 898b96b, 5fec9ea, 302d038. |
+| 6 | 12–18/10 | Bổ sung dạng sóng FIFO A; thiết kế, kiểm chứng và triển khai vật lý FIFO B; so sánh PPA. | e9ff2ad, a3bb0ec, faaf8db, 6cb1bc0. |
+| 7 | 19–25/10 | Kiểm chứng hồi quy A/B, công suất streaming, STA sau định tuyến, kiểm chứng T16 và T17. | e7330b5, dae62cc, 3af2ebc, b08ea72. |
+| 8–10 | 26/10–15/11 | Rà soát luận văn, hình thức báo cáo, slide và demo. | Nội dung tự ghi nhận trong báo cáo tiến độ cũ; không gán ngày hoàn thành cụ thể khi thiếu minh chứng. |
+| 11 | 16–22/11 | Cập nhật hướng dẫn, đường dẫn và tài liệu dự án. | 4704cfe, 7866df0, 339cbda. |
 
-| Tuần | Khoảng ngày | Công việc và kết quả | Bằng chứng hoặc trạng thái |
-|---:|---|---|---|
-| 1 | 07–13/09 | Tìm hiểu lý thuyết logic số, mạch tuần tự, FIFO đồng bộ, trạng thái đầy/rỗng, reset và thao tác đọc/ghi. | Theo xác nhận của sinh viên. |
-| 2 | 14–20/09 | Tìm hiểu bộ đếm occupancy, con trỏ mở rộng, Verilog cơ bản và các bước RTL–synthesis–STA–physical design–GDSII. | Theo xác nhận của sinh viên|
-| 3 | 21–27/09 | Xác định cấu hình FIFO 8 bit × 16 phần tử, giao diện, yêu cầu chức năng và ca kiểm thử. | `docs/chang1_specification.md`, `docs/test_plan.md`. Tuần cụ thể được dựng lại theo trình tự công việc. |
-| 4 | 28/09–04/10 | Xây dựng kiến trúc A dùng bộ đếm occupancy; hiện thực RTL và testbench ban đầu. | `docs/chang2_architecture_a.md`, `docs/chang3_rtl_a.md`, `rtl/sync_fifo_count.v`, `tb/tb_sync_fifo_count.sv`. Tuần cụ thể được dựng lại theo trình tự công việc. |
-| 5 | 05–11/10 | Kiểm chứng FIFO A; chọn baseline synthesis 50 MHz, SKY130A, `sky130_fd_sc_hd`, AREA 0; kiểm tra khả năng tái lập netlist. | `results/synthesis_a/SYNTH_A_50MHZ/`, `results/synthesis_a/reproducibility_a.txt`. |
-| 6 | 12–18/10 | Chấp nhận physical FIFO A với QoR waiver; chọn FIFO B dùng con trỏ mở rộng, dùng chung golden model để verification và triển khai physical FIFO B đến GDSII. |  `docs/chang7_architecture_b.md`, `docs/chang8_verification_b.md`, `results/physical_a/`, `results/physical_b/`. Mỗi kiến trúc còn 6 vi phạm clock max-fanout được ghi nhận bằng waiver. |
-| 7 | 19–25/10 | Regression A/B đạt 12/12 PASS; phân tích PPA, power streaming và STA sau routing. T16 đạt 16/16, T17 đạt 8/8 theo mô phỏng. |  `results/verification_summary/`, `results/power_summary/power_comparison.md`, `results/sta_summary/sta_comparison.md`, `results/ppa_summary/ppa_comparison.md`, `results/verification_summary/T16_T17_INDEPENDENT_AUDIT.md`. Power là ước lượng, T17 không phải formal equivalence. |
-| 8 | 26/10–01/11 | Đưa kết quả kỹ thuật vào luận văn. | Đã rà soát |
-| 9 | 02–08/11 | Rà soát bìa, phần đầu, trích dẫn và phân trang luận văn. | Đã rà soát |
-| 10 | 09–15/11 | Kiểm tra slide, demo và khả năng tái lập. | Đã rà soát |
-| 11 — hiện tại | 16–22/11 (cập nhật đến 20/11) | Rà soát tài liệu tiến độ, hướng dẫn giảng viên, mẫu issue và các đường dẫn trong repository | Commit `4704cfe` ghi nhận đợt cập nhật repository ngày 20/11. |
+## Các công việc bổ sung sau tuần 11
 
-## Kết quả kỹ thuật chính đến 23/10/2026
+- Hoàn thiện chương trình tự động tái lập RTL đến GDSII.
+- Hoàn thiện hướng dẫn cài đặt môi trường và demo.
+- Phân tích bổ sung STA, công suất và biến thiên PPA.
+- Kiểm chứng hình thức và kiểm chứng lỗi có chủ đích.
+- Khảo sát diện tích theo độ sâu bộ nhớ.
+- Khảo sát mạng phân phối clock và các vi phạm fanout.
 
-- Regression cơ sở A/B: 12/12 lượt PASS.
-- T16/T17: 24/24 lượt PASS, 365.809 phép kiểm tra, 0 lỗi. T17 là kiểm chứng dựa trên mô phỏng.
-- Power ước lượng với workload streaming: FIFO A khoảng 0.715755 mW, FIFO B khoảng 0.712251 mW; không phải phép đo trên silicon.
-- Fmax được báo cáo từ STA: FIFO A 352.34 MHz, FIFO B 331.60 MHz. Cả hai đáp ứng constraint 50 MHz trong điều kiện phân tích đã ghi.
-- FIFO B có lợi thế diện tích và power ước lượng trong workload đã đánh giá; FIFO A có Fmax cao hơn. Không kết luận một kiến trúc thắng tuyệt đối trên mọi chỉ số.
+Chi tiết ngày ghi nhận và mã commit được lưu trong
+[DECISION_LOG.md](DECISION_LOG.md).
 
-## Tình trạng cần hoàn tất trước khi báo cáo
-
-- Hoàn thiện luận văn và kiểm tra lại phân trang theo mẫu trường.
-- Xác nhận trạng thái của slide, demo và hướng dẫn tái lập.
-- Nêu rõ các giới hạn: QoR waiver clock max-fanout; STA chưa phải multi-corner sign-off; power là ước lượng.
+Báo cáo tiến độ này được cập nhật bổ sung sau khi
+đối chiếu lịch sử Git, không phải nhật ký được lập
+đồng thời tại tất cả các ngày thực hiện công việc.

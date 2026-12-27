@@ -1,0 +1,9 @@
+7c4afcf | 2026-12-25T18:44:00+07:00 | Ktdu99 | Clean repository by removing thesis, presentation, defense materials and redundant experimental artifacts
+
+D	results/thesis_finalization/THESIS_MARKDOWN_FINAL_AUDIT.md
+0c25940 | 2026-11-22T03:22:11+07:00 | Ktdu99 | Update THESIS_MARKDOWN_FINAL_AUDIT.md
+
+M	results/thesis_finalization/THESIS_MARKDOWN_FINAL_AUDIT.md
+d386404 | 2026-10-23T17:27:57+07:00 | Ktdu99 | Update thesis with T16 T17 results and PPA analysis
+
+A	results/thesis_finalization/THESIS_MARKDOWN_FINAL_AUDIT.md
