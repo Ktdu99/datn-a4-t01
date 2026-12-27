@@ -38,7 +38,7 @@ https://github.com/Ktdu99/datn-a4-t01/tree/feature/fifo-ip
 ## 5. Minh chứng hiệu chỉnh theo nhận xét GVHD
 
 - results/documentation_review/
-- results/gvhd_b01/
+- results/verification_summary/gvhd_b01/
 - results/sta_summary/gvhd_a08/
 - results/power_analysis/gvhd_a09/
 
