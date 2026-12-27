@@ -1,0 +1,27 @@
+Abstract: 16 × 8 bit: OK
+Abstract: 50 MHz: OK
+Abstract: 4,50%: OK
+Abstract: 3,18%: OK
+Abstract: 5,89%: OK
+Abstract: 0,716 mW: OK
+Abstract: 0,712 mW: OK
+Abstract: sáu vi phạm: OK
+Abstract: 22/22: OK
+Abstract: cùng hệ thống máy tính: OK
+Conclusion: 12/12: OK
+Conclusion: 16/16: OK
+Conclusion: 8/8: OK
+Conclusion: 365.809: OK
+Conclusion: 24/24: OK
+Conclusion: 352,34 MHz: OK
+Conclusion: 331,60 MHz: OK
+Conclusion: 151,08 MHz: OK
+Conclusion: 151,85 MHz: OK
+Conclusion: 305,44 MHz: OK
+Conclusion: 309,41 MHz: OK
+Conclusion: 2,83%: OK
+Conclusion: 2,03%: OK
+Conclusion: 88/88: OK
+A13_ABSTRACT_FORMAT_PASS
+A13_CONCLUSION_CONTENT_PASS
+A13_REPORT_CONTENT_CHECK_PASS
