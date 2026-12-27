@@ -1,12 +1,10 @@
-# GVHD A07 - PPA Sensitivity Analysis
+# GVHD A07 – Khảo sát biến thiên PPA
 
-## Experimental scope
+## Phạm vi thực nghiệm
 
-Five implementation configurations were evaluated for
-each FIFO architecture using the same RTL specification,
-SKY130A PDK, standard-cell library and AREA 0 strategy.
+Năm cấu hình triển khai được đánh giá cho mỗi kiến trúc FIFO, sử dụng cùng đặc tả RTL, PDK SKY130A, thư viện cell chuẩn và chiến lược tổng hợp AREA 0.
 
-| Case | Clock period (ns) | Placement density |
+| Cấu hình | Chu kỳ clock (ns) | Mật độ đặt cell |
 |------|-------------------|-------------------|
 | C0   | 20                | 0.45              |
 | C1   | 20                | 0.40              |
@@ -14,47 +12,41 @@ SKY130A PDK, standard-cell library and AREA 0 strategy.
 | C3   | 5                 | 0.45              |
 | C4   | 4                 | 0.45              |
 
-All ten implementations completed the RTL-to-GDSII flow.
+Cả mười lượt triển khai đều hoàn thành quy trình từ RTL đến GDSII.
 
-## Analysis conditions
+## Điều kiện phân tích
 
-- SKY130A, sky130_fd_sc_hd
-- TT, 25 degrees Celsius, 1.80 V
-- Nominal SPEF
-- Common evaluation frequency: 50 MHz
-- Fixed I/O delay: 4 ns
-- Clock uncertainty: 0.25 ns
-- Streaming activity duration: 200 us
-- 10000 accepted writes and 10000 accepted reads
+- SKY130A, sky130_fd_sc_hd.
+- TT, 25 °C, 1.80 V.
+- SPEF danh định.
+- Tần số đánh giá chung: 50 MHz.
+- Độ trễ I/O cố định: 4 ns.
+- Độ bất định clock: 0.25 ns.
+- Khoảng thời gian thu dữ liệu hoạt động ở chế độ đọc và ghi liên tục: 200 µs.
+- 10000 lượt ghi hợp lệ và 10000 lượt đọc hợp lệ.
 
-The proportional I/O timing analysis uses 20 percent
-of the corresponding clock period.
+Phân tích thời gian với độ trễ I/O tỷ lệ thuận với chu kỳ clock sử dụng tỷ lệ 20 phần trăm của chu kỳ tương ứng.
 
-## Evidence
+## Minh chứng
 
-- source_commit.txt: source revision
-- environment/: environment and source checksums
-- openlane/: implementation configurations and artifacts
-- logs/: physical implementation logs
-- analysis/: post-route analysis inputs
-- scripts/: experimental scripts
-- evidence/a07_matrix.csv: experimental matrix
-- evidence/a07_physical_summary.csv: physical results
-- evidence/a07_ppa_all.csv: all PPA results
-- evidence/a07_ppa_ranges.csv: minimum and maximum values
-- evidence/a07_ppa_summary.log: validation summary
+- source_commit.txt: Phiên bản mã nguồn.
+- environment/: Môi trường và mã kiểm tra toàn vẹn dữ liệu đầu vào.
+- openlane/: Cấu hình và sản phẩm triển khai.
+- logs/: Nhật ký triển khai vật lý.
+- analysis/: Dữ liệu đầu vào phân tích sau định tuyến.
+- scripts/: Chương trình thực nghiệm.
+- evidence/a07_matrix.csv: Ma trận thực nghiệm.
+- evidence/a07_physical_summary.csv: Kết quả triển khai vật lý.
+- evidence/a07_ppa_all.csv: Toàn bộ kết quả PPA.
+- evidence/a07_ppa_ranges.csv: Giá trị nhỏ nhất và lớn nhất.
+- evidence/a07_ppa_summary.log: Tổng hợp trạng thái xác minh.
 
-The environment setup file records the paths used on
-the experimental machine. These paths must be adapted
-when reproducing the experiment on another machine.
+Tệp thiết lập môi trường ghi lại đường dẫn trên máy thực nghiệm. Cần điều chỉnh các đường dẫn khi tái lập trên máy tính khác.
 
-## Findings
+## Nhận xét
 
-FIFO B maintains a 3.18 percent reduction in mapped
-cell area across all five configurations.
+FIFO B duy trì mức giảm 3.18 phần trăm diện tích cell sau ánh xạ trong cả năm cấu hình.
 
-The observed timing and streaming power ranges overlap.
-The results do not establish a clear overall timing
-or power advantage for either architecture.
+Các khoảng biến thiên thời gian và công suất ở chế độ đọc và ghi liên tục có phần chồng lấp. Kết quả chưa xác lập ưu thế rõ ràng về thời gian hoặc công suất tổng thể của một kiến trúc.
 
-The analysis is limited to the investigated configurations.
+Phạm vi phân tích giới hạn ở các cấu hình đã khảo sát.

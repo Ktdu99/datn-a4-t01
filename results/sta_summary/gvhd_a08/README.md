@@ -1,23 +1,23 @@
-# GVHD A08 - Multi-corner post-route timing validation
+# GVHD A08 – Phân tích thời gian sau định tuyến tại nhiều góc công nghệ
 
-## Source
+## Nguồn dữ liệu
 
-Original committed OpenLane signoff reports.
+Các báo cáo kiểm tra cuối (signoff) gốc của OpenLane đã lưu trong Git.
 
-Source commit:
+Commit mã nguồn tham chiếu:
 772a9d6a9d40e6ede00dc02c1c281ce354acaa03
 
-## Evaluation conditions
+## Điều kiện đánh giá
 
-- PDK: SKY130A
-- Standard cell library: sky130_fd_sc_hd
-- Clock period: 20 ns
-- Clock frequency: 50 MHz
-- PVT corners: SS, TT, FF
-- Parasitic corners: min, nom, max
-- Total evaluated combinations: 18
+- PDK: SKY130A.
+- Thư viện cell chuẩn: sky130_fd_sc_hd.
+- Chu kỳ clock: 20 ns.
+- Tần số clock: 50 MHz.
+- Góc PVT: SS, TT, FF.
+- Mức ký sinh: min, nom, max.
+- Tổng số lượt đánh giá: 18 (chín tổ hợp cho mỗi kiến trúc).
 
-## Results
+## Kết quả
 
 | PVT | Setup A (ns) | Setup B (ns) | Hold A (ns) | Hold B (ns) |
 |---|---:|---:|---:|---:|
@@ -25,30 +25,25 @@ Source commit:
 | TT | 13.33 | 13.37 | 0.34 | 0.30 |
 | FF | 14.22 | 14.20 | 0.13 | 0.09 |
 
-Both architectures meet setup and hold requirements
-at 50 MHz in all nine PVT-RC combinations.
+Cả hai kiến trúc đáp ứng yêu cầu setup và hold tại 50 MHz trong toàn bộ chín tổ hợp PVT và RC.
 
-FIFO A has three slew violations at SS with max RC.
-FIFO B has no slew violations in the evaluated combinations.
+FIFO A có ba vi phạm giới hạn thời gian chuyển mức tín hiệu tại góc SS với ký sinh RC Max. FIFO B không có vi phạm thời gian chuyển mức trong các tổ hợp đã đánh giá.
 
-Both architectures have six fanout violations per combination.
-No maximum capacitance violations were reported.
+Cả hai kiến trúc có sáu vi phạm fanout tại mỗi tổ hợp. Không ghi nhận vi phạm điện dung tải tối đa.
 
-## Evidence files
+## Tệp minh chứng
 
-- a08_pvt_rc.csv: All 18 evaluation combinations
-- a08_pvt_worst.csv: Worst slack per PVT corner
-- a08_slew_violations.csv: Detailed slew violations
-- extract_a08.py: Report extraction script
-- a08_extraction.log: Extraction and validation log
-- a08_sources.sha256: Checksums of the 26 source files
-- source_commit.txt: Original source commit
+- a08_pvt_rc.csv: Toàn bộ 18 lượt đánh giá.
+- a08_pvt_worst.csv: Slack nhỏ nhất theo từng góc PVT.
+- a08_slew_violations.csv: Chi tiết vi phạm thời gian chuyển mức.
+- extract_a08.py: Chương trình trích xuất báo cáo.
+- a08_extraction.log: Nhật ký trích xuất và xác minh.
+- a08_sources.sha256: Mã kiểm tra toàn vẹn của 26 tệp nguồn.
+- source_commit.txt: Commit mã nguồn gốc.
 
-## Validation status
+## Trạng thái kiểm tra
 
 A08_SETUP_HOLD_50MHZ_PASS
 A08_EXTRACTION_PASS
 
-This validation extracts existing OpenLane reports.
-It does not constitute a new physical implementation run
-or a complete signoff certification.
+Việc xác minh này sử dụng kết quả trích xuất từ các báo cáo OpenLane có sẵn, không phải một lượt triển khai vật lý mới hoặc chứng nhận hoàn thành toàn bộ quy trình kiểm tra cuối (signoff).

@@ -1,60 +1,54 @@
-# GVHD B01 — FIFO Functional and Formal Verification
+# GVHD B01 – Kiểm chứng chức năng và kiểm chứng hình thức FIFO
 
-## Configuration
+## Cấu hình
 
-- Data width: 8 bits
-- FIFO depth: 16 entries
-- Simulator: Icarus Verilog 12.0
-- Formal verification: Yosys 0.52
+- Độ rộng dữ liệu: 8 bit.
+- Độ sâu FIFO: 16 phần tử.
+- Công cụ mô phỏng: Icarus Verilog 12.0.
+- Công cụ kiểm chứng hình thức: Yosys 0.52.
 
-## Mutation testing
+## Kiểm chứng lỗi có chủ đích
 
-- Original RTL baseline: 2/2 passed.
-- Introduced mutations: 12.
-- Seeds: 1 and 20260924.
-- Detected mutations: 12/12.
-- Detected simulation runs: 24/24.
-- Mutation score: 100% for the selected mutation set.
+- RTL gốc dùng làm tham chiếu: 2/2 lượt đạt yêu cầu.
+- Số trường hợp lỗi được tạo có chủ đích: 12.
+- Seed: 1 và 20260924.
+- Số trường hợp lỗi được phát hiện: 12/12.
+- Số lượt mô phỏng phát hiện lỗi: 24/24.
+- Tỷ lệ phát hiện lỗi: 100% đối với tập lỗi đã lựa chọn.
 
-## Formal verification
+## Kiểm chứng hình thức
 
-- Reset base proof: PASS.
-- Inductive step proof: PASS.
-- Empty and full state consistency checks: PASS.
-- Negative control M07: failure detected as expected.
+- Chứng minh bước cơ sở sau reset: PASS.
+- Chứng minh bước quy nạp: PASS.
+- Kiểm tra tính nhất quán trạng thái đầy và rỗng: PASS.
+- Đối chứng âm tính M07: Phát hiện lỗi như dự kiến.
 
-The proof establishes equivalence of full, empty,
-overflow, underflow and rd_data after reset,
-for the synchronous RTL model at depth 16 and width 8.
+Phép chứng minh xác nhận tính tương đương của các tín hiệu full, empty, overflow, underflow và rd_data sau reset đối với mô hình RTL đồng bộ có độ sâu 16 và độ rộng 8 bit.
 
-## Seed correction
+## Hiệu chỉnh seed
 
-- Seeds: 1, 2, 3, 4, 5 and 20260924.
-- Random cycles per run: 10000.
-- Compared regression pairs: 12/12 MATCH.
-- Compared waveform pairs: 12/12 MATCH.
-- Functional errors: 0.
-- The original random generator invocation is unchanged.
+- Seed: 1, 2, 3, 4, 5 và 20260924.
+- Số chu kỳ kích thích giả ngẫu nhiên mỗi lượt: 10000.
+- Số cặp kết quả hồi quy đối chiếu: 12/12 MATCH.
+- Số cặp dạng sóng đối chiếu: 12/12 MATCH.
+- Số lỗi chức năng: 0.
+- Cách gọi bộ sinh số giả ngẫu nhiên ban đầu được giữ nguyên.
 
-## Evidence
+## Minh chứng
 
-The rtl and tb directories preserve the original inputs
-from the source commit recorded in source_commit.txt.
+Các thư mục rtl và tb lưu dữ liệu đầu vào gốc theo commit ghi trong source_commit.txt.
 
-The seed_src directory contains the corrected testbenches.
+Thư mục seed_src chứa các testbench đã hiệu chỉnh.
 
-The formal_src directory contains instrumented RTL
-copies and the formal proof scripts.
+Thư mục formal_src chứa các bản sao RTL đã bổ sung nội dung phục vụ kiểm chứng và chương trình chứng minh hình thức.
 
-Raw logs, CSV summaries and compressed waveforms are
-stored under results/gvhd_b01.
+Nhật ký gốc, bảng tổng hợp CSV và dạng sóng đã nén được lưu trong results/gvhd_b01.
 
-The original baseline RTL is unchanged.
+RTL gốc dùng làm tham chiếu không thay đổi.
 
-## Replay
+## Tái lập thực nghiệm
 
-Copy this entire directory to a separate writable
-workspace before executing the following commands.
+Sao chép toàn bộ thư mục này sang một thư mục làm việc riêng có quyền ghi trước khi thực thi các lệnh sau.
 
     sha256sum -c manifest.sha256
     sha256sum -c results/gvhd_b01/source_inputs.sha256
@@ -68,8 +62,6 @@ workspace before executing the following commands.
     python3 scripts/check_b01_seed.py
     python3 scripts/check_b01_seed_vcd.py
 
-The negative-control formal proof is expected to fail
-with a counterexample and return a nonzero exit code.
+Phép chứng minh hình thức đối chứng âm tính dự kiến không đạt, tìm được phản ví dụ và trả về mã thoát khác 0.
 
-Replay results are generated in the copied workspace,
-not in the archived evidence directory.
+Kết quả tái lập được tạo trong thư mục làm việc đã sao chép, không ghi đè lên thư mục minh chứng lưu trữ.

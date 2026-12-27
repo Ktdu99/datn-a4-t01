@@ -1,88 +1,82 @@
-# GVHD A10 - Instance-level power analysis
+# GVHD A10 – Phân tích công suất theo từng cell
 
-## Experiment conditions
+## Điều kiện thực nghiệm
 
-- Technology: SKY130A
-- Standard cell library: sky130_fd_sc_hd
-- PVT: TT, 25 C, 1.80 V
-- Clock frequency: 50 MHz
-- Workload: streaming
-- Observation time: 200 us
-- Parasitics: nominal SPEF
-- Activity source: validated A09 VCD files
-- Source commit: see source_commit.txt
+- Công nghệ: SKY130A.
+- Thư viện cell chuẩn: sky130_fd_sc_hd.
+- PVT: TT, 25 °C, 1.80 V.
+- Tần số clock: 50 MHz.
+- Chế độ tải: đọc và ghi liên tục (streaming).
+- Khoảng thời gian quan sát: 200 µs.
+- Dữ liệu ký sinh: SPEF danh định.
+- Dữ liệu hoạt động: các tệp VCD của A09 đã được xác minh.
+- Commit mã nguồn: xem source_commit.txt.
 
-## Classification method
+## Phương pháp phân loại
 
-Cell instances were classified using DEF connectivity
-and OpenSTA instance-level power reports.
+Các cell được phân loại dựa trên kết nối trong DEF và báo cáo công suất theo từng cell của OpenSTA.
 
-Groups:
-1. Clock distribution network
-2. Registers
-3. Remaining logic
-4. Physical-only cells
+Các nhóm:
 
-Clock buffers were selected using clock-net connectivity,
-not merely the standard-cell name.
+1. Mạng phân phối clock.
+2. Thanh ghi.
+3. Logic còn lại.
+4. Cell thuần vật lý.
 
-## Main results
+Các bộ đệm clock được xác định dựa trên kết nối mạng clock, không chỉ dựa vào tên cell chuẩn.
 
-| Metric | FIFO A | FIFO B |
+## Kết quả chính
+
+| Chỉ tiêu | FIFO A | FIFO B |
 |---|---:|---:|
-| Clock buffers | 17 | 17 |
-| Registers | 151 | 148 |
-| Clock switching power (uW) | 96.174 | 94.700 |
-| Clock switching share (%) | 47.39 | 44.77 |
-| Register internal power (uW) | 315.745 | 309.002 |
-| Register total power (uW) | 334.575 | 321.164 |
-| Remaining logic total power (uW) | 204.922 | 216.369 |
+| Số bộ đệm clock | 17 | 17 |
+| Số thanh ghi | 151 | 148 |
+| Công suất chuyển mạch mạng clock (µW) | 96.174 | 94.700 |
+| Tỷ trọng công suất chuyển mạch mạng clock (%) | 47.39 | 44.77 |
+| Công suất nội tại của thanh ghi (µW) | 315.745 | 309.002 |
+| Tổng công suất thanh ghi (µW) | 334.575 | 321.164 |
+| Tổng công suất logic còn lại (µW) | 204.922 | 216.369 |
 
-The read_pointer[0] path was traced in both DEF files.
+Đường tín hiệu read_pointer[0] được truy vết trong hai tệp DEF.
 
-In FIFO B, buffer _426_ contributes 5.785 uW
-of switching power.
+Trong FIFO B, bộ đệm _426_ đóng góp 5.785 µW công suất chuyển mạch.
 
-The estimated register-count contribution is 6.264 uW,
-based on the average internal power per register in FIFO B.
+Mức đóng góp ước tính do giảm số thanh ghi là 6.264 µW, dựa trên công suất nội tại trung bình của mỗi thanh ghi trong FIFO B.
 
-This is an estimate, not an isolated measurement.
+Đây là giá trị ước tính, không phải phép đo riêng biệt.
 
-## Evidence
+## Minh chứng
 
-- streaming/: raw OpenSTA instance power reports
-- a10_instance_classification.csv: instance classification
-- a10_power_groups.csv: group power totals
-- a10_power_comparison.csv: A/B comparison
-- a10_power_validation.csv: reconciliation checks
-- a10_read_pointer_path.csv: pointer path evidence
-- a10_summary.log: execution and validation summary
-- environment/: environment evidence
-- scripts/: analysis and extraction scripts
+- streaming/: Báo cáo công suất theo từng cell gốc của OpenSTA.
+- a10_instance_classification.csv: Kết quả phân loại cell.
+- a10_power_groups.csv: Tổng công suất theo nhóm.
+- a10_power_comparison.csv: So sánh A/B.
+- a10_power_validation.csv: Đối chiếu công suất.
+- a10_read_pointer_path.csv: Minh chứng đường tín hiệu con trỏ đọc.
+- a10_summary.log: Tổng hợp quá trình thực thi và xác minh.
+- environment/: Minh chứng môi trường.
+- scripts/: Chương trình phân tích và trích xuất.
 
-## Validation
+## Kiểm tra kết quả
 
-All 24 power reconciliation checks passed.
-The original A09 total power reports were matched.
+Toàn bộ 24 phép đối chiếu công suất đều đạt yêu cầu. Kết quả trùng khớp với báo cáo tổng công suất gốc của A09.
 
-Final status: A10_ALL_VALIDATION_PASS
+Trạng thái cuối: A10_ALL_VALIDATION_PASS
 
-## Reproduction
+## Tái lập thực nghiệm
 
-Use the source commit recorded in source_commit.txt.
+Sử dụng commit ghi trong source_commit.txt.
 
-Verify source_inputs.sha256 from the repository root.
-Prepare an isolated workspace containing the required inputs.
+Kiểm tra source_inputs.sha256 từ thư mục gốc của kho mã nguồn. Chuẩn bị một thư mục làm việc riêng chứa các dữ liệu đầu vào cần thiết.
 
-Extract the A09 streaming VCD files into activity/streaming/
-using their original uncompressed filenames.
+Giải nén các tệp VCD chế độ streaming của A09 vào activity/streaming/, giữ nguyên tên tệp trước khi nén.
 
-Verify activity.sha256.
+Kiểm tra activity.sha256.
 
-Copy the supplied scripts into the workspace scripts directory.
+Sao chép các chương trình đi kèm vào thư mục scripts của thư mục làm việc.
 
-Configure FIFO_IMAGE and FIFO_PDK using the pinned environment.
+Thiết lập FIFO_IMAGE và FIFO_PDK theo môi trường đã cố định phiên bản.
 
-Run scripts/run_a10_power.sh and scripts/summarize_a10.py.
+Chạy scripts/run_a10_power.sh và scripts/summarize_a10.py.
 
-Compare the generated CSV files and validation status.
+Đối chiếu các tệp CSV được tạo và trạng thái kiểm tra.

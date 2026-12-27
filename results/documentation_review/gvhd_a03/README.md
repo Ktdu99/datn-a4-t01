@@ -1,15 +1,15 @@
-# GVHD A03 - Documentation and provenance review
+# GVHD A03 – Rà soát tài liệu và nguồn gốc minh chứng
 
-## Completed
+## Nội dung đã thực hiện
 
-- Verified 31 Git commit records.
-- Corrected the project timeline and weekly progress report.
-- Clarified the provenance of T16/T17 verification review.
-- Clarified the historical Markdown thesis review.
-- Updated the AI-use declaration based on student confirmation.
-- Preserved the original experimental results and historical Git records.
+- Xác minh 31 bản ghi commit trong Git.
+- Hiệu chỉnh mốc thời gian thực hiện đồ án và báo cáo tiến độ các tuần.
+- Làm rõ nguồn gốc báo cáo rà soát kiểm chứng T16/T17.
+- Làm rõ nguồn gốc báo cáo rà soát luận văn Markdown trước đây.
+- Cập nhật khai báo sử dụng AI dựa trên xác nhận của sinh viên.
+- Bảo toàn kết quả thực nghiệm gốc và lịch sử Git.
 
-## Evidence
+## Minh chứng
 
 - evidence/a03_file_history.txt
 - evidence/a03_project_timeline.txt
@@ -20,10 +20,8 @@
 - revised/A03_REVIEW_PROVENANCE.md
 - revised/AI_USE_DECLARATION.md
 
-## Pending
+## Nội dung còn lại
 
-Official similarity checking must be carried out according
-to the university requirements.
+Kiểm tra tương đồng chính thức phải được thực hiện theo quy định của trường.
 
-This documentation review does not constitute a similarity
-checking report or independent third-party verification.
+Việc rà soát tài liệu này không thay thế báo cáo kiểm tra tương đồng hoặc kết quả kiểm chứng độc lập của bên thứ ba.

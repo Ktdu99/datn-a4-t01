@@ -1,48 +1,36 @@
-# GVHD A11 - Reproduction Evidence
+# GVHD A11 – Minh chứng kiểm nghiệm tái lập
 
-## Scope
+## Phạm vi
 
-This evidence documents four RTL-to-GDSII reproduction
-runs performed on the same development computer
-on 25 December 2026.
+Hồ sơ ghi nhận bốn lần thực hiện lại quy trình từ RTL đến GDSII trên cùng máy tính phát triển vào ngày 25/12/2026.
 
-| Run | Source commit | Elapsed (s) | Metrics matched |
+| Lần chạy | Commit mã nguồn | Thời gian (s) | Số chỉ tiêu trùng khớp |
 |-----|---------------|-------------|-----------------|
 | 1 | da04036 | 463 | 22/22 |
 | 2 | da04036 | 351 | 22/22 |
 | 3 | da04036 | 292 | 22/22 |
 | 4 | 7c6c9fd | 327 | 22/22 |
 
-All four runs used the same pinned OpenLane version,
-Docker image, SKY130A PDK and standard-cell library.
+Cả bốn lần chạy sử dụng cùng phiên bản OpenLane, Docker image, PDK SKY130A và thư viện cell chuẩn đã cố định.
 
-## Evidence
+## Minh chứng
 
-- runs/run_1: original first reproduction run
-- runs/run_2: original second reproduction run
-- runs/run_3: reproduction using separately downloaded
-  OpenLane and PDK
-- runs/run_4: reproduction from a clean GitHub clone
-- a11_runs.csv: run summary
-- a11_metric_checks.csv: all metric comparisons
-- validate_a11.py: evidence revalidation script
-- a11_summary.log: revalidation results
-- manifest.sha256: evidence package checksums
+- runs/run_1: Lần kiểm nghiệm tái lập đầu tiên.
+- runs/run_2: Lần kiểm nghiệm tái lập thứ hai.
+- runs/run_3: Kiểm nghiệm sử dụng OpenLane và PDK được tải riêng.
+- runs/run_4: Kiểm nghiệm từ bản clone sạch trên GitHub.
+- a11_runs.csv: Tổng hợp các lần chạy.
+- a11_metric_checks.csv: Toàn bộ kết quả đối chiếu chỉ tiêu.
+- validate_a11.py: Chương trình kiểm tra lại minh chứng.
+- a11_summary.log: Kết quả kiểm tra lại.
+- manifest.sha256: Mã kiểm tra toàn vẹn gói minh chứng.
 
-Original logs and reports are preserved without modification.
+Nhật ký và báo cáo gốc được giữ nguyên, không chỉnh sửa.
 
-Each run contains the original validation script and
-SHA-256 checksums of the archived source evidence.
+Mỗi lần chạy chứa chương trình xác minh gốc và mã SHA-256 của dữ liệu minh chứng đã lưu.
 
-The repeated validation covers 22 metrics per run,
-giving 88 comparisons across four runs.
+Việc kiểm tra lại bao gồm 22 chỉ tiêu mỗi lần chạy, tương ứng 88 lượt đối chiếu qua bốn lần.
 
-This evidence confirms repeatability within the tested
-development environment. Independent reproduction on
-another physical computer was not performed because
-another test computer was unavailable.
+Kết quả xác nhận khả năng thực hiện lại quy trình trong môi trường phát triển đã kiểm nghiệm. Chưa kiểm nghiệm tái lập trên một máy tính vật lý độc lập do không có thiết bị kiểm nghiệm thứ hai.
 
-The matched Fmax metric refers to register-to-register
-timing. Matching reference values does not establish
-manufacturing readiness.
-
+Chỉ tiêu Fmax trùng khớp là tần số giới hạn thanh ghi – thanh ghi. Việc trùng khớp số liệu tham chiếu không xác nhận thiết kế đã sẵn sàng chế tạo.

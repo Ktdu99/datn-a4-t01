@@ -1,27 +1,25 @@
-# GVHD A01 - Related work and contributions
+# GVHD A01 – Nghiên cứu liên quan và đóng góp của đồ án
 
-Source commit: afa4c4a.
+Commit mã nguồn tham chiếu: afa4c4a.
 
-## Completed
+## Nội dung đã thực hiện
 
-- Reviewed 31 source history records.
-- Inventoried 702 tracked files within the selected scope.
-- Identified 54 files outside EDA run directories.
-- Identified 648 files inside EDA run directories.
-- Reviewed source reference matches.
-- Documented existing knowledge, references and project contributions.
-- Selected five academic references for literature review.
-- Verified that design files remained unchanged.
+- Rà soát 31 bản ghi lịch sử mã nguồn.
+- Lập danh mục 702 tệp được Git theo dõi trong phạm vi lựa chọn.
+- Xác định 54 tệp nằm ngoài các thư mục chạy EDA.
+- Xác định 648 tệp nằm trong các thư mục chạy EDA.
+- Rà soát các kết quả tìm kiếm thông tin nguồn tham khảo trong mã nguồn.
+- Làm rõ kiến thức có sẵn, tài liệu tham khảo và đóng góp của đồ án.
+- Lựa chọn năm tài liệu học thuật để bổ sung phần nghiên cứu liên quan.
+- Xác nhận các tệp thiết kế không thay đổi.
 
-## Scope
+## Phạm vi
 
-The file inventory and reference search provide
-traceability evidence, not a code similarity assessment.
+Danh mục tệp và kết quả tìm kiếm nguồn tham khảo cung cấp minh chứng về khả năng truy xuất nguồn gốc, không phải kết quả kiểm tra tương đồng mã nguồn.
 
-The academic source list does not certify that
-all documents have been read by the student.
+Danh mục tài liệu học thuật không xác nhận rằng sinh viên đã đọc toàn bộ các tài liệu.
 
-## Main documents
+## Tài liệu chính
 
 - revised/A01_CONTRIBUTIONS.md
 - revised/A01_RELATED_WORK.md

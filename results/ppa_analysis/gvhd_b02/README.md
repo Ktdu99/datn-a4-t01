@@ -1,71 +1,66 @@
-# GVHD B02 — FIFO Area Scaling with Depth
+# GVHD B02 – Khảo sát diện tích FIFO theo độ sâu bộ nhớ
 
-## Experimental conditions
+## Điều kiện thực nghiệm
 
-- Data width: 8 bits
-- FIFO depths: 8, 16 and 32 entries
-- Technology: SKY130A
-- Standard-cell library: sky130_fd_sc_hd
-- Synthesis strategy: AREA 0
-- Clock period: 20 ns
-- Target frequency: 50 MHz
-- Pinned OpenLane and PDK versions
+- Độ rộng dữ liệu: 8 bit.
+- Độ sâu FIFO: 8, 16 và 32 phần tử.
+- Công nghệ: SKY130A.
+- Thư viện cell chuẩn: sky130_fd_sc_hd.
+- Chiến lược tổng hợp: AREA 0.
+- Chu kỳ clock: 20 ns.
+- Tần số mục tiêu: 50 MHz.
+- Phiên bản OpenLane và PDK được cố định.
 
-Six synthesis runs were performed.
+Đã thực hiện sáu lượt tổng hợp logic.
 
-## State-bit formulas
+## Công thức số bit trạng thái quản lý
 
-For D = 2^n:
+Với D = 2^n:
 
-- Count-based FIFO A: 3n + 1 management bits.
-- Extended-pointer FIFO B: 2n + 2 management bits.
-- Management-bit reduction: n - 1.
+- FIFO A sử dụng bộ đếm: 3n + 1 bit quản lý.
+- FIFO B sử dụng con trỏ mở rộng: 2n + 2 bit quản lý.
+- Số bit quản lý giảm: n - 1.
 
-## Synthesis results
+## Kết quả tổng hợp
 
-| Depth | FF A | FF B | Cells A | Cells B | Area A (um2) | Area B (um2) | Area reduction |
+| Độ sâu | Flip-flop A | Flip-flop B | Cell A | Cell B | Diện tích A (µm²) | Diện tích B (µm²) | Mức giảm diện tích |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 8 | 84 | 82 | 336 | 329 | 3972.5600 | 3907.4976 | 1.64% |
 | 16 | 151 | 148 | 600 | 573 | 7130.5888 | 6904.1216 | 3.18% |
 | 32 | 282 | 278 | 1170 | 1098 | 13467.9168 | 13065.0304 | 2.99% |
 
-## Validation
+## Kiểm tra kết quả
 
-- Synthesis runs: 6/6 completed.
-- Netlist/stat consistency: 6/6 MATCH.
-- Predicted/measured flip-flop counts: 6/6 MATCH.
-- D16 baseline cell and area results: MATCH.
-- Original source inputs: unchanged.
+- Số lượt tổng hợp: 6/6 hoàn thành.
+- Đối chiếu netlist và báo cáo thống kê: 6/6 trùng khớp (MATCH).
+- Đối chiếu số flip-flop dự đoán và thực tế: 6/6 trùng khớp (MATCH).
+- Đối chiếu số cell và diện tích cấu hình tham chiếu D16: MATCH.
+- Dữ liệu mã nguồn gốc: không thay đổi.
 
-## Interpretation
+## Nhận xét
 
-Architecture B reduces mapped cell area at all three tested depths.
+FIFO B giảm diện tích cell sau ánh xạ tại cả ba độ sâu đã khảo sát.
 
-The absolute area reduction increases with depth.
+Mức giảm diện tích tuyệt đối tăng theo độ sâu.
 
-The relative area reduction is not monotonically decreasing:
-1.64%, 3.18% and 2.99%.
+Tỷ lệ giảm diện tích không giảm đơn điệu:
+1.64%, 3.18% và 2.99%.
 
-The experiment concerns synthesis results only.
-No additional physical implementation or power results
-are claimed for depths 8 and 32.
+Thực nghiệm chỉ đánh giá kết quả tổng hợp. Không đưa ra kết luận bổ sung về triển khai vật lý hoặc công suất tại độ sâu 8 và 32.
 
-## Evidence
+## Minh chứng
 
-Raw synthesis logs, mapped netlists, configurations,
-CSV files and reports are stored under results/gvhd_b02.
+Nhật ký tổng hợp gốc, netlist sau ánh xạ, cấu hình, tệp CSV và báo cáo được lưu trong results/gvhd_b02.
 
-## Replay
+## Tái lập thực nghiệm
 
-Copy this entire evidence package into a separate writable
-workspace.
+Sao chép toàn bộ gói minh chứng này sang thư mục làm việc riêng có quyền ghi.
 
-Verify manifest.sha256 and results/gvhd_b02/source_inputs.sha256.
+Kiểm tra manifest.sha256 và results/gvhd_b02/source_inputs.sha256.
 
-The synthesis script uses the existing pinned EDA environment
-through $HOME/fifo_latest_full_reproduction.txt.
+Chương trình tổng hợp sử dụng môi trường EDA đã cố định phiên bản thông qua $HOME/fifo_latest_full_reproduction.txt.
 
-Run:
+Chạy:
 
     python3 scripts/prepare_b02.py
     bash scripts/run_b02_synth.sh 16
@@ -73,4 +68,3 @@ Run:
     bash scripts/run_b02_synth.sh 32
     python3 scripts/collect_b02.py
     python3 scripts/analyze_b02_cells.py
-
