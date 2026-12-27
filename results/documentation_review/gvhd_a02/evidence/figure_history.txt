@@ -1,0 +1,9 @@
+===== docs/figures/asic_rtl_to_gdsii_flow.svg =====
+1c55e6d | 2026-10-23 | Archive FIFO ASIC evidence and thesis review
+b4df0df86e38717d284aa31cfa10b5a15ee00a5ca9427d544c143e36dbee64d7  docs/figures/asic_rtl_to_gdsii_flow.svg
+===== docs/figures/fifo_a_architecture.svg =====
+1c55e6d | 2026-10-23 | Archive FIFO ASIC evidence and thesis review
+540268adef7ef66eb8567c3fc4232ba27aae8a83a83941e8573751872a2cb8c1  docs/figures/fifo_a_architecture.svg
+===== docs/figures/fifo_b_architecture.svg =====
+1c55e6d | 2026-10-23 | Archive FIFO ASIC evidence and thesis review
+abad0379ec373f57488387cca717c87c4e5b15bfcdd7d9da7ce1f50963d67a45  docs/figures/fifo_b_architecture.svg
