@@ -51,3 +51,19 @@ Các nội dung được ghi bổ sung sau khi thực hiện được đối chi
 - Các mốc báo cáo PPA ban đầu phản ánh kết quả tại thời điểm thực hiện. Kết luận hiện tại sử dụng các kiểm tra bổ sung sau nhận xét của giảng viên.
 
 Các kết quả kỹ thuật và nhật ký thực nghiệm được giữ nguyên.
+
+## Cập nhật hồ sơ đề tài theo nhận xét GVHD A12
+
+- Ngày cập nhật hồ sơ: 27/12/2026.
+- Mã đề tài: A4-T01.
+- Tên đề tài chính thức: Thiết kế và đánh giá IP số
+  từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
+- Đối tượng nghiên cứu: Hai kiến trúc IP FIFO đồng bộ,
+  sử dụng bộ đếm và con trỏ mở rộng.
+- Phạm vi ban đầu: IP UART.
+- Phạm vi đã thống nhất: IP FIFO.
+- Trạng thái: Giảng viên hướng dẫn đã xác nhận tên
+  đề tài và phạm vi FIFO, theo xác nhận của sinh viên.
+- Người cập nhật hồ sơ: Khổng Thị Dung.
+- Không thay đổi RTL, testbench, cấu hình EDA hoặc
+  kết quả thực nghiệm trong lần cập nhật này.

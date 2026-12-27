@@ -2,8 +2,7 @@
 
 ## 1. Giới thiệu
 
-Đề tài: Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII
-bằng quy trình EDA mã nguồn mở.
+Đề tài: Thiết kế và đánh giá IP số từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
 
 Repository: datn-a4-t01.
 

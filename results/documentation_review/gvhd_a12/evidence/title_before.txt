@@ -1,0 +1,8 @@
+HEAD:BAT_DAU.md:5:**Tên đề tài:** Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
+HEAD:HUONG DAN.md:5:Đề tài: Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII
+HEAD:PROJECT_CHARTER.md:95:**Mentor duyệt:** Chưa xác nhận.
+HEAD:README.md:1:# DATN-A4-T01 — THIẾT KẾ VÀ ĐÁNH GIÁ IP SỐ FIFO TỪ RTL ĐẾN GDSII BẰNG QUY TRÌNH EDA MÃ NGUỒN MỞ
+HEAD:demo/DEFENSE_RUNBOOK.md:5:**Đề tài:** Thiết kế và đánh giá IP số FIFO từ RTL đến
+HEAD:demo/README.md:5:**Tên đề tài:** Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
+HEAD:docs/EDA_ENVIRONMENT.md:5:**Tên đề tài:** Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
+HEAD:docs/RTL_TO_GDSII_REPRODUCTION.md:5:**Tên đề tài:** Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.

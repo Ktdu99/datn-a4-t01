@@ -2,7 +2,7 @@
 
 ## 1. Thông tin đồ án
 
-**Tên đề tài:** Thiết kế và đánh giá IP số FIFO từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
+**Tên đề tài:** Thiết kế và đánh giá IP số từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
 
 - Mã đề tài: A4-T01
 - Sinh viên: Khổng Thị Dung

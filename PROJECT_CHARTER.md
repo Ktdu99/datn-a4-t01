@@ -2,10 +2,25 @@
 # Bản cam kết phạm vi đề tài
 
 **Mã đề tài:** A4-T01
+**Tên đề tài:** THIẾT KẾ VÀ ĐÁNH GIÁ IP SỐ TỪ RTL ĐẾN GDSII BẰNG QUY TRÌNH EDA MÃ NGUỒN MỞ
 **Sinh viên:** Khổng Thị Dung
 **Giảng viên hướng dẫn:** ThS. Đinh Văn Nam
 **Năm học:** 2026–2027
 **Ngày nhận đề tài (tuần 1 bắt đầu):**  07/09/2026
+
+## Xác định đối tượng nghiên cứu
+
+Phiếu giao đề tài ban đầu đề cập IP UART.
+Sau quá trình trao đổi với giảng viên hướng dẫn,
+đối tượng nghiên cứu được thống nhất là IP FIFO đồng bộ.
+
+FIFO được lựa chọn vì có chức năng lưu đệm dữ liệu
+phổ biến trong hệ thống số và cho phép xây dựng
+nhiều kiến trúc RTL có cùng đặc tả chức năng
+để kiểm chứng, triển khai và so sánh PPA.
+
+Tên đề tài chính thức được giữ thống nhất với hồ sơ
+đồ án; FIFO là đối tượng triển khai cụ thể.
 
 ## Bài toán trong 3 câu
 
@@ -92,7 +107,7 @@ Hai phương án được đánh giá với cùng cấu hình dữ liệu, công
 | Clock-tree QoR và max-fanout | Phân tích CTS và các vi phạm còn tồn tại | Theo tiến độ mở rộng |
 | Physical sign-off | Nghiên cứu DRC/LVS, antenna và giới hạn flow | Theo tiến độ mở rộng |
 
-**Mentor duyệt:** Chưa xác nhận.
+**Mentor duyệt:** Đã xác nhận tên đề tài và phạm vi nghiên cứu IP FIFO (theo xác nhận của sinh viên).
 **Đổi phạm vi giữa kỳ (nếu có):** Ghi vào `DECISION_LOG.md`.
 
 ## Trạng thái thực hiện

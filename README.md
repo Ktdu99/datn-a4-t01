@@ -1,4 +1,4 @@
-# DATN-A4-T01 — THIẾT KẾ VÀ ĐÁNH GIÁ IP SỐ FIFO TỪ RTL ĐẾN GDSII BẰNG QUY TRÌNH EDA MÃ NGUỒN MỞ
+# DATN-A4-T01 — THIẾT KẾ VÀ ĐÁNH GIÁ IP SỐ TỪ RTL ĐẾN GDSII BẰNG QUY TRÌNH EDA MÃ NGUỒN MỞ
 
 **Tên tiếng Anh:** Design and Evaluation of a Digital IP from RTL to GDSII Using an Open-Source ASIC Flow
 
