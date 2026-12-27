@@ -1,5 +1,8 @@
 # PHƯƠNG ÁN DỰ PHÒNG KHI DEMO ĐỒ ÁN FIFO IP
 
+> Các bảng tham chiếu và chương trình thực thi chính giữ nguyên định nghĩa chỉ tiêu: nhãn Fmax trong đầu ra cũ là Fmax thanh ghi – thanh ghi; công suất tham chiếu là chế độ đọc và ghi liên tục. Các thử nghiệm bổ sung được lưu riêng tại [tổng hợp kết quả cập nhật](../docs/KET_QUA_TONG_HOP.md).
+
+
 ## 1. Mục đích
 
 Đảm bảo quá trình trình diễn có thể tiếp tục khi
@@ -106,15 +109,15 @@ dưới dạng ngoại lệ chất lượng thiết kế.
 |---|---:|---:|
 | Synthesis cells | 600 | 573 |
 | Mapped area (µm²) | 7130,5888 | 6904,1216 |
-| Fmax (MHz) | 352,34 | 331,60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352,34 | 331,60 |
 | Total power (mW) | 0,7157553 | 0,7122506 |
 
 So với FIFO A, FIFO B có:
 
 - Số cell sau tổng hợp giảm 4,50%.
 - Diện tích cell sau tổng hợp giảm 3,18%.
-- Công suất ước lượng giảm khoảng 0,49%.
-- Fmax theo STA giảm khoảng 5,89%.
+- Công suất ước lượng giảm khoảng 0,49% trong tải đọc và ghi liên tục.
+- Fmax thanh ghi – thanh ghi giảm khoảng 5,89% ở cấu hình tham chiếu.
 
 Điều kiện đánh giá công suất gồm TT, 25°C, 1,80 V,
 50 MHz, tải streaming 10.000 chu kỳ,
@@ -136,7 +139,7 @@ gate-level zero-delay VCD và nominal SPEF.
 - Ảnh layout chỉ phục vụ minh họa.
 - Kết luận DRC và LVS phải dựa trên báo cáo tương ứng.
 - Kết quả công suất chỉ áp dụng cho tải thử đã khảo sát.
-- Fmax là kết quả phân tích STA, chưa phải kết quả đo trên chip.
+- Fmax trong bảng dự phòng là giới hạn thanh ghi – thanh ghi, chưa phải kết quả đo trên chip hoặc Fmax có xét I/O.
 
 ## 10. Danh sách kiểm tra trước buổi bảo vệ
 

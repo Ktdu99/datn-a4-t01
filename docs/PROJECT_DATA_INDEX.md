@@ -4,6 +4,8 @@ Kho mã nguồn:
 
 https://github.com/Ktdu99/datn-a4-t01/tree/feature/fifo-ip
 
+Đây là nhánh phát triển. Khi nộp hồ sơ A04, sử dụng đường dẫn tag cố định và mã commit ghi trong báo cáo, không sử dụng nhánh thay đổi làm định danh phiên bản nộp.
+
 ## 1. Mã nguồn và đặc tả
 
 - rtl/sync_fifo_count.v
@@ -39,8 +41,17 @@ https://github.com/Ktdu99/datn-a4-t01/tree/feature/fifo-ip
 
 - results/documentation_review/
 - results/verification_summary/gvhd_b01/
+- results/sta_summary/gvhd_a05_a06/
+- results/ppa_analysis/gvhd_a07/
 - results/sta_summary/gvhd_a08/
 - results/power_analysis/gvhd_a09/
+- results/power_analysis/gvhd_a10/
+- results/reproduction_summary/gvhd_a11/
+- results/ppa_analysis/gvhd_b02/
+- results/physical_summary/gvhd_b03/
+- docs/KET_QUA_TONG_HOP.md
+- docs/A13_ABSTRACT_CONCLUSION.md
+- docs/AI_USE_DECLARATION.md
 
 ## 6. Hướng dẫn trình diễn
 

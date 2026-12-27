@@ -1,5 +1,8 @@
 # HƯỚNG DẪN CÀI ĐẶT VÀ TÁI LẬP ĐỒ ÁN FIFO IP TỪ ĐẦU
 
+> Các bảng tham chiếu và chương trình thực thi chính giữ nguyên định nghĩa chỉ tiêu: nhãn Fmax trong đầu ra cũ là Fmax thanh ghi – thanh ghi; công suất tham chiếu là chế độ đọc và ghi liên tục. Các thử nghiệm bổ sung được lưu riêng tại [tổng hợp kết quả cập nhật](docs/KET_QUA_TONG_HOP.md).
+
+
 ## 1. Thông tin đồ án
 
 **Tên đề tài:** Thiết kế và đánh giá IP số từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
@@ -229,6 +232,8 @@ git clone --branch feature/fifo-ip --single-branch \
 https://github.com/Ktdu99/datn-a4-t01.git
 ```
 
+Đối với phiên bản hồ sơ nộp A04, thay đối số `feature/fifo-ip` của lệnh clone bằng tên tag ghi trong báo cáo. Sau khi tải, đối chiếu `git rev-parse HEAD` với mã commit chính thức. Ở tag, Git có thể ở trạng thái detached HEAD (tên nhánh trống); đây là trạng thái bình thường. Nhánh phát triển không thay thế phiên bản hồ sơ đã cố định.
+
 Truy cập thư mục:
 
 ```bash
@@ -245,7 +250,7 @@ git status --short
 ls -la
 ```
 
-Nhánh cần sử dụng:
+Nhánh phát triển (với bản nộp A04, kiểm tra commit của tag thay cho tên nhánh):
 
 ```text
 feature/fifo-ip
@@ -710,13 +715,12 @@ Cần đối chiếu RUN_DIR với đường dẫn Working directory
 |---|---:|---:|---:|
 | Synthesis cells | 600 | 573 | 4,50% |
 | Mapped area (µm²) | 7130,5888 | 6904,1216 | 3,18% |
-| Fmax (MHz) | 352,34 | 331,60 | 5,89% |
+| Fmax thanh ghi – thanh ghi (MHz) | 352,34 | 331,60 | 5,89% |
 | Total power (mW) | 0,7157553 | 0,7122506 | 0,49% |
 
 Mức giảm được tính bằng cách lấy FIFO A làm mốc.
 
-FIFO B có diện tích cell và công suất ước lượng thấp hơn.
-FIFO A có Fmax cao hơn trong điều kiện đã khảo sát.
+FIFO B giảm diện tích cell sau tổng hợp; công suất streaming gần tương đương. FIFO A có Fmax thanh ghi – thanh ghi cao hơn, nhưng khi xét độ trễ I/O thì thứ tự thay đổi. Xem ba phương pháp xác định Fmax trong [kết quả bổ sung](docs/KET_QUA_TONG_HOP.md).
 
 ### 17.3. Kết quả timing và vật lý
 
@@ -1247,6 +1251,8 @@ T16 và T17 có tổng cộng 365809 phép kiểm tra theo cấu hình tham chi�
 
 T17 xác nhận tương đương trong phạm vi mô phỏng, không phải chứng minh tương đương hình thức.
 
+Kiểm chứng hình thức bổ sung B01 bằng Yosys đã đạt bước cơ sở và quy nạp tại cấu hình tham chiếu 16 × 8 bit; đây là hồ sơ thực nghiệm riêng.
+
 ### 26.8. Quan sát dạng sóng bằng GTKWave
 
 Cài đặt công cụ giao diện nếu chưa có:
@@ -1562,7 +1568,7 @@ Kết quả tham chiếu:
 | Hold WNS (ns) | 0.340383 | 0.301747 |
 | Setup TNS (ns) | 0 | 0 |
 | Hold TNS (ns) | 0 | 0 |
-| Fmax (MHz) | 352.34 | 331.60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 |
 
 WNS biểu thị độ dư thời gian nhỏ nhất trong phạm vi phân tích.
 
@@ -1570,7 +1576,7 @@ TNS biểu thị tổng độ dư thời gian âm của các đường vi phạm
 
 Setup và hold WNS không âm, TNS bằng 0 cho thấy các ràng buộc tương ứng được đáp ứng trong điều kiện khảo sát.
 
-Fmax là giá trị ước lượng từ STA, không phải tần số đo trên chip thực tế.
+Fmax trong bảng trên là giới hạn thanh ghi – thanh ghi từ STA, không phải tần số đo trên chip thực tế hoặc giới hạn của toàn bộ IP có xét I/O.
 
 ### 26.17. Đọc kết quả phân tích công suất
 

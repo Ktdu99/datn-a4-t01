@@ -1,5 +1,7 @@
 # So sánh kết quả triển khai vật lý FIFO A và FIFO B
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](../../docs/KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Thiết lập thực nghiệm
 
 - **Thiết kế:** FIFO đồng bộ, sâu 16 phần tử, mỗi phần tử rộng 8 bit.

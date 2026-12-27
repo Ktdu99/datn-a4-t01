@@ -1,5 +1,8 @@
 # KỊCH BẢN DEMO BẢO VỆ ĐỒ ÁN TỐT NGHIỆP
 
+> Các bảng tham chiếu và chương trình thực thi chính giữ nguyên định nghĩa chỉ tiêu: nhãn Fmax trong đầu ra cũ là Fmax thanh ghi – thanh ghi; công suất tham chiếu là chế độ đọc và ghi liên tục. Các thử nghiệm bổ sung được lưu riêng tại [tổng hợp kết quả cập nhật](../docs/KET_QUA_TONG_HOP.md).
+
+
 ## 1. Thông tin chung
 
 **Đề tài:** Thiết kế và đánh giá IP số từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
@@ -285,7 +288,7 @@ Lệnh tương ứng:
 |---|---:|---:|---:|
 | Synthesis cells | 600 | 573 | 4,50% |
 | Mapped area (µm²) | 7130,5888 | 6904,1216 | 3,18% |
-| Fmax (MHz) | 352,34 | 331,60 | 5,89% |
+| Fmax thanh ghi – thanh ghi (MHz) | 352,34 | 331,60 | 5,89% |
 | Total power (mW) | 0,7157553 | 0,7122506 | 0,49% |
 
 Thông báo kết thúc:
@@ -304,9 +307,7 @@ Công suất ước lượng của B thấp hơn khoảng 0,49%
 trong điều kiện tải streaming 10.000 chu kỳ ở
 50 MHz, góc TT, nhiệt độ 25°C và điện áp 1,80 V.
 
-Tuy nhiên, Fmax theo STA của B thấp hơn A khoảng
-5,89%. Cả hai vẫn đáp ứng yêu cầu thời gian tại
-tần số mục tiêu 50 MHz.
+Fmax thanh ghi – thanh ghi của B thấp hơn A 5,89% ở cấu hình tham chiếu. Khi xét I/O cố định 4 ns, A/B đạt 151,08/151,85 MHz; với I/O bằng 20% chu kỳ, đạt 305,44/309,41 MHz. Cả hai đáp ứng setup/hold tại 50 MHz trong chín tổ hợp PVT–RC. Khảo sát A07 chưa xác lập ưu thế rõ về công suất và tần số tổng thể.
 
 ### Phương án dự phòng
 
@@ -336,10 +337,10 @@ Chọn mục 0 để thoát chương trình.
 
 ## 10. Giới hạn của phần trình diễn
 
-- T17 là kiểm chứng dựa trên mô phỏng.
+- T17 là kiểm chứng dựa trên mô phỏng; B01 bổ sung kiểm chứng hình thức ở 16 × 8 bit.
 - PPA được đánh giá trên cấu hình 16 × 8 bit.
 - Công suất là kết quả ước lượng theo tải thử.
-- Fmax là kết quả phân tích thời gian tĩnh.
+- Fmax trong đầu ra demo gốc là giới hạn thanh ghi – thanh ghi; A05 đánh giá thêm các đường qua I/O.
 - Mỗi kiến trúc còn 6 vi phạm fanout mạng clock.
 - Demo sử dụng GDSII đã triển khai trước đó.
 - Trình diễn không bao gồm chạy lại toàn bộ OpenLane.

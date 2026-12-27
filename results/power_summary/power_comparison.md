@@ -1,5 +1,7 @@
 # So sánh công suất FIFO A và FIFO B
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](../../docs/KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Thiết lập thực nghiệm
 
 - **Công nghệ:** Sky130 HD.
@@ -35,4 +37,4 @@ FIFO B có công suất nội bộ thấp hơn, trong khi công suất chuyển 
 - VCD từ mô phỏng với độ trễ bằng 0 có thể bỏ sót các xung chuyển mạch ngắn do chênh lệch độ trễ lan truyền.
 - Số chân được gán dữ liệu hoạt động là số đếm. Để tính tỷ lệ bao phủ, cần xác định tổng số chân thuộc phạm vi đánh giá.
 - Phép so sánh sử dụng một tải công việc và một điều kiện công nghệ, điện áp, nhiệt độ (PVT).
-- Cần đánh giá thêm các tải công việc khác trước khi đưa ra kết luận chung về hiệu quả sử dụng công suất.
+- A09 đã đánh giá bổ sung tải nạp đầy–xả cạn và nghỉ; A07 khảo sát biến thiên công suất. Xem [A09](../power_analysis/gvhd_a09/README.md) và [A10](../power_analysis/gvhd_a10/README.md). Chưa xác lập ưu thế công suất chung.

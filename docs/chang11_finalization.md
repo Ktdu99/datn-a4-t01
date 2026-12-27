@@ -1,5 +1,7 @@
 # Chặng 11 – Tổng kết kỹ thuật, demo và khả năng tái lập
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Mục tiêu
 
 Chặng 11 tổng hợp và kiểm tra các sản phẩm kỹ thuật cuối cùng của đồ án:
@@ -111,7 +113,7 @@ Chỉ số này không được đồng nhất với minimum clock period hoặc
 | Hold WNS | +0.340383 ns | +0.301747 ns |
 | Hold TNS | 0 ns | 0 ns |
 | Minimum clock period | 2.84 ns | 3.02 ns |
-| Fmax | 352.34 MHz | 331.60 MHz |
+| Fmax thanh ghi – thanh ghi | 352.34 MHz | 331.60 MHz |
 
 Cả hai kiến trúc đáp ứng yêu cầu setup và hold tại clock mục tiêu 50 MHz.
 
@@ -144,7 +146,7 @@ Zero-delay VCD không phản ánh đầy đủ glitch switching. Đây không ph
 |---|---:|---:|---:|
 | Mapped area | 7130.5888 µm² | 6904.1216 µm² | 3.18% |
 | Estimated total power | 0.7157553 mW | 0.7122506 mW | 0.49% |
-| Fmax | 352.34 MHz | 331.60 MHz | 5.89% |
+| Fmax thanh ghi – thanh ghi | 352.34 MHz | 331.60 MHz | 5.89% |
 
 Mức giảm được tính theo công thức:
 
@@ -152,9 +154,7 @@ Reduction (%) = (A - B) / A × 100
 
 Giá trị dương nghĩa là FIFO B có giá trị chỉ tiêu thấp hơn FIFO A.
 
-FIFO B có lợi thế về mapped area và công suất ước lượng trong workload đã khảo sát.
-
-FIFO A có lợi thế về Fmax được báo cáo.
+FIFO B có lợi thế về diện tích cell sau tổng hợp; công suất streaming gần tương đương. Fmax thanh ghi – thanh ghi ở A cao hơn trong cấu hình tham chiếu, nhưng các giới hạn có xét I/O đảo thứ tự. Khảo sát A07 chưa xác lập ưu thế tổng thể về hiệu năng hoặc công suất.
 
 Không có kiến trúc vượt trội tuyệt đối trên tất cả các chỉ tiêu PPA.
 
@@ -191,7 +191,7 @@ Repository cung cấp chương trình điều phối và các script để:
 9. Phân tích công suất.
 10. Đối chiếu kết quả tái lập với kết quả tham chiếu.
 
-Lần kiểm nghiệm clean clone trước đợt dọn dẹp repository đã đối chiếu thành công 22/22 chỉ tiêu tham chiếu.
+A11 xác minh bốn lần kiểm nghiệm trên cùng hệ thống máy tính, mỗi lần đạt 22/22 chỉ tiêu, tổng cộng 88/88 lượt đối chiếu. Lần cuối dùng bản clone sạch tại commit 7c6c9fd.
 
 Việc kiểm nghiệm này được thực hiện trên máy phát triển với môi trường EDA đã chuẩn bị. Khả năng tái lập trên máy vật lý độc lập cần được kiểm nghiệm riêng.
 

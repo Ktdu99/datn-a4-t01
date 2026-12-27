@@ -1,5 +1,8 @@
 # HƯỚNG DẪN SỬ DỤNG CHƯƠNG TRÌNH DEMO FIFO IP
 
+> Các bảng tham chiếu và chương trình thực thi chính giữ nguyên định nghĩa chỉ tiêu: nhãn Fmax trong đầu ra cũ là Fmax thanh ghi – thanh ghi; công suất tham chiếu là chế độ đọc và ghi liên tục. Các thử nghiệm bổ sung được lưu riêng tại [tổng hợp kết quả cập nhật](../docs/KET_QUA_TONG_HOP.md).
+
+
 ## 1. Thông tin đề tài
 
 **Tên đề tài:** Thiết kế và đánh giá IP số từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
@@ -177,6 +180,8 @@ https://github.com/Ktdu99/datn-a4-t01.git
 cd ~/datn-a4-t01
 ```
 
+Đối với phiên bản hồ sơ nộp A04, thay đối số `feature/fifo-ip` của lệnh clone bằng tên tag ghi trong báo cáo. Sau khi tải, đối chiếu `git rev-parse HEAD` với mã commit chính thức. Ở tag, Git có thể ở trạng thái detached HEAD (tên nhánh trống); đây là trạng thái bình thường. Nhánh phát triển không thay thế phiên bản hồ sơ đã cố định.
+
 Nếu đã tải repository trước đó, không cần clone lại. Chuyển đến thư mục repository hiện có.
 
 Kiểm tra:
@@ -191,7 +196,7 @@ git status --short
 Kết quả kỳ vọng:
 
 - Đang đứng tại thư mục gốc đồ án.
-- Nhánh sử dụng là feature/fifo-ip.
+- Nhánh phát triển là feature/fifo-ip; khi dùng tag nộp hồ sơ, kiểm tra commit tương ứng.
 - Terminal hiển thị mã commit hiện tại.
 - Repository mới tải không có thay đổi ngoài dự kiến.
 
@@ -995,7 +1000,7 @@ results/power_summary/B_power.txt
 1. Đọc diện tích cell của A và B.
 2. Đọc công suất tổng của A và B.
 3. Chuyển đơn vị công suất từ W sang mW.
-4. Đọc Fmax từ báo cáo STA.
+4. Đọc Fmax thanh ghi – thanh ghi từ báo cáo STA.
 5. Đọc số lượng cell và các chỉ tiêu vật lý.
 6. Tính mức giảm của B so với A.
 7. Hiển thị bảng kết quả.
@@ -1008,7 +1013,7 @@ results/power_summary/B_power.txt
 |---|---:|---:|---:|
 | Synthesis cells | 600 | 573 | 4,50% |
 | Mapped area (µm²) | 7130,5888 | 6904,1216 | 3,18% |
-| Fmax (MHz) | 352,34 | 331,60 | 5,89% |
+| Fmax thanh ghi – thanh ghi (MHz) | 352,34 | 331,60 | 5,89% |
 | Total power (mW) | 0,7157553 | 0,7122506 | 0,49% |
 
 Thông báo kỳ vọng:
@@ -1035,10 +1040,10 @@ FIFO B có:
 
 - Số cell sau tổng hợp thấp hơn 4,50%.
 - Diện tích standard cell sau ánh xạ thấp hơn 3,18%.
-- Công suất ước lượng thấp hơn 0,49%.
-- Fmax thấp hơn 5,89%.
+- Công suất ước lượng thấp hơn 0,49% trong chế độ đọc và ghi liên tục.
+- Fmax thanh ghi – thanh ghi thấp hơn 5,89% ở cấu hình tham chiếu.
 
-Kiến trúc B thể hiện sự đánh đổi giữa diện tích, công suất và hiệu năng.
+Kiến trúc B có lợi thế diện tích cell; chưa xác lập ưu thế chung về công suất và giới hạn tần số khi xét biến thiên triển khai và I/O.
 
 Cả hai kiến trúc vẫn đáp ứng tần số mục tiêu 50 MHz theo kết quả STA tham chiếu.
 
@@ -1584,13 +1589,13 @@ Clock fanout kiểm tra giới hạn tải theo số kết nối trên mạng cl
 | Hold WNS (ns) | 0,340383 | 0,301747 |
 | Setup TNS (ns) | 0 | 0 |
 | Hold TNS (ns) | 0 | 0 |
-| Fmax theo STA (MHz) | 352,34 | 331,60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352,34 | 331,60 |
 
 ### 21.7. Giải thích kết quả
 
 Setup và hold đạt yêu cầu tại tần số mục tiêu 50 MHz trong điều kiện phân tích được báo cáo.
 
-Fmax là giá trị ước lượng dựa trên STA, không phải tần số đo trên chip thực tế.
+Fmax trong bảng tham chiếu là giới hạn thanh ghi – thanh ghi được phân tích bằng STA, không phải tần số đo trên chip thực tế.
 
 Cả hai thiết kế còn 6 vi phạm giới hạn fanout trên mạng clock.
 
@@ -1993,7 +1998,7 @@ Chương trình mở GDSII từ lần tái lập mới nhất.
 
 ### 30.8. Thời gian thực nghiệm tham chiếu
 
-Lần kiểm tra clean clone được ghi nhận hoàn thành quy trình trong 327 giây với 22/22 chỉ tiêu MATCH.
+Lần kiểm tra clean clone cuối ghi nhận hoàn thành trong 327 giây với 22/22 chỉ tiêu MATCH. Đây là lần thứ tư trên cùng máy phát triển; tổng cộng 88/88 lượt đối chiếu theo A11.
 
 Thời gian này không bao gồm toàn bộ quá trình cài đặt hệ điều hành, tải Docker image và tải PDK từ đầu.
 
@@ -2006,8 +2011,8 @@ Thời gian thực tế trên máy khác phụ thuộc cấu hình phần cứng
 - Các chức năng SAVED sử dụng dữ liệu đã lưu.
 - Các chức năng REPORT sử dụng báo cáo tham chiếu.
 - Kết quả PASS của chương trình demo không chứng minh đã tạo lại GDSII.
-- T17 là kiểm chứng dựa trên mô phỏng, không phải chứng minh hình thức.
-- Fmax được ước lượng từ STA.
+- T17 là kiểm chứng dựa trên mô phỏng; B01 bổ sung phép chứng minh hình thức ở cấu hình 16 × 8 bit.
+- Fmax trong đầu ra demo gốc là giới hạn thanh ghi – thanh ghi từ STA; xem A05 để đối chiếu khi xét I/O.
 - Công suất được ước lượng theo workload và điều kiện phân tích đã lựa chọn.
 - Mỗi kiến trúc còn 6 vi phạm giới hạn fanout trên mạng clock.
 - Thiết kế chưa được xác nhận sẵn sàng chế tạo.

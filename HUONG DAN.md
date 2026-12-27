@@ -1,5 +1,8 @@
 # HƯỚNG DẪN XEM VÀ KIỂM TRA ĐỒ ÁN FIFO
 
+> Các bảng tham chiếu và chương trình thực thi chính giữ nguyên định nghĩa chỉ tiêu: nhãn Fmax trong đầu ra cũ là Fmax thanh ghi – thanh ghi; công suất tham chiếu là chế độ đọc và ghi liên tục. Các thử nghiệm bổ sung được lưu riêng tại [tổng hợp kết quả cập nhật](docs/KET_QUA_TONG_HOP.md).
+
+
 ## 1. Giới thiệu
 
 Đề tài: Thiết kế và đánh giá IP số từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
@@ -217,13 +220,13 @@ File GDSII:
 |---|---:|---:|---:|
 | Mapped area (µm²) | 7130.5888 | 6904.1216 | 3.18% |
 | Estimated power (mW) | 0.7157553 | 0.7122506 | 0.49% |
-| Fmax (MHz) | 352.34 | 331.60 | 5.89% |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 | 5.89% |
 
 Giá trị giảm dương nghĩa là FIFO B có chỉ tiêu thấp hơn FIFO A.
 
-FIFO B có lợi thế về diện tích và công suất ước lượng.
+FIFO B có lợi thế diện tích cell sau tổng hợp. Công suất streaming gần tương đương. Fmax thanh ghi – thanh ghi cao hơn ở A tại cấu hình tham chiếu, nhưng thứ tự thay đổi khi xét I/O. Khảo sát A07 chưa cho thấy ưu thế tổng thể rõ ràng về tần số và công suất.
 
-FIFO A có lợi thế về Fmax.
+Xem [tổng hợp các kết quả A05–A11 và B01–B03](docs/KET_QUA_TONG_HOP.md).
 
 Điều kiện phân tích STA và power:
 TT, 25°C, 1.8 V, clock mục tiêu 50 MHz.
@@ -243,12 +246,12 @@ gate-level zero-delay VCD và nominal SPEF.
 
 ## 11. Giới hạn của kết quả
 
-- T17 là kiểm chứng bằng mô phỏng, không phải formal equivalence.
-- STA chưa đại diện cho multi-corner signoff.
+- T17 là kiểm chứng bằng mô phỏng; B01 đã bổ sung chứng minh hình thức tại cấu hình 16 × 8 bit.
+- Đã kiểm tra setup/hold trong chín tổ hợp PVT/RC tại 50 MHz; chưa xác nhận signoff đầy đủ.
 - Power là công suất ước lượng, không phải đo trên silicon.
 - Mỗi kiến trúc còn 6 vi phạm clock max-fanout.
 - Kết quả GDSII không đồng nghĩa với chip đã được chế tạo.
-- Clean clone trước đợt dọn dẹp đã đối chiếu 22/22 chỉ tiêu.
+- Bốn lần kiểm nghiệm trên cùng máy phát triển đạt 22/22 chỉ tiêu mỗi lần, tương ứng 88/88 lượt đối chiếu.
 - Chưa xác nhận tái lập trên một máy vật lý độc lập.
 
 ## 12. Kiểm tra phiên bản

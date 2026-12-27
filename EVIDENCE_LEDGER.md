@@ -1,3 +1,6 @@
+# DANH MỤC MINH CHỨNG
+
+> Các hàng dưới đây lưu lịch sử thực hiện theo các mốc commit tương ứng, không phải kết luận cuối cùng. Xem [bản tổng hợp sau hiệu chỉnh](docs/KET_QUA_TONG_HOP.md) và [danh mục minh chứng cập nhật](docs/PROJECT_DATA_INDEX.md) cho A05–A11, B01–B03.
 
 
 | ID | Hình/Bảng | Nói lên điều gì | Dữ liệu thô (đường dẫn) | Script sinh ra | Git commit | Tuần / khoảng thời gian |

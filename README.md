@@ -398,6 +398,8 @@ https://github.com/Ktdu99/datn-a4-t01.git
 cd ~/datn-a4-t01
 ```
 
+Đối với phiên bản hồ sơ nộp A04, thay đối số `feature/fifo-ip` của lệnh clone bằng tên tag ghi trong báo cáo. Sau khi tải, đối chiếu `git rev-parse HEAD` với mã commit chính thức. Ở tag, Git có thể ở trạng thái detached HEAD (tên nhánh trống); đây là trạng thái bình thường. Nhánh phát triển không thay thế phiên bản hồ sơ đã cố định.
+
 Nếu đã tải repository, sử dụng thư mục hiện có thay vì clone trùng.
 
 Kiểm tra:
@@ -412,7 +414,7 @@ git status --short
 Kết quả kỳ vọng:
 
 - Đang đứng tại thư mục gốc đồ án.
-- Nhánh hiện tại là feature/fifo-ip.
+- Nhánh hiện tại là feature/fifo-ip nếu tải bản phát triển; nếu tải tag nộp hồ sơ, kiểm tra commit thay vì tên nhánh.
 - Terminal hiển thị mã commit.
 - Repository mới tải không có thay đổi ngoài dự kiến.
 
@@ -1040,6 +1042,8 @@ Báo cáo:
 
 T17 là kiểm chứng tương đương dựa trên mô phỏng, không phải formal equivalence verification.
 
+Kiểm chứng B01 bổ sung phát hiện 12/12 lỗi có chủ đích (24/24 lượt mô phỏng); phép chứng minh hình thức bằng Yosys đạt bước cơ sở và quy nạp ở cấu hình 16 × 8 bit. Hiệu chỉnh seed được xác minh bằng 12/12 cặp hồi quy và 12/12 cặp dạng sóng trùng khớp. Xem [minh chứng B01](results/verification_summary/gvhd_b01/README.md).
+
 ---
 
 ## 16. KẾT QUẢ THIẾT KẾ VẬT LÝ
@@ -1094,14 +1098,21 @@ Báo cáo:
 | Setup TNS (ns) | 0 | 0 |
 | Hold WNS (ns) | +0.3404 | +0.3017 |
 | Hold TNS (ns) | 0 | 0 |
-| Minimum clock period (ns) | 2.84 | 3.02 |
-| Fmax theo STA (MHz) | 352.34 | 331.60 |
+| Chu kỳ tối thiểu thanh ghi – thanh ghi (ns) | 2.84 | 3.02 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 |
+| Fmax có xét I/O cố định 4 ns (MHz) | 151.08 | 151.85 |
+| Fmax với I/O bằng 20% chu kỳ (MHz) | 305.44 | 309.41 |
 
 Cả hai kiến trúc đáp ứng yêu cầu setup và hold tại tần số mục tiêu 50 MHz trong điều kiện phân tích đã khảo sát.
 
-FIFO A có Fmax báo cáo cao hơn FIFO B.
+FIFO A có Fmax thanh ghi – thanh ghi cao hơn; khi xét thêm I/O, FIFO B nhỉnh hơn trong hai điều kiện ràng buộc đã khảo sát. Các giá trị Fmax là kết quả STA, không phải tần số đo trên chip thực tế.
 
-Fmax là kết quả ước lượng từ STA, không phải tần số đo trên chip thực tế.
+A06 xác định đường tới hạn của A thuộc logic cập nhật bộ đếm, còn của B thuộc mạng lựa chọn dữ liệu đọc. Không quy toàn bộ chênh lệch cho RTL.
+
+A08 xác nhận cả hai đáp ứng setup/hold tại 50 MHz trong chín tổ hợp PVT–RC. FIFO A còn ba vi phạm slew tại SS/RC Max; mỗi thiết kế còn sáu vi phạm fanout.
+
+- [A05/A06 – Fmax và đường tới hạn](results/sta_summary/gvhd_a05_a06/README.md).
+- [A08 – Phân tích đa góc PVT](results/sta_summary/gvhd_a08/README.md).
 
 Báo cáo:
 
@@ -1119,8 +1130,8 @@ Báo cáo:
 | PVT corner | TT |
 | Điện áp | 1.80 V |
 | Nhiệt độ | 25°C |
-| Workload | Streaming |
-| Số chu kỳ streaming | 10000 |
+| Chế độ hoạt động | Đọc–ghi liên tục, nạp đầy–xả cạn, nghỉ |
+| Số chu kỳ đo mỗi chế độ | 10000 |
 | Switching activity | Gate-level zero-delay VCD |
 | Ký sinh | Nominal SPEF |
 
@@ -1133,6 +1144,19 @@ Kết quả:
 | Total power (mW) | 0.7157553 | 0.7122506 |
 
 FIFO B có tổng công suất ước lượng thấp hơn khoảng 0.49% trong điều kiện phân tích đã sử dụng.
+
+Bảng trên là kết quả tham chiếu cho chế độ đọc và ghi liên tục. Kết quả A09 ở ba chế độ:
+
+| Chế độ hoạt động | FIFO A (mW) | FIFO B (mW) | B giảm (%) |
+|---|---:|---:|---:|
+| Đọc và ghi liên tục | 0.716 | 0.712 | 0.49 |
+| Nạp đầy – xả cạn | 0.613 | 0.596 | 2.83 |
+| Nghỉ | 0.573 | 0.561 | 2.03 |
+
+A10 phân loại công suất theo mạng clock, thanh ghi và logic còn lại. Chênh lệch tổng công suất phụ thuộc tải và kết quả triển khai, chưa xác lập ưu thế chung.
+
+- [A09 – Công suất nhiều chế độ tải](results/power_analysis/gvhd_a09/README.md).
+- [A10 – Công suất theo từng cell](results/power_analysis/gvhd_a10/README.md).
 
 Kết quả không đại diện cho mọi workload hoặc công suất đo trên silicon thực tế.
 
@@ -1148,8 +1172,8 @@ Báo cáo:
 |---|---:|---:|---:|
 | Synthesis cells | 600 | 573 | 4.50% |
 | Mapped area (µm²) | 7130.5888 | 6904.1216 | 3.18% |
-| Fmax (MHz) | 352.34 | 331.60 | 5.89% |
-| Total power (mW) | 0.7157553 | 0.7122506 | 0.49% |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 | 5.89% |
+| Tổng công suất streaming (mW) | 0.7157553 | 0.7122506 | 0.49% |
 
 Công thức:
 
@@ -1169,9 +1193,7 @@ Mức giảm 3.18% không phải mức giảm die area hoặc kích thước hì
 
 ### 19.2. Nhận xét về hiệu năng
 
-FIFO A có Fmax theo STA cao hơn FIFO B.
-
-Fmax của FIFO B thấp hơn khoảng 5.89%, nhưng cả hai vẫn đáp ứng tần số mục tiêu 50 MHz.
+Ở cấu hình tham chiếu, Fmax thanh ghi – thanh ghi của B thấp hơn A 5.89%, nhưng khi xét I/O, thứ tự thay đổi. Cả hai đáp ứng 50 MHz trong chín tổ hợp PVT–RC đã khảo sát. Các khoảng biến thiên tần số trong năm cấu hình triển khai chồng lấp nhau.
 
 ### 19.3. Nhận xét về công suất
 
@@ -1181,9 +1203,14 @@ FIFO B giảm khoảng 0.49% tổng công suất ước lượng so với FIFO A
 
 Không có kiến trúc vượt trội tuyệt đối trên mọi chỉ tiêu PPA.
 
-FIFO B có lợi thế về diện tích và tổng công suất ước lượng, trong khi FIFO A có lợi thế về Fmax theo STA.
+FIFO B phù hợp khi ưu tiên giảm diện tích cell sau tổng hợp tại cấu hình 16 × 8 bit và 50 MHz. Khảo sát A07 (năm cấu hình mỗi kiến trúc) cho thấy khoảng biến thiên công suất và tần số giới hạn chồng lấp, chưa có ưu thế rõ ràng cho hai chỉ tiêu này. B02 xác nhận lợi thế diện tích sau tổng hợp ở độ sâu 8, 16 và 32.
 
 Việc lựa chọn kiến trúc phụ thuộc vào mục tiêu tối ưu của ứng dụng.
+
+- [A07 – Khảo sát biến thiên PPA](results/ppa_analysis/gvhd_a07/README.md).
+- [B02 – Khảo sát diện tích theo độ sâu](results/ppa_analysis/gvhd_b02/README.md).
+- [B03 – Khảo sát mạng clock](results/physical_summary/gvhd_b03/README.md).
+- [Tổng hợp toàn bộ kết quả bổ sung](docs/KET_QUA_TONG_HOP.md).
 
 ### 19.5. Nguồn số liệu
 
@@ -1231,6 +1258,17 @@ Quy trình thực hiện đã tạo lại hai layout GDSII, phân tích STA, ph�
 | Thời gian chạy full | 327 giây |
 | Trạng thái Git sau full | CLEAN |
 | Kiểm nghiệm trên máy vật lý độc lập | Chưa xác nhận |
+
+Bảng trên trình bày lần kiểm nghiệm cuối. Minh chứng A11 lưu bốn lần kiểm nghiệm trên cùng hệ thống máy tính:
+
+| Lần | Commit | Thời gian (s) | Đối chiếu |
+|---|---|---:|---:|
+| 1 | da04036 | 463 | 22/22 |
+| 2 | da04036 | 351 | 22/22 |
+| 3 | da04036 | 292 | 22/22 |
+| 4 | 7c6c9fd | 327 | 22/22 |
+
+Tổng cộng 88/88 lượt đối chiếu. Xem [A11 – Nhật ký gốc bốn lần chạy](results/reproduction_summary/gvhd_a11/README.md).
 
 ### 20.3. Phạm vi xác nhận
 
@@ -1316,28 +1354,25 @@ Hướng dẫn xử lý chi tiết:
 
 ## 23. GIỚI HẠN CỦA ĐỒ ÁN
 
-- Kiểm chứng chức năng dựa trên directed tests và random regression.
-- T17 chưa phải chứng minh tương đương hình thức.
-- Kết quả PPA tập trung vào cấu hình FIFO 16 × 8 bit.
-- STA được đánh giá trong điều kiện phân tích đã lựa chọn, chưa phải signoff đa corner.
-- Mỗi kiến trúc còn 6 vi phạm giới hạn fanout trên mạng clock.
-- Công suất được ước lượng theo workload streaming.
-- Fmax là giá trị báo cáo từ STA.
-- GDSII và kết quả DRC/LVS không đồng nghĩa với việc thiết kế đã được chế tạo.
-- Chưa xác nhận thiết kế đạt signoff công nghiệp.
-- Kiểm nghiệm clean clone đã thực hiện trên máy phát triển.
-- Khả năng tái lập trên máy vật lý độc lập cần được kiểm nghiệm riêng.
+- Kiểm chứng hình thức B01 giới hạn ở cấu hình 16 × 8 bit; kiểm chứng lỗi có chủ đích giới hạn trong 12 lỗi đã chọn.
+- Kết quả triển khai vật lý và PPA tập trung vào 16 × 8 bit; các độ sâu 8 và 32 chỉ khảo sát ở tổng hợp logic, với độ rộng 8 bit.
+- Đã kiểm tra setup/hold tại 50 MHz trong chín tổ hợp PVT/RC; Fmax và công suất theo VCD khảo sát tại TT, 25 °C, 1.80 V. Chưa xác nhận signoff công nghiệp.
+- Mỗi kiến trúc còn sáu vi phạm fanout; FIFO A còn ba vi phạm slew tại SS với RC Max.
+- Công suất được ước lượng từ VCD mức cổng không trễ, SPEF sau định tuyến và ba chế độ tải. Chưa có phép đo trên chip.
+- A07 khảo sát năm cấu hình mỗi kiến trúc, giữ nguyên chiến lược tổng hợp AREA 0.
+- Bốn lần kiểm nghiệm tái lập được thực hiện trên cùng máy phát triển, chưa có máy vật lý độc lập.
+- GDSII và kết quả DRC/LVS bằng 0 không đồng nghĩa với việc thiết kế đã sẵn sàng chế tạo.
 
 ---
 
 ## 24. HƯỚNG PHÁT TRIỂN
 
-- Tối ưu mạng clock để xử lý max-fanout.
-- Mở rộng phân tích STA sang nhiều PVT corner.
-- Đánh giá công suất với nhiều workload.
-- Bổ sung formal verification.
-- Khảo sát PPA với nhiều cấu hình DATA_WIDTH và DEPTH.
-- Mở rộng kiểm nghiệm trên các máy tính độc lập.
+- Tối ưu cây clock để giảm vi phạm fanout và kiểm tra lại slew, điện dung tải, setup và hold.
+- Mở rộng khảo sát Fmax và công suất VCD đến nhiều góc PVT/RC và điều kiện clock.
+- Khảo sát thêm chế độ tải gián đoạn, các mức chiếm dụng và hoạt động clock.
+- Mở rộng kiểm chứng hình thức sang nhiều cấu hình tham số và thuộc tính thiết kế.
+- Triển khai vật lý các độ sâu/dữ liệu khác; khảo sát thêm các chiến lược tổng hợp.
+- Kiểm nghiệm tái lập trên máy tính vật lý độc lập.
 - Nghiên cứu khả năng tích hợp FIFO vào hệ thống số lớn hơn.
 
 ---
@@ -1404,7 +1439,9 @@ Hướng dẫn xử lý chi tiết:
 
 Hai kiến trúc đã được kiểm chứng chức năng, triển khai RTL đến GDSII và đánh giá các chỉ tiêu vật lý, thời gian và công suất.
 
-Kết quả tham chiếu cho thấy FIFO B giảm 3.18% mapped area và 0.49% tổng công suất ước lượng, trong khi FIFO A có Fmax theo STA cao hơn.
+FIFO B giảm 4.50% số cell và 3.18% diện tích cell sau tổng hợp tại cấu hình tham chiếu. Công suất streaming A/B gần tương đương (0.716/0.712 mW); giới hạn tần số phụ thuộc ràng buộc I/O và triển khai vật lý. Kết quả khảo sát A07 chưa xác lập ưu thế rõ ràng về công suất hoặc tần số. Bốn lần tái lập trên cùng máy đạt 88/88 lượt đối chiếu.
+
+Xem [tổng hợp kết quả bổ sung](docs/KET_QUA_TONG_HOP.md) và [tóm tắt, kết luận A13](docs/A13_ABSTRACT_CONCLUSION.md).
 
 Repository cung cấp các chương trình thực thi và hệ thống tài liệu hướng dẫn để người sử dụng có thể thực hiện lại toàn bộ quy trình trên máy tính độc lập.
 

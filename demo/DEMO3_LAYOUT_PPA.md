@@ -1,5 +1,7 @@
 # Demo 3 – Xem layout ASIC và so sánh PPA
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](../docs/KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Môi trường triển khai
 
 - **Thiết kế:** FIFO đồng bộ rộng 8 bit, sâu 16 phần tử.
@@ -39,7 +41,7 @@ Khi trình diễn, hãy chỉ ra cell cấp cao nhất, các lớp layout, các 
 | Tổng chiều dài dây (µm) | 18.677 | 18.170 |
 | Biên thời gian setup nhỏ nhất từ STA độc lập (ns) | +13,380897 | +13,414628 |
 | Biên thời gian hold nhỏ nhất từ STA độc lập (ns) | +0,340383 | +0,301747 |
-| Tần số tối đa được báo cáo, Fmax (MHz) | 352,34 | 331,60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352,34 | 331,60 |
 | Tổng công suất ước lượng (mW) | 0,715755 | 0,712251 |
 
 ## 4. Nhận xét
@@ -49,10 +51,10 @@ So với FIFO A, FIFO B:
 - Sử dụng ít hơn **27 cell chuẩn** sau tổng hợp.
 - Giảm khoảng **3,18%** diện tích cell sau tổng hợp.
 - Giảm khoảng **3,50%** diện tích vùng lõi.
-- Có Fmax được báo cáo thấp hơn khoảng **5,89%**.
+- Có Fmax thanh ghi – thanh ghi thấp hơn khoảng **5,89%** ở cấu hình tham chiếu.
 - Có tổng công suất ước lượng thấp hơn khoảng **0,49%** trong tải công việc đã thử.
 
-**FIFO B có lợi thế về diện tích, còn FIFO A có Fmax được báo cáo cao hơn.** Việc chọn kiến trúc phụ thuộc vào chỉ số mà thiết kế ưu tiên.
+**FIFO B có lợi thế về diện tích cell sau tổng hợp.** Fmax thanh ghi – thanh ghi cao hơn ở A tại cấu hình tham chiếu, nhưng khi xét I/O, thứ tự thay đổi. Các khoảng biến thiên A07 còn chồng lấp về công suất và giới hạn tần số.
 
 Đường tín hiệu xuất hiện đầu tiên trong báo cáo timing có thể khác đường quyết định chu kỳ clock tối thiểu. Khi trình bày WNS và TNS, cần ghi rõ số liệu được lấy từ **báo cáo triển khai vật lý** hay **báo cáo STA độc lập**.
 
@@ -64,7 +66,7 @@ Báo cáo triển khai vật lý ghi nhận **DRC, LVS và kiểm tra antenna đ
 
 > Hai FIFO có cùng chức năng, nhưng cách xác định trạng thái đầy và rỗng tạo ra hai mạng logic khác nhau. Kết quả tổng hợp cho thấy FIFO B dùng ít cell hơn và có tổng diện tích cell nhỏ hơn.
 >
-> Fmax còn phụ thuộc vào logic trên đường tín hiệu giới hạn thời gian và đặc tính các cell trên đường đó. Trong điều kiện STA đã đánh giá, FIFO A có Fmax được báo cáo cao hơn. Để xác định một cell hoặc một đường logic cụ thể đóng góp bao nhiêu vào chênh lệch này, cần phân tích đầy đủ đường quyết định timing.
+> A06 xác định đường tới hạn thanh ghi – thanh ghi của A thuộc logic cập nhật bộ đếm, còn của B thuộc mạng lựa chọn dữ liệu đọc. Chênh lệch Fmax còn phụ thuộc đặt cell, bộ đệm, ký sinh và ràng buộc I/O; không thể quy hoàn toàn cho lựa chọn kiến trúc RTL.
 
 ## 6. Nguồn bằng chứng
 

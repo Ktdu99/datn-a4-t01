@@ -1,4 +1,6 @@
 
+
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](../../docs/KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
 # BÁO CÁO TỔNG HỢP KIỂM THỬ CHỨC NĂNG FIFO A/B
 
 ## 1. Thông tin chung
@@ -159,13 +161,10 @@ cần thiết, không đưa VCD và VVP vào Git.
   DATA_WIDTH=8 và DEPTH=16.
 - Regression sử dụng 6 seed, chưa kiểm tra
   toàn bộ các chuỗi trạng thái có thể xảy ra.
-- Đã thực hiện kiểm thử chức năng nhưng chưa
-  khẳng định đạt Code Coverage hoặc Formal Verification.
+- Báo cáo hồi quy gốc này không chứng minh Code Coverage hay formal equivalence. B01 sau đó bổ sung phép chứng minh hình thức tại cấu hình 16 × 8 bit.
 - Testbench chưa yêu cầu số lượng tối thiểu
   cho từng loại sự kiện được theo dõi.
-- Giá trị Random seed hiển thị trong log có thể
-  khác seed đầu vào do cách sử dụng $urandom(seed).
-  Seed đầu vào được ghi trong manifest.json.
+- Nhật ký gốc có thể hiển thị seed đã bị $urandom(seed) thay đổi; seed đầu vào được lưu trong manifest.json. B01 đã sửa cách lưu/hiển thị seed và xác nhận 12/12 cặp mô phỏng, 12/12 cặp dạng sóng trùng khớp.
 - Kết quả PASS của mô phỏng chức năng không
   thay thế việc kiểm tra timing và physical sign-off.
 

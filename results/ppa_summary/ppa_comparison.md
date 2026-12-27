@@ -1,5 +1,7 @@
 # BÁO CÁO SO SÁNH PPA HAI KIẾN TRÚC FIFO A/B
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](../../docs/KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Mục tiêu
 
 So sánh hai kiến trúc Synchronous FIFO 16x8:
@@ -87,7 +89,7 @@ DEF sau Routing, SDC và SPEF nominal.
 | Hold worst slack (ns) | +0.340383 | +0.301747 |
 | Hold TNS (ns) | 0.0 | 0.0 |
 | Minimum clock period báo cáo (ns) | 2.84 | 3.02 |
-| Fmax OpenSTA báo cáo (MHz) | 352.34 | 331.60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 |
 | Setup tại 50 MHz | MET | MET |
 | Hold tại 50 MHz | MET | MET |
 
@@ -100,8 +102,7 @@ FIFO B có Setup worst slack lớn hơn khoảng
 0.033731 ns. FIFO A có Hold worst slack
 lớn hơn khoảng 0.038636 ns.
 
-Theo `report_clock_min_period`, FIFO A có
-Fmax được báo cáo cao hơn FIFO B khoảng 6.26%.
+Theo `report_clock_min_period` không xét I/O, Fmax thanh ghi – thanh ghi của B thấp hơn A khoảng 5.89% (mốc A).
 
 Kết quả Fmax là ước lượng STA trong điều kiện
 đang xét, không phải tần số đo trên silicon.
@@ -110,8 +111,7 @@ Cả hai kiến trúc không xuất hiện cảnh báo
 từ `check_setup -verbose`. Tuy nhiên, điều này
 chưa chứng minh đầy đủ độ bao phủ timing.
 
-Chưa thực hiện phân tích đa corner và chưa
-đạt mức xác nhận sign-off STA hoàn chỉnh.
+A08 đã bổ sung kiểm tra setup/hold ở chín tổ hợp PVT/RC tại 50 MHz; chưa đạt mức xác nhận signoff hoàn chỉnh.
 
 ## 5. So sánh công suất (Power)
 
@@ -203,8 +203,8 @@ FIFO B có Setup worst slack nhỉnh hơn,
 trong khi FIFO A có Hold worst slack lớn hơn.
 
 Theo kết quả `report_clock_min_period`,
-FIFO A có Fmax STA được báo cáo cao hơn
-FIFO B (352.34 MHz so với 331.60 MHz).
+FIFO A có Fmax thanh ghi – thanh ghi cao hơn
+FIFO B (352.34 MHz so với 331.60 MHz). Khi xét I/O, thứ tự thay đổi theo A05.
 
 Kết luận này chỉ áp dụng cho corner TT,
 25°C, 1.8 V và SPEF nominal.
@@ -214,8 +214,7 @@ Về công suất:
 Kiến trúc B có tổng công suất ước tính thấp hơn
 khoảng 0.49% với workload Streaming.
 
-Mức chênh lệch nhỏ, cần thêm workload để
-đánh giá khả năng tiết kiệm công suất tổng quát.
+Mức chênh lệch nhỏ. A09 đã bổ sung nạp đầy–xả cạn và nghỉ; A07 cho thấy các khoảng biến thiên công suất chồng lấp, chưa xác lập ưu thế tổng quát.
 
 Về chức năng:
 
@@ -236,8 +235,7 @@ Cả hai kiến trúc đều vượt qua kiểm thử chức năng,
 DRC, LVS và đáp ứng Setup/Hold tại clock 50 MHz
 trong điều kiện STA đã phân tích.
 
-FIFO A có Fmax được OpenSTA báo cáo cao hơn
-FIFO B trong corner TT với SPEF nominal.
+FIFO A có Fmax thanh ghi – thanh ghi cao hơn FIFO B tại TT với SPEF danh định. Kết quả có xét I/O và khảo sát A07 không cho thấy ưu thế tần số chung của một kiến trúc.
 
 Chưa có đủ bằng chứng để kết luận kiến trúc nào
 luôn đạt tần số tối đa cao hơn hoặc luôn tiêu thụ

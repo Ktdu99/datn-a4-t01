@@ -1,5 +1,7 @@
 # Chặng 10 – So sánh PPA giữa hai kiến trúc FIFO A và B
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Mục tiêu
 
 Chặng này so sánh hai vi kiến trúc synchronous FIFO sau khi hoàn thành

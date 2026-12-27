@@ -1,5 +1,7 @@
 # BÁO CÁO PHÂN TÍCH STA SAU ROUTING – FIFO A/B
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](../../docs/KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Mục tiêu
 
 Báo cáo trình bày kết quả phân tích thời gian tĩnh (Static Timing Analysis – STA) sau Routing cho hai kiến trúc FIFO đồng bộ 16×8:
@@ -54,7 +56,7 @@ Việc không xuất hiện cảnh báo không được xem là bằng chứng t
 | Hold worst slack | +0,340383 ns | +0,301747 ns |
 | Hold TNS | 0 ns | 0 ns |
 | Clock minimum period được báo cáo | 2,84 ns | 3,02 ns |
-| Fmax được báo cáo | 352,34 MHz | 331,60 MHz |
+| Fmax thanh ghi – thanh ghi | 352,34 MHz | 331,60 MHz |
 | Kết quả Setup tại 50 MHz | MET | MET |
 | Kết quả Hold tại 50 MHz | MET | MET |
 
@@ -105,7 +107,7 @@ OpenSTA báo cáo:
 - FIFO A: minimum clock period **2,84 ns**, tương ứng Fmax **352,34 MHz**.
 - FIFO B: minimum clock period **3,02 ns**, tương ứng Fmax **331,60 MHz**.
 
-Theo kết quả `report_clock_min_period`, FIFO A có Fmax được báo cáo cao hơn FIFO B khoảng **6,26%**.
+Theo kết quả `report_clock_min_period` không xét I/O, Fmax thanh ghi – thanh ghi của B thấp hơn A 5,89% (lấy A làm mốc). A05 đã bổ sung Fmax có xét I/O cố định 4 ns là 151,08/151,85 MHz và I/O bằng 20% chu kỳ là 305,44/309,41 MHz (A/B). Xem [A05/A06](gvhd_a05_a06/README.md).
 
 Cần phân biệt Fmax do STA ước lượng với tần số hoạt động được đo trên chip thực tế. Các kết quả trên chỉ có ý nghĩa trong mô hình và điều kiện phân tích đang xét.
 
@@ -115,7 +117,7 @@ Ngoài ra, worst Setup slack tổng thể và minimum clock period không nhất
 
 - Chỉ phân tích tại corner TT, 25°C và 1,8 V.
 - Sử dụng SPEF nominal từ kết quả Routing.
-- Chưa thực hiện phân tích đa corner cho các trường hợp nhanh/chậm khác nhau.
+- Báo cáo tham chiếu này dùng TT; [A08](gvhd_a08/README.md) đã bổ sung kiểm tra setup/hold ở chín tổ hợp PVT/RC tại 50 MHz.
 - Chưa chứng minh đầy đủ độ bao phủ của mọi đường timing chưa được ràng buộc.
 - Kết quả Fmax là kết quả phân tích tĩnh, không phải phép đo trên silicon.
 - Báo cáo không thay thế cho quy trình sign-off STA hoàn chỉnh.
@@ -124,6 +126,6 @@ Ngoài ra, worst Setup slack tổng thể và minimum clock period không nhất
 
 Phân tích STA sau Routing cho thấy cả FIFO A và FIFO B đều đáp ứng ràng buộc clock 50 MHz trong điều kiện TT, 25°C, 1,8 V và SPEF nominal.
 
-FIFO B có Setup worst slack nhỉnh hơn FIFO A, trong khi FIFO A có Hold worst slack lớn hơn và Fmax được OpenSTA báo cáo cao hơn.
+FIFO B có setup worst slack nhỉnh hơn FIFO A, trong khi FIFO A có hold worst slack lớn hơn và Fmax thanh ghi – thanh ghi cao hơn trong cấu hình tham chiếu.
 
-Kết quả STA bổ sung bằng chứng định lượng cho việc so sánh hai kiến trúc FIFO, đồng thời cho thấy cần tiếp tục phân tích đa corner nếu muốn đưa ra kết luận về khả năng đáp ứng timing trong toàn bộ điều kiện vận hành.
+A08 xác nhận cả hai đạt setup/hold trong chín tổ hợp khảo sát tại 50 MHz, nhưng còn vi phạm fanout và ba vi phạm slew ở A tại SS/RC Max. Các kết quả không phải xác nhận signoff đầy đủ.

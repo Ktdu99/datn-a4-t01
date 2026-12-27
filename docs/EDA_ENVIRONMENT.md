@@ -249,6 +249,8 @@ git clone --branch feature/fifo-ip --single-branch \
 https://github.com/Ktdu99/datn-a4-t01.git
 ```
 
+Đối với phiên bản hồ sơ nộp A04, thay đối số `feature/fifo-ip` của lệnh clone bằng tên tag ghi trong báo cáo. Sau khi tải, đối chiếu `git rev-parse HEAD` với mã commit chính thức. Ở tag, Git có thể ở trạng thái detached HEAD (tên nhánh trống); đây là trạng thái bình thường. Nhánh phát triển không thay thế phiên bản hồ sơ đã cố định.
+
 Lệnh trên tải toàn bộ các file đã được quản lý trong nhánh feature/fifo-ip.
 
 Nếu repository yêu cầu xác thực, người thực hiện cần được cấp quyền truy cập.
@@ -1488,6 +1490,8 @@ Quy trình sử dụng môi trường OpenLane, Docker image và PDK đã đư�
 Các kết quả tham chiếu đã được kiểm nghiệm trên môi trường Ubuntu/WSL của tác giả.
 
 Việc tải mới toàn bộ công cụ và tái lập trên một máy tính vật lý độc lập cần được xác nhận bằng nhật ký thực nghiệm của chính máy đó.
+
+A11 lưu bốn lần kiểm nghiệm trên cùng máy phát triển (88/88 lượt đối chiếu). Xem [hồ sơ các lần chạy](../results/reproduction_summary/gvhd_a11/README.md) và [tổng hợp kết quả](KET_QUA_TONG_HOP.md).
 
 Khác biệt về phiên bản Ubuntu, công cụ mô phỏng, tài nguyên hệ thống hoặc khả năng truy cập các kho tải phần mềm có thể ảnh hưởng đến quá trình cài đặt.
 

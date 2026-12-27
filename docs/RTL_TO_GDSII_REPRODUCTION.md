@@ -1,5 +1,8 @@
 # HƯỚNG DẪN THỰC HÀNH TÁI LẬP FIFO IP TỪ RTL ĐẾN GDSII
 
+> Các bảng tham chiếu và chương trình thực thi chính giữ nguyên định nghĩa chỉ tiêu: nhãn Fmax trong đầu ra cũ là Fmax thanh ghi – thanh ghi; công suất tham chiếu là chế độ đọc và ghi liên tục. Các thử nghiệm bổ sung được lưu riêng tại [tổng hợp kết quả cập nhật](KET_QUA_TONG_HOP.md).
+
+
 ## 1. Thông tin đề tài
 
 **Tên đề tài:** Thiết kế và đánh giá IP số từ RTL đến GDSII bằng quy trình EDA mã nguồn mở.
@@ -154,6 +157,8 @@ git clone --branch feature/fifo-ip --single-branch \
 https://github.com/Ktdu99/datn-a4-t01.git
 ```
 
+Đối với phiên bản hồ sơ nộp A04, thay đối số `feature/fifo-ip` của lệnh clone bằng tên tag ghi trong báo cáo. Sau khi tải, đối chiếu `git rev-parse HEAD` với mã commit chính thức. Ở tag, Git có thể ở trạng thái detached HEAD (tên nhánh trống); đây là trạng thái bình thường. Nhánh phát triển không thay thế phiên bản hồ sơ đã cố định.
+
 Nếu đã tải repository trong quá trình cài đặt môi trường, bỏ qua bước clone.
 
 Truy cập thư mục đồ án:
@@ -175,7 +180,7 @@ git log -1 --oneline
 git status --short
 ```
 
-Kết quả tên nhánh:
+Kết quả tên nhánh khi tải bản phát triển (khi tải tag, tên nhánh có thể trống):
 
 ```text
 feature/fifo-ip
@@ -1670,7 +1675,7 @@ grep -H -E \
 | Hold WNS (ns) | 0.340383 | 0.301747 |
 | Setup TNS (ns) | 0 | 0 |
 | Hold TNS (ns) | 0 | 0 |
-| Fmax (MHz) | 352.34 | 331.60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 |
 
 ### 31.8. Giải thích
 
@@ -1680,7 +1685,7 @@ TNS thể hiện tổng độ dư thời gian âm của các đường vi phạm
 
 Setup WNS và Hold WNS không âm, đồng thời TNS bằng 0, cho thấy hai thiết kế đáp ứng các kiểm tra setup và hold đã thực hiện tại 50 MHz.
 
-Fmax là giá trị ước lượng theo STA, không phải tần số đo trực tiếp trên chip.
+Fmax của báo cáo tham chiếu là giới hạn thanh ghi – thanh ghi do lệnh report_clock_min_period không xét đường qua I/O. Đây không phải tần số đo trực tiếp trên chip.
 
 ### 31.9. Tính Fmax
 
@@ -1987,7 +1992,7 @@ Chỉ thực hiện sau khi chương trình hoàn thành bước đối chiếu 
 |---|---:|---:|---:|
 | Synthesis cells | 600 | 573 | 4.50% |
 | Mapped area (µm²) | 7130.5888 | 6904.1216 | 3.18% |
-| Fmax (MHz) | 352.34 | 331.60 | 5.89% |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 | 5.89% |
 | Total power (mW) | 0.7157553 | 0.7122506 | 0.49% |
 
 ### 35.5. Công thức so sánh
@@ -2002,11 +2007,7 @@ Giá trị dương thể hiện metric của FIFO B thấp hơn FIFO A.
 
 FIFO B có số lượng cell và mapped area thấp hơn FIFO A.
 
-FIFO B có công suất ước lượng thấp hơn trong workload khảo sát.
-
-FIFO B đồng thời có Fmax thấp hơn FIFO A.
-
-Đây là sự đánh đổi giữa diện tích, công suất và hiệu năng.
+FIFO B có công suất streaming gần tương đương FIFO A. Fmax thanh ghi – thanh ghi của B thấp hơn A tại cấu hình tham chiếu; khi xét I/O thì thứ tự thay đổi. Khảo sát A07 cho thấy các khoảng công suất và tần số giới hạn có phần chồng lấp.
 
 Không kết luận FIFO B tốt hơn FIFO A về mọi mặt.
 
@@ -2052,7 +2053,7 @@ cat "$FULL_ROOT/reproduction_summary/reproduction_validation.log"
 |---|---:|---:|
 | Cells | 600 | 573 |
 | Area | 7130.5888 | 6904.1216 |
-| Fmax | 352.34 | 331.60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352.34 | 331.60 |
 | Power | 0.7157553 | 0.7122506 |
 | Setup WNS | 13.380897 | 13.414628 |
 | Hold WNS | 0.340383 | 0.301747 |
@@ -2394,9 +2395,11 @@ Hai kiến trúc còn 6 vi phạm clock fanout mỗi thiết kế.
 
 Công suất là giá trị ước lượng trong điều kiện workload đã khảo sát.
 
-Fmax là kết quả phân tích STA.
+Fmax trong bộ chỉ tiêu tham chiếu là giới hạn thanh ghi – thanh ghi. Đã bổ sung phân tích I/O và chín tổ hợp PVT/RC trong các hồ sơ A05–A08.
 
-T17 là kiểm chứng tương đương bằng mô phỏng.
+T17 là kiểm chứng tương đương bằng mô phỏng; B01 bổ sung phép chứng minh hình thức bằng Yosys tại cấu hình 16 × 8 bit.
+
+Bốn lần kiểm nghiệm A11 đều thực hiện trên cùng một máy tính, đạt 88/88 lượt đối chiếu; không đồng nghĩa với việc mỗi lần chạy chương trình chính lặp lại mọi thực nghiệm bổ sung.
 
 Các kết quả hiện có không xác nhận thiết kế đã sẵn sàng chế tạo.
 

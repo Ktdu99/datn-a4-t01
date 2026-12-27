@@ -1,5 +1,7 @@
 # FIFO A/B – Bằng chứng về cell và kết quả phân tích thời gian
 
+> Phạm vi: tài liệu này trình bày kết quả tham chiếu hoặc công đoạn đã thực hiện trước các khảo sát bổ sung. Xem [tổng hợp kết quả cập nhật](../../docs/KET_QUA_TONG_HOP.md) để sử dụng kết luận hiện hành. Các số liệu và nhật ký gốc được bảo toàn.
+
 ## 1. Phạm vi phân tích
 
 - **Cấu hình:** `DATA_WIDTH=8`, `DEPTH=16`.
@@ -65,11 +67,11 @@ Cộng các chênh lệch có dấu trong cột **B − A** được **−27 cel
 | Chỉ số | FIFO A | FIFO B |
 |---|---:|---:|
 | Chu kỳ clock tối thiểu được báo cáo (ns) | 2,84 | 3,02 |
-| Tần số tối đa được báo cáo, Fmax (MHz) | 352,34 | 331,60 |
+| Fmax thanh ghi – thanh ghi (MHz) | 352,34 | 331,60 |
 | Biên thời gian setup nhỏ nhất (ns) | 13,380897 | 13,414628 |
 | Biên thời gian hold nhỏ nhất (ns) | 0,340383 | 0,301747 |
 
-Fmax được báo cáo của FIFO B thấp hơn FIFO A **5,89%**, tính theo FIFO A làm mốc.
+Fmax thanh ghi – thanh ghi của FIFO B thấp hơn FIFO A **5,89%**, tính theo FIFO A làm mốc.
 
 ## 5. Đường tín hiệu trễ cực đại được liệt kê đầu tiên
 
@@ -78,7 +80,7 @@ Fmax được báo cáo của FIFO B thấp hơn FIFO A **5,89%**, tính theo FI
 - **FIFO B – Điểm bắt đầu:** `_984_`, flip-flop kích theo cạnh lên của `clk`.
 - **FIFO B – Điểm kết thúc:** `full`, cổng đầu ra được phân tích theo `clk`.
 
-Đây là các đường tín hiệu trễ cực đại được liệt kê đầu tiên trong kết quả STA đã lưu. Cần thêm bằng chứng để xác định đường tín hiệu nào chi phối chu kỳ clock tối thiểu.
+Đây là các đường tín hiệu liệt kê đầu tiên trong STA gốc, không phải đường quyết định giới hạn thanh ghi – thanh ghi. A06 xác định A: data_count[3] → data_count[4]; B: read_pointer[0] → thanh ghi rd_data[6]. Xem [minh chứng A05/A06](../sta_summary/gvhd_a05_a06/README.md).
 
 ## 6. Diễn giải và giới hạn
 

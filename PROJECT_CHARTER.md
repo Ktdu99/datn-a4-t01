@@ -69,7 +69,7 @@ Hai phương án được đánh giá với cùng cấu hình dữ liệu, công
 | Power | Internal, switching, leakage, total power |
 | Reproducibility | Script, log, report và bằng chứng chạy lại |
 
-**Điều kiện đánh giá:** Cùng PDK, thư viện standard cell và cấu hình clock. Các kết quả STA/power hiện có được đánh giá tại điều kiện danh định TT, 25°C, 1.8 V; không coi là sign-off đa góc.
+**Điều kiện đánh giá:** Cùng PDK, thư viện standard cell và cấu hình clock. Các kết quả Fmax và công suất theo VCD tham chiếu được đánh giá tại TT, 25 °C, 1.80 V; đã kiểm tra setup/hold tại 50 MHz trong chín tổ hợp PVT/RC nhưng chưa xác nhận signoff đầy đủ.
 
 ## Mức chiều sâu nhắm tới
 
@@ -113,5 +113,7 @@ Hai phương án được đánh giá với cùng cấu hình dữ liệu, công
 ## Trạng thái thực hiện
 
 Tính đến ngày 22/10/2026, hai kiến trúc FIFO đã có kết quả kiểm chứng chức năng, thiết kế vật lý đến GDSII, phân tích STA sau routing và ước lượng công suất. Các báo cáo so sánh được lưu trong thư mục `results/`, tài liệu kỹ thuật trong `docs/`.
+
+Cập nhật sau các thực nghiệm bổ sung ngày 27/12/2026: A05–A11 và B01–B03 bổ sung Fmax có xét I/O, đường tới hạn, đa góc PVT/RC, ba chế độ tải, phân loại công suất, biến thiên PPA, kiểm nghiệm tái lập, kiểm chứng lỗi và hình thức, tổng hợp theo độ sâu, và khảo sát CTS. Xem [tổng hợp kết quả](docs/KET_QUA_TONG_HOP.md).
 
 Các kết quả hiện tại phục vụ đánh giá kỹ thuật và so sánh có kiểm soát; chưa được xem là bằng chứng silicon measurement hoặc sign-off công nghiệp đầy đủ.
