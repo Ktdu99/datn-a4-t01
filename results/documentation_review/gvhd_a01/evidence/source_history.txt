@@ -1,0 +1,31 @@
+c4ebaa1 | 2026-09-24 | Thiết kế và kiểm tra RTL FIFO phương án A
+898b96b | 2026-10-08 | Hoàn thành verification FIFO phương án A
+5fec9ea | 2026-10-08 | Hoàn thành synthesis và STA kiến trúc FIFO A
+6d20468 | 2026-10-08 | Bổ sung biểu đồ standard cell của FIFO A
+b3daf70 | 2026-10-08 | Hiển thị biểu đồ trên màn hình và bỏ bản PDF
+302d038 | 2026-10-08 | Hoàn thành physical implementation và GDSII FIFO A
+e9ff2ad | 2026-10-15 | Thiết kế RTL FIFO kiến trúc B dùng con trỏ mở rộng
+a3bb0ec | 2026-10-15 | Hoàn thành verification FIFO kiến trúc B
+faaf8db | 2026-10-16 | Hoàn thành physical implementation và GDSII FIFO B
+6cb1bc0 | 2026-10-16 | So sánh PPA kiến trúc FIFO A và B
+5397e6e | 2026-10-16 | Khởi tạo thư mục slide demo và final audit
+e7330b5 | 2026-10-22 | feat(power): add FIFO A B streaming power analysis
+dae62cc | 2026-10-22 | docs(verification): archive FIFO A B regression evidence
+3af2ebc | 2026-10-22 | feat(sta): add reproducible post-route STA scripts for FIFO A B
+1c55e6d | 2026-10-23 | Archive FIFO ASIC evidence and thesis review
+b08ea72 | 2026-10-23 | Add IEEE33 thesis review and T16 T17 verification evidence
+405ed9d | 2026-10-24 | Add verified FIFO demo scripts and GTKWave setup
+db64a6f | 2026-10-24 | Document FIFO GDSII layout and PPA demo
+b843101 | 2026-10-24 | Add FIFO defense runbook and backup screenshots
+4704cfe | 2026-11-20 | Update project guide and fix repository paths
+cb40ad9 | 2026-11-22 | Update DEMO3_LAYOUT_PPA.md
+ed7d912 | 2026-12-16 | Complete reproducible FIFO A/B demo with automated verification, waveform, GDSII layout, PPA comparison and fallback documentation
+9763ca9 | 2026-12-16 | Merge remote-tracking branch 'origin/feature/fifo-ip' into feature/fifo-ip
+e9a7aab | 2026-12-16 | Support English and Vietnamese PPA metric labels for reproducible demo
+9d969c7 | 2026-12-16 | Upgrade FIFO demo v2 with live T16 T17 verification, automatic logging and detailed reproduction guide
+173194f | 2026-12-16 | Improve backup demo with persistent submenu, file validation and error handling
+da04036 | 2026-12-16 | Complete automated FIFO A/B RTL-to-GDSII reproduction with Docker, OpenLane, STA, power analysis, PPA validation and documentation
+7c6c9fd | 2026-12-25 | Complete beginner-friendly FIFO reproduction workflow with automated EDA installation, environment validation, source integrity checks and RTL-to-GDSII documentation
+72ca61a | 2026-12-25 | Expand beginner-friendly FIFO RTL-to-GDSII reproduction and demo documentation for independent computers
+7c4afcf | 2026-12-25 | Clean repository by removing thesis, presentation, defense materials and redundant experimental artifacts
+ea6e084 | 2026-12-27 | Validate mutation testing formal equivalence and seed correction for GVHD B01

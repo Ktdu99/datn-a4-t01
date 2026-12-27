@@ -1,0 +1,9 @@
+HEAD:demo/README.md:105:Mã nguồn:
+HEAD:demo/README.md:117:Mã nguồn:
+HEAD:demo/README.md:175:https://github.com/Ktdu99/datn-a4-t01.git
+HEAD:demo/run_demo.sh:342:    echo "Source: current RTL and testbench files"
+HEAD:demo/run_demo.sh:463:        echo "SOURCE: $report"
+HEAD:demo/run_demo_backup.sh:124:    echo "Source: $file"
+HEAD:reproducibility/setup_eda.sh:97:        https://github.com/The-OpenROAD-Project/OpenLane.git \
+HEAD:scripts/collect_synth_sta_a.sh:207:    printf 'reference_issue=https://github.com/The-OpenROAD-Project/OpenLane/issues/2098\n'
+HEAD:scripts/collect_synth_sta_a.sh:208:    printf 'reference_fix=https://github.com/The-OpenROAD-Project/OpenLane/pull/2099\n'
